@@ -1,15 +1,20 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { generateOpenAi, supportsNoReasoning } from './openai'
+import { generateOpenAi, reasoningEffortFor } from './openai'
 
-describe('supportsNoReasoning', () => {
-  it('is true for GPT-5.1+ and GPT-6 models', () => {
-    for (const m of ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6.2-sol', 'gpt-5.4-mini', 'gpt-5.1', 'GPT-6-luna']) {
-      expect(supportsNoReasoning(m)).toBe(true)
+describe('reasoningEffortFor', () => {
+  it('uses low thinking for GPT-6 models', () => {
+    for (const m of ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6.2-sol', 'GPT-6-luna']) {
+      expect(reasoningEffortFor(m)).toBe('low')
     }
   })
-  it('is false for models that reject "none"', () => {
+  it('turns thinking off for GPT-5.1+', () => {
+    for (const m of ['gpt-5.4-mini', 'gpt-5.1', 'gpt-5.6-luna']) {
+      expect(reasoningEffortFor(m)).toBe('none')
+    }
+  })
+  it('sends nothing for models that reject it', () => {
     for (const m of ['gpt-5', 'gpt-5-mini', 'o4-mini', 'gpt-4o-mini', 'gpt-4.1-mini', 'gpt-60x']) {
-      expect(supportsNoReasoning(m)).toBe(false)
+      expect(reasoningEffortFor(m)).toBeNull()
     }
   })
 })
@@ -38,9 +43,9 @@ describe('generateOpenAi request body', () => {
     return JSON.parse(fetchMock.mock.calls[0][1].body as string)
   }
 
-  it('turns thinking off for GPT-6 Luna', async () => {
+  it('asks GPT-6 Luna for low thinking', async () => {
     const body = await bodyFor('gpt-6-luna')
-    expect(body.reasoning_effort).toBe('none')
+    expect(body.reasoning_effort).toBe('low')
     expect(body.model).toBe('gpt-6-luna')
   })
 

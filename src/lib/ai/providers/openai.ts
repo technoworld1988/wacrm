@@ -14,12 +14,23 @@ const t = getT('LibErrors')
 const OPENAI_URL = 'https://api.openai.com/v1/chat/completions'
 
 /**
- * Models that accept `reasoning_effort: "none"` (GPT-5.1 and later,
- * GPT-6 family). Older reasoning models (o-series, original GPT-5)
- * reject "none", so they are left on their own default.
+ * How much "thinking" to ask for. Thinking tokens are billed as output,
+ * slow the reply and count against MAX_OUTPUT_TOKENS, so WhatsApp replies
+ * use as little as works:
+ *   - GPT-6 family → "low". Tested 1 Dec 2026 (Playground, WCRM's own
+ *     auto-reply prompt): with "none", gpt-6-luna handed every booking
+ *     request to a human; with "low" it took the booking naturally and
+ *     still handed off complaints and unknown prices. Costs ~50 extra
+ *     output tokens (≈ ₹0.002 per reply).
+ *   - GPT-5.1+ → "none" (their default; gpt-5.4-mini answered well).
+ *   - Anything else (o-series, original GPT-5, GPT-4.x) → not sent, as
+ *     those models reject "none" or don't support the parameter.
  */
-export function supportsNoReasoning(model: string): boolean {
-  return /^gpt-(5\.[1-9]\d*|6)([.\-]|$)/i.test(model.trim())
+export function reasoningEffortFor(model: string): 'none' | 'low' | null {
+  const m = model.trim().toLowerCase()
+  if (/^gpt-6([.\-]|$)/.test(m)) return 'low'
+  if (/^gpt-5\.[1-9]\d*([.\-]|$)/.test(m)) return 'none'
+  return null
 }
 
 interface OpenAiResponse {
@@ -54,11 +65,9 @@ export async function generateOpenAi(args: ProviderArgs): Promise<ProviderResult
           ...mergeConsecutive(messages),
         ],
         max_completion_tokens: MAX_OUTPUT_TOKENS,
-        // WhatsApp replies are short and need no step-by-step thinking.
-        // Newer models think by default (GPT-6 Luna: "medium"); thinking
-        // tokens are billed as output, slow the reply, and count against
-        // MAX_OUTPUT_TOKENS — enough of them leaves an empty reply.
-        ...(supportsNoReasoning(model) ? { reasoning_effort: 'none' } : {}),
+        // Keep thinking minimal for short WhatsApp replies — see
+        // reasoningEffortFor. GPT-6 Luna defaults to "medium" otherwise.
+        ...(reasoningEffortFor(model) ? { reasoning_effort: reasoningEffortFor(model) } : {}),
       }),
       signal: AbortSignal.timeout(timeoutMs),
     })

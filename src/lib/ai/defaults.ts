@@ -13,7 +13,7 @@ import type { AiProvider } from './types'
 export const AI_PROVIDER_DEFAULT_MODEL: Record<AiProvider, string> = {
   // GPT-6 Luna: $0.10 / $0.50 per 1M tokens (Dec 2026) vs GPT-5.4 mini
   // $0.75 / $4.50 — about 8x cheaper per WhatsApp reply. Sent with
-  // reasoning_effort "none" (see providers/openai.ts).
+  // reasoning_effort "low" (see providers/openai.ts).
   openai: 'gpt-6-luna',
   anthropic: 'claude-haiku-4-5-20251001',
   openai_compatible: 'model-id',
