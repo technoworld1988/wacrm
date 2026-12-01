@@ -1970,7 +1970,26 @@
       "phoneNumberIdNotNumeric": "Phone Number ID must contain only digits. Copy the numeric id from Meta → WhatsApp → API Setup, not the phone number itself.",
       "wabaIdNotNumeric": "WhatsApp Business Account ID must contain only digits. Copy it from Meta → WhatsApp → API Setup.",
       "wabaSubscribed": "The WhatsApp Business Account is subscribed to this app — inbound webhooks can be delivered.",
-      "wabaNotSubscribed": "The WhatsApp Business Account is not subscribed to this app, so Meta will not deliver inbound webhooks. Re-enter the access token and save again to subscribe it."
+      "wabaNotSubscribed": "The WhatsApp Business Account is not subscribed to this app, so Meta will not deliver inbound webhooks. Re-enter the access token and save again to subscribe it.",
+      "connect": {
+        "title": "Connect WhatsApp",
+        "desc": "Connect your WhatsApp Business number in a few clicks with your Facebook login. No tokens or IDs to copy.",
+        "descConnected": "Your number is connected. Use this only to switch to a different number.",
+        "needFacebook": "A Facebook account that manages your business (or you can create the business during setup).",
+        "needNumber": "A phone number that can receive an SMS or call for the code, and is not active on the WhatsApp app.",
+        "needCard": "A card to pay Meta for messages (added in WhatsApp Manager after connecting).",
+        "button": "Connect WhatsApp",
+        "reconnectButton": "Connect a different number",
+        "done": "WhatsApp connected",
+        "doneWithNumber": "WhatsApp connected: {number}",
+        "registerFailed": "The number was saved but is not live yet: {error}. Try connecting again.",
+        "addCard": "Last step: add a payment method in WhatsApp Manager. Without it, Meta stops delivering your replies after the first 1,000 free ones each month.",
+        "addCardLink": "Open WhatsApp Manager",
+        "connectedToast": "WhatsApp connected",
+        "cancelled": "Connection cancelled",
+        "failed": "Could not connect WhatsApp. Please try again.",
+        "sdkFailed": "Could not open Facebook. Check your internet or ad blocker and try again."
+      }
     },
     "sections": {
       "overview": "Overview",
