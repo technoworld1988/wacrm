@@ -23,6 +23,7 @@ type PublicConfig = {
   configId: string | null;
   graphVersion: string;
   extras: Record<string, unknown>;
+  coexistence?: boolean;
 };
 
 type FbLoginResponse = { authResponse?: { code?: string } | null; status?: string };
@@ -64,7 +65,14 @@ function loadFacebookSdk(appId: string, version: string): Promise<FbSdk> {
   });
 }
 
-type Done = { display: string | null; registered: boolean; registrationError: string | null; paymentUrl: string };
+type Done = {
+  display: string | null;
+  registered: boolean;
+  registrationError: string | null;
+  paymentUrl: string;
+  coexistence: boolean;
+  syncOk: boolean | null;
+};
 
 export function ConnectWhatsAppCard({
   alreadyConnected,
@@ -120,6 +128,8 @@ export function ConnectWhatsAppCard({
         registered: Boolean(j.registered),
         registrationError: j.registration_error ?? null,
         paymentUrl: j.payment_method_url,
+        coexistence: Boolean(j.coexistence),
+        syncOk: j.sync ? Boolean(j.sync.contacts && j.sync.history) : null,
       });
       toast.success(t('connectedToast'));
       onConnected?.();
@@ -198,7 +208,7 @@ export function ConnectWhatsAppCard({
       <CardContent className="space-y-4">
         <ul className="text-sm text-muted-foreground list-disc pl-5 space-y-1">
           <li>{t('needFacebook')}</li>
-          <li>{t('needNumber')}</li>
+          <li>{cfg.coexistence ? t('needNumberCoex') : t('needNumber')}</li>
           <li>{t('needCard')}</li>
         </ul>
 
@@ -214,6 +224,9 @@ export function ConnectWhatsAppCard({
               {done.display ? t('doneWithNumber', { number: done.display }) : t('done')}
             </AlertTitle>
             <AlertDescription className="space-y-2">
+              {done.coexistence ? (
+                <p>{done.syncOk === false ? t('syncFailed') : t('syncing')}</p>
+              ) : null}
               {done.registrationError ? (
                 <p className="text-amber-600">{t('registerFailed', { error: done.registrationError })}</p>
               ) : null}

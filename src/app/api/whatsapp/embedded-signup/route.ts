@@ -16,6 +16,7 @@ import {
   exchangeCodeForBusinessToken,
   getEmbeddedSignupPublicConfig,
   onboardEmbeddedSignup,
+  startCoexistenceSync,
   type OnboardStep,
 } from '@/lib/whatsapp/embedded-signup'
 import { explainMetaError, metaErrorPayload } from '@/lib/whatsapp/meta-error-explain'
@@ -71,6 +72,7 @@ export async function GET() {
       configId: cfg.enabled ? cfg.configId : null,
       graphVersion: cfg.graphVersion,
       extras: cfg.extras,
+      coexistence: cfg.coexistence,
     })
   } catch (error) {
     if (error instanceof UnauthorizedError || error instanceof ForbiddenError) {
@@ -118,8 +120,9 @@ export async function POST(request: Request) {
     if (phoneRaw && !DIGITS.test(phoneRaw)) {
       return NextResponse.json({ error: 'Invalid phone number ID.' }, { status: 400 })
     }
-    if (coexistence) {
-      // Not supported yet: needs history/contacts sync within 24h.
+    if (coexistence && !cfg.coexistence) {
+      // Switched off: the history/contacts import webhooks are not
+      // subscribed yet, and Meta allows only one 24-hour import window.
       return NextResponse.json(
         {
           error:
@@ -199,7 +202,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Could not save the connection.' }, { status: 500 })
     }
 
+    // Coexistence: start the one-time contacts + chat history import now —
+    // Meta allows it once, within 24 hours of onboarding. The data then
+    // arrives as webhooks (coexistence-webhook.ts). Best-effort: a failure
+    // is reported to the admin but the connection itself is fine.
+    const sync = coexistence
+      ? await startCoexistenceSync(result.phoneNumberId, result.accessToken)
+      : null
+    if (sync && (!sync.contacts.ok || !sync.history.ok)) {
+      console.error('[embedded-signup] coexistence sync request failed:', sync)
+    }
+
     return NextResponse.json({
+      coexistence,
+      sync: sync
+        ? { contacts: sync.contacts.ok, history: sync.history.ok }
+        : null,
       success: !result.registrationError,
       saved: true,
       registered: result.registered,

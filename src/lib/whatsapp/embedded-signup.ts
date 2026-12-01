@@ -21,11 +21,13 @@
  * unit-tested without network calls.
  *
  * Coexistence (keeping the WhatsApp Business phone app on the same number)
- * is deliberately NOT enabled yet: Meta gives partners a single 24-hour,
- * one-shot chance to import the customer's contacts + chat history after
- * onboarding, and WCRM does not yet handle the `history`,
- * `smb_app_state_sync` and `smb_message_echoes` webhooks. Turning it on
- * before that would silently lose the customer's history.
+ * is OFF unless META_COEXISTENCE_ENABLED=true. Before switching it on the
+ * app must be subscribed to the `history`, `smb_app_state_sync`,
+ * `smb_message_echoes` and `account_update` webhook fields: Meta gives
+ * partners ONE 24-hour chance to import the customer's contacts and chat
+ * history after onboarding, and anything missed then is lost.
+ * Handlers live in coexistence-webhook.ts; the import is started by
+ * startCoexistenceSync() right after onboarding.
  */
 
 import crypto from 'node:crypto'
@@ -38,15 +40,21 @@ const META_GRAPH = 'https://graph.facebook.com/v21.0'
 export const EMBEDDED_SIGNUP_VERSION = 'v5'
 
 /**
- * `extras` passed to FB.login. Coexistence (WhatsApp Business app
- * onboarding) is on by default in v5, so we opt out explicitly until the
- * history-sync webhooks exist — see the file comment.
+ * `extras` passed to FB.login. In v5, WhatsApp Business app onboarding
+ * (coexistence) is on by default; we opt out unless the operator has
+ * switched it on — see the file comment.
  */
-export function buildEmbeddedSignupExtras(): Record<string, unknown> {
+export function buildEmbeddedSignupExtras(coexistence = false): Record<string, unknown> {
+  if (coexistence) return { version: EMBEDDED_SIGNUP_VERSION }
   return {
     version: EMBEDDED_SIGNUP_VERSION,
     features: [{ name: 'whatsapp_business_app_onboarding', enabled: false }],
   }
+}
+
+/** True when the operator has switched coexistence on. */
+export function isCoexistenceEnabled(env: Record<string, string | undefined> = process.env): boolean {
+  return env.META_COEXISTENCE_ENABLED?.trim().toLowerCase() === 'true'
 }
 
 export interface EmbeddedSignupPublicConfig {
@@ -57,6 +65,8 @@ export interface EmbeddedSignupPublicConfig {
   /** Graph version the JS SDK is initialised with. */
   graphVersion: string
   extras: Record<string, unknown>
+  /** Whether customers may keep the WhatsApp Business phone app. */
+  coexistence: boolean
   /** Which settings are missing, so the admin knows what to add. */
   missing: string[]
 }
@@ -81,7 +91,8 @@ export function getEmbeddedSignupPublicConfig(
     appId,
     configId,
     graphVersion: 'v21.0',
-    extras: buildEmbeddedSignupExtras(),
+    extras: buildEmbeddedSignupExtras(isCoexistenceEnabled(env)),
+    coexistence: isCoexistenceEnabled(env),
     missing,
   }
 }
@@ -270,4 +281,68 @@ export async function onboardEmbeddedSignup(
     registered,
     registrationError,
   }
+}
+
+// ------------------------------------------------------------------
+// Coexistence: start the one-time contacts + chat history import
+// ------------------------------------------------------------------
+
+export type SyncKind = 'smb_app_state_sync' | 'history'
+
+/**
+ * POST /{phone_number_id}/smb_app_data. Each kind can be requested only
+ * ONCE per onboarding (repeating needs the customer to offboard and
+ * connect again), and only within 24 hours of onboarding.
+ */
+export async function requestSmbAppData(
+  phoneNumberId: string,
+  accessToken: string,
+  syncType: SyncKind,
+): Promise<string | null> {
+  const res = await fetch(`${META_GRAPH}/${phoneNumberId}/smb_app_data`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
+    body: JSON.stringify({ messaging_product: 'whatsapp', sync_type: syncType }),
+  })
+  let body: Record<string, unknown> = {}
+  try {
+    body = (await res.json()) as Record<string, unknown>
+  } catch {
+    // ignore
+  }
+  if (!res.ok) {
+    const err = (body.error ?? {}) as Record<string, unknown>
+    throw new MetaApiError(
+      typeof err.message === 'string' ? err.message : `smb_app_data ${syncType} failed (${res.status})`,
+      {
+        code: typeof err.code === 'number' ? err.code : null,
+        fbtraceId: typeof err.fbtrace_id === 'string' ? err.fbtrace_id : null,
+        httpStatus: res.status,
+      },
+    )
+  }
+  return typeof body.request_id === 'string' ? body.request_id : null
+}
+
+export interface CoexistenceSyncResult {
+  contacts: { ok: boolean; requestId: string | null; error: string | null }
+  history: { ok: boolean; requestId: string | null; error: string | null }
+}
+
+/** Contacts first, then history (Meta's documented order). Never throws. */
+export async function startCoexistenceSync(
+  phoneNumberId: string,
+  accessToken: string,
+  request: typeof requestSmbAppData = requestSmbAppData,
+): Promise<CoexistenceSyncResult> {
+  const run = async (kind: SyncKind) => {
+    try {
+      return { ok: true, requestId: await request(phoneNumberId, accessToken, kind), error: null }
+    } catch (e) {
+      return { ok: false, requestId: null, error: e instanceof Error ? e.message : String(e) }
+    }
+  }
+  const contacts = await run('smb_app_state_sync')
+  const history = await run('history')
+  return { contacts, history }
 }
