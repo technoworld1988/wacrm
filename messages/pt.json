@@ -1194,7 +1194,8 @@
         "wait": "Aguardar",
         "condition": "Condição (Se/Senão)",
         "send_webhook": "Enviar webhook",
-        "close_conversation": "Fechar conversa"
+        "close_conversation": "Fechar conversa",
+        "start_followup": "Start Follow-up Sequence"
       },
       "triggers": {
         "new_message_received": {
@@ -1344,7 +1345,11 @@
         "matchExact": "Exata",
         "waitForReply": "Aguardar resposta antes de continuar",
         "waitForReplyHint": "Pausa aqui até o cliente tocar em um botão ou responder (até 24h). As etapas seguintes, incluindo Se/Senão no conteúdo da mensagem, usam essa resposta.",
-        "closeConversationHint": "Define o status da conversa como \"fechada\". Nenhuma configuração necessária."
+        "closeConversationHint": "Define o status da conversa como \"fechada\". Nenhuma configuração necessária.",
+        "sequenceLabel": "Follow-up sequence",
+        "sequenceHint": "The contact gets the sequence’s approved templates on schedule (9 AM–8 PM IST). It stops by itself when they reply. A contact can be in one running sequence at a time.",
+        "sequenceNone": "No active follow-up sequences yet. Create one on the Follow-ups page first.",
+        "sequenceSelect": "Choose a sequence"
       },
       "preview": {
         "noText": "sem texto ainda",
@@ -1358,7 +1363,8 @@
           "days": "dias"
         },
         "when": "quando {subject}",
-        "noUrl": "sem URL"
+        "noUrl": "sem URL",
+        "pickSequence": "pick a sequence"
       }
     }
   },
@@ -2633,7 +2639,9 @@
       "conversationNotInAccount": "a conversa não pertence a esta conta",
       "noContactForConversation": "não foi possível identificar a conversa: sem contato",
       "noConversation": "não é possível enviar: o contato não tem uma conversa existente",
-      "tagAddedNoConversation": "a automação tag_added não pode enviar: o contato não tem uma conversa existente"
+      "tagAddedNoConversation": "a automação tag_added não pode enviar: o contato não tem uma conversa existente",
+      "needsSequence": "Choose a follow-up sequence for this step.",
+      "followupFailed": "Could not start the follow-up sequence ({reason})."
     }
   },
   "Validation": {
@@ -2721,7 +2729,8 @@
       "matchTypeInvalid": "o tipo de correspondência deve ser \"exact\", \"contains\" ou \"word\"",
       "scheduleRequired": "o agendamento é obrigatório",
       "replyIdRequired": "é necessário pelo menos um ID de resposta",
-      "replyIdsEmpty": "os IDs de resposta não podem ser vazios"
+      "replyIdsEmpty": "os IDs de resposta não podem ser vazios",
+      "needsSequence": "Choose a follow-up sequence."
     },
     "templates": {
       "nameRequired": "O nome do modelo é obrigatório.",

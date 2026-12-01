@@ -159,6 +159,11 @@ function validateOne(step: StepLike, path: string, issues: ValidationIssue[]): v
     case 'close_conversation':
       // No config required.
       break
+    case 'start_followup':
+      if (!nonEmpty(c.sequence_id)) {
+        issues.push({ path: `${path}.sequence_id`, message: t('needsSequence') })
+      }
+      break
     default:
       issues.push({ path, message: t('unknownStepType', { type: step.step_type }) })
   }

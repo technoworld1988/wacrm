@@ -491,6 +491,8 @@ export type AutomationTriggerType =
   | 'interactive_reply';
 
 export type AutomationStepType =
+  /** Enroll the contact in a follow-up sequence (stops on reply, 9 AM–8 PM IST). */
+  | 'start_followup'
   | 'send_message'
   | 'send_buttons'
   | 'send_list'
@@ -563,6 +565,10 @@ export interface InteractiveStepOptions {
 }
 export type SendButtonsStepConfig = InteractiveMessagePayload & InteractiveStepOptions;
 export type SendListStepConfig = InteractiveMessagePayload & InteractiveStepOptions;
+
+export interface StartFollowupStepConfig {
+  sequence_id: string;
+}
 
 export interface SendTemplateStepConfig {
   template_name: string;
@@ -637,6 +643,7 @@ export type AutomationStepConfig =
   | WaitStepConfig
   | ConditionStepConfig
   | SendWebhookStepConfig
+  | StartFollowupStepConfig
   | Record<string, never>
   | Record<string, unknown>;
 
