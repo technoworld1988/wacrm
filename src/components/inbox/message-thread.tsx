@@ -50,6 +50,7 @@ import {
 } from "./message-composer";
 import { deleteAccountMedia } from "@/lib/storage/upload-media";
 import { TemplatePicker } from "./template-picker";
+import { useCan } from "@/hooks/use-can";
 import { AiThreadBanner } from "./ai-thread-banner";
 import { buildReplyPreview } from "./reply-quote";
 import {
@@ -764,6 +765,9 @@ export function MessageThread({
     [conversation, onStatusChange]
   );
 
+  // Read-only viewers can't send, so they don't get "Resend as template".
+  const canSendMessages = useCan("send-messages");
+
   const handleOpenTemplates = useCallback(() => {
     setTemplateModalOpen(true);
   }, []);
@@ -1268,6 +1272,7 @@ export function MessageThread({
                           reactions={msgReactions}
                           onToggleReaction={handlePillToggle}
                           onOpenMedia={handleMediaChange}
+                          onResendAsTemplate={canSendMessages ? handleOpenTemplates : undefined}
                         />
                       </MessageActions>
                     );

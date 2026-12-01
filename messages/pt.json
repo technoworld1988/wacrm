@@ -472,7 +472,8 @@
       "downloadFailed": "Não foi possível baixar o anexo",
       "viewImage": "Ver imagem",
       "expandVideo": "Expandir vídeo",
-      "imageAlt": "Imagem compartilhada"
+      "imageAlt": "Imagem compartilhada",
+      "resendAsTemplate": "Resend as template"
     },
     "mediaViewer": {
       "counter": "{index} de {total}",
@@ -1344,7 +1345,11 @@
         "matchExact": "Exata",
         "waitForReply": "Aguardar resposta antes de continuar",
         "waitForReplyHint": "Pausa aqui até o cliente tocar em um botão ou responder (até 24h). As etapas seguintes, incluindo Se/Senão no conteúdo da mensagem, usam essa resposta.",
-        "closeConversationHint": "Define o status da conversa como \"fechada\". Nenhuma configuração necessária."
+        "closeConversationHint": "Define o status da conversa como \"fechada\". Nenhuma configuração necessária.",
+        "fallbackTitle": "If 24 hours have passed (optional)",
+        "fallbackHint": "WhatsApp only delivers normal messages within 24 hours of the customer's last message. After that, send this approved template instead. Without one, the step fails and the message shows as not sent in the chat.",
+        "fallbackVariables": "Template values for {{1}}, {{2}}, … (one per line). You can use {{contact.name}}, {{contact.first_name}}, {{contact.phone}}.",
+        "fallbackVariablesPlaceholder": "{{contact.name}}"
       },
       "preview": {
         "noText": "sem texto ainda",

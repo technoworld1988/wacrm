@@ -11,6 +11,7 @@ import {
 } from '@/lib/whatsapp/phone-utils'
 import { resolveContactSendTarget } from '@/lib/whatsapp/wa-identity'
 import { assertConversationInAccount } from '@/lib/whatsapp/conversation-scope'
+import { assertServiceWindowOpen } from '@/lib/whatsapp/service-window'
 import {
   resolveTemplateRow,
   templateContentText,
@@ -137,6 +138,19 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
   // Same for the conversation the message lands in — see
   // conversation-scope.ts (GHSA-m4fx-g6pr-hrw8).
   await assertConversationInAccount(db, input.conversationId, input.accountId)
+
+  // Free-form text only inside WhatsApp's 24h window. Outside it Meta
+  // accepts the call and fails it seconds later (131047), so the run
+  // would log "sent" for a message the customer never gets. Templates
+  // are always allowed.
+  if (input.kind === 'text') {
+    await assertServiceWindowOpen(db, {
+      conversationId: input.conversationId,
+      senderType: 'bot',
+      contentType: 'text',
+      contentText: input.text,
+    })
+  }
 
   // Phone number, or the business-scoped user ID when Meta has never
   // given us a number for this customer (issue #519).

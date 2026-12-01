@@ -53,6 +53,12 @@ interface MessageBubbleProps {
    * stays inline and non-clickable.
    */
   onOpenMedia?: (messageId: string) => void;
+  /**
+   * Opens the template picker. Shown as "Resend as template" under a
+   * message that failed because WhatsApp's 24h reply window had closed
+   * (Meta error 131047). Omitted for read-only viewers.
+   */
+  onResendAsTemplate?: () => void;
 }
 
 /**
@@ -379,6 +385,7 @@ export function MessageBubble({
   reactions,
   onToggleReaction,
   onOpenMedia,
+  onResendAsTemplate,
 }: MessageBubbleProps) {
   const t = useTranslations("Inbox.bubble");
 
@@ -459,6 +466,18 @@ export function MessageBubble({
           {t("notDelivered")}: {failure}
         </p>
       )}
+      {isAgent &&
+        message.status === "failed" &&
+        message.error_code === 131047 &&
+        onResendAsTemplate && (
+          <button
+            type="button"
+            onClick={onResendAsTemplate}
+            className="mt-1 px-1 text-[11px] font-medium text-primary underline underline-offset-2"
+          >
+            {t("resendAsTemplate")}
+          </button>
+        )}
       {reactions && reactions.length > 0 && onToggleReaction && (
         <MessageReactions
           reactions={reactions}
