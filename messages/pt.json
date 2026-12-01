@@ -168,7 +168,7 @@
         "unassigned": "Sem responsável",
         "onlineNow": "{count, plural, =0 {Nenhum colega online} =1 {1 colega online} other {# colegas online}}",
         "closing": "Janelas de resposta fechando",
-        "closingMeta": "As respostas gratuitas terminam em menos de 2 horas",
+        "closingMeta": "As respostas normais terminam em menos de 2 horas; depois, só templates",
         "failed": "Mensagens com falha",
         "failedMeta": "Últimas 24 horas · ver motivo"
       },
@@ -241,7 +241,7 @@
         "emptyHint": "Nenhum cliente está aguardando resposta.",
         "unknownContact": "Contato desconhecido",
         "noPreview": "Sem prévia",
-        "windowLeft": "Restam {time} para responder grátis",
+        "windowLeft": "Restam {time} para responder normalmente",
         "handedOff": "Transferida pela IA",
         "assigned": "Atribuída",
         "unassigned": "Sem responsável"
@@ -3076,7 +3076,7 @@
     "sendNow": "Na hora",
     "afterDays": "{count, plural, =1 {Após # dia} other {Após # dias}}",
     "howItWorks": "Cada mensagem é um template aprovado do WhatsApp, enviado entre 9h e 20h (horário da Índia). A sequência para sozinha assim que o cliente responde.",
-    "tipQuickReply": "Dica: coloque no primeiro template um botão de resposta rápida como “Sim, envie os detalhes”. Um toque do cliente abre a janela gratuita de 24 horas.",
+    "tipQuickReply": "Dica: coloque no primeiro template um botão de resposta rápida como “Sim, envie os detalhes”. Um toque do cliente abre a janela de conversa de 24 horas para sua equipe responder normalmente.",
     "fieldName": "Nome",
     "namePlaceholder": "Follow-up de novos contatos",
     "fieldAutoEnroll": "Iniciar automaticamente para novos contatos",

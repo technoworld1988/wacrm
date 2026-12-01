@@ -168,7 +168,7 @@
         "unassigned": "Unassigned",
         "onlineNow": "{count, plural, =0 {No teammates online} =1 {1 teammate online} other {# teammates online}}",
         "closing": "Reply windows closing",
-        "closingMeta": "Free replies end within 2 hours",
+        "closingMeta": "Normal replies end within 2 hours — then only templates",
         "failed": "Failed messages",
         "failedMeta": "Last 24 hours · see why"
       },
@@ -241,7 +241,7 @@
         "emptyHint": "No customer is waiting for a reply.",
         "unknownContact": "Unknown contact",
         "noPreview": "No preview",
-        "windowLeft": "{time} left to reply for free",
+        "windowLeft": "{time} left to reply normally",
         "handedOff": "Handed over by AI",
         "assigned": "Assigned",
         "unassigned": "Unassigned"
@@ -3076,7 +3076,7 @@
     "sendNow": "Right away",
     "afterDays": "{count, plural, =1 {After # day} other {After # days}}",
     "howItWorks": "Each message is an approved WhatsApp template, sent between 9 AM and 8 PM (India time). The sequence stops by itself as soon as the customer replies.",
-    "tipQuickReply": "Tip: give the first template a quick reply button like “Yes, share details”. One tap from the customer opens the free 24-hour chat window.",
+    "tipQuickReply": "Tip: give the first template a quick reply button like “Yes, share details”. One tap from the customer opens the 24-hour chat window, so your team can reply normally.",
     "fieldName": "Name",
     "namePlaceholder": "New lead follow-up",
     "fieldAutoEnroll": "Start automatically for new leads",
