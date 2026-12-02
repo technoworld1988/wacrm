@@ -23,7 +23,8 @@ import {
 import { Skeleton } from '@/components/dashboard/skeleton';
 import { BarChart } from '@/components/tremor/bar-chart';
 import { formatCompactNumber } from '@/lib/currency';
-import { format, parseISO } from 'date-fns';
+import { parseISO } from 'date-fns';
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 interface AllowanceBucket {
   used: number;
@@ -66,6 +67,7 @@ const WINDOWS = [7, 30, 90] as const;
  */
 export function AiUsageCard() {
   const t = useTranslations('Agents.usage');
+  const tag = useIntlTag();
   const { accountId, accountRole, profileLoading } = useAuth();
   const canView = accountRole ? canEditSettings(accountRole) : false;
 
@@ -115,7 +117,7 @@ export function AiUsageCard() {
   const tokensLabel = t('tokens');
   const chartData =
     data?.daily.map((d) => ({
-      day: format(parseISO(d.date), 'MMM d'),
+      day: parseISO(d.date).toLocaleDateString(tag, { month: 'short', day: 'numeric' }),
       [tokensLabel]: d.tokens,
     })) ?? [];
   const hasSpend = (data?.totals.total_tokens ?? 0) > 0;
@@ -281,6 +283,7 @@ function AllowanceMeter({
   bucket: AllowanceBucket;
   unlimited: string;
 }) {
+  const tag = useIntlTag();
   const pct =
     bucket.limit && bucket.limit > 0
       ? Math.min(100, Math.round((bucket.used / bucket.limit) * 100))
@@ -298,8 +301,8 @@ function AllowanceMeter({
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-xs font-medium text-muted-foreground">{label}</span>
         <span className="text-sm font-semibold text-foreground">
-          {bucket.used.toLocaleString()}
-          {bucket.limit === null ? ` · ${unlimited}` : ` / ${bucket.limit.toLocaleString()}`}
+          {bucket.used.toLocaleString(tag)}
+          {bucket.limit === null ? ` · ${unlimited}` : ` / ${bucket.limit.toLocaleString(tag)}`}
         </span>
       </div>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">

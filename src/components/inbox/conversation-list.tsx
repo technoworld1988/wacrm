@@ -11,7 +11,6 @@ import { applyInboxFilter, type InboxFilter } from "@/lib/inbox/inbox-filters";
 import { cn } from "@/lib/utils";
 import type { Conversation, ConversationStatus, Tag } from "@/types";
 import { Search, ChevronDown, X } from "lucide-react";
-import { formatDistanceToNow } from "date-fns";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import {
@@ -22,6 +21,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { fmtRelative } from "@/lib/i18n/format";
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 interface ConversationListProps {
   activeConversationId: string | null;
@@ -439,6 +440,7 @@ function ConversationItem({
   onSelect,
   t,
 }: ConversationItemProps) {
+  const tag = useIntlTag();
   const contact = conversation.contact;
   const displayName = contact?.name || contact?.phone || t("unknown");
   const initials = displayName.charAt(0).toUpperCase();
@@ -448,9 +450,7 @@ function ConversationItem({
   }, [onSelect, conversation]);
 
   const timeAgo = conversation.last_message_at
-    ? formatDistanceToNow(new Date(conversation.last_message_at), {
-        addSuffix: false,
-      })
+    ? fmtRelative(conversation.last_message_at, tag, { suffix: false })
     : "";
 
   return (

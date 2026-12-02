@@ -59,6 +59,7 @@ import {
   type PeekFailReason,
   type PeekResult,
 } from '@/lib/auth/peek-result';
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 // Message keys per peek failure reason — resolved through `t` inside
 // the component (hooks can't run at module level). Snake_case reasons
@@ -81,6 +82,7 @@ export default function JoinPage() {
   // Role labels are shared with Settings → Members so the invite page
   // and the member list always agree on what a role is called.
   const tRoles = useTranslations('Settings.roles');
+  const tag = useIntlTag();
 
   const [peek, setPeek] = useState<PeekResult | null>(null);
   // Local auth probe — the AuthProvider lives inside the (dashboard)
@@ -298,7 +300,7 @@ export default function JoinPage() {
       <CardDescription className="text-muted-foreground">
         {t.rich('joinAs', {
           role: tRoles(peek.role),
-          date: new Date(peek.expires_at).toLocaleDateString(undefined, {
+          date: new Date(peek.expires_at).toLocaleDateString(tag, {
             year: 'numeric',
             month: 'short',
             day: 'numeric',

@@ -14,7 +14,8 @@
     "noAccount": "Não tem uma conta?",
     "createAccount": "Criar conta",
     "linkExpired": "Esse link expirou. Para redefinir a senha, use “Esqueceu a senha?” para pedir um novo; se estava confirmando seu e-mail, cadastre-se novamente.",
-    "linkInvalid": "Não foi possível entrar com esse link. Se estava confirmando seu e-mail, ele já pode estar verificado — basta entrar abaixo. Para redefinir a senha, peça um novo link e abra-o no mesmo navegador em que o solicitou."
+    "linkInvalid": "Não foi possível entrar com esse link. Se estava confirmando seu e-mail, ele já pode estar verificado — basta entrar abaixo. Para redefinir a senha, peça um novo link e abra-o no mesmo navegador em que o solicitou.",
+    "poweredBy": "Powered by TECHNO WORLD"
   },
   "Sidebar": {
     "title": "Modelo de CRM para WhatsApp",
@@ -2055,7 +2056,17 @@
       "useTheme": "Usar o tema {name}",
       "themeId": "ID do tema: {id}",
       "language": "Idioma",
-      "languageHint": "Muda os textos do app para você neste dispositivo. As mensagens dos clientes não são traduzidas."
+      "languageHint": "Muda os textos do app para você neste dispositivo. As mensagens dos clientes não são traduzidas.",
+      "modeLight": "Light",
+      "modeDark": "Dark",
+      "themeTaglines": {
+        "technoworld": "Aurora blue with gold highlights — the default.",
+        "violet": "Confident, slightly playful.",
+        "emerald": "Growth-coded, nods at messaging without copying WhatsApp green.",
+        "cobalt": "Clean B2B-SaaS blue — calm and product-y.",
+        "amber": "Warm and friendly — feels good for SMB teams.",
+        "rose": "Bold and modern — D2C, creator-economy, lifestyle."
+      }
     },
     "security": {
       "title": "Login e segurança",

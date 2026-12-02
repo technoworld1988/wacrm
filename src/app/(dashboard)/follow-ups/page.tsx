@@ -27,6 +27,7 @@ import { confirmDialog } from "@/components/ui/confirm-dialog";
 import { cn } from "@/lib/utils";
 import { SequenceEditor } from "@/components/followups/sequence-editor";
 import { formatWhen, sendJson, type Enrollment, type Sequence } from "@/components/followups/shared";
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 interface ReminderRow {
   id: string;
@@ -41,6 +42,7 @@ const DAY = 86_400_000;
 
 function FollowUpsInner() {
   const t = useTranslations("FollowUps");
+  const tag = useIntlTag();
   const router = useRouter();
   const params = useSearchParams();
   const tab = params.get("tab") === "sequences" ? "sequences" : "today";
@@ -214,7 +216,7 @@ function FollowUpsInner() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-foreground">{contactLabel(r)}</p>
                     <p className={cn("text-xs", overdue ? "text-red-500" : "text-muted-foreground")}>
-                      {overdue ? t("overdue") : t("dueToday")} · {formatWhen(r.next_follow_up_at)}
+                      {overdue ? t("overdue") : t("dueToday")} · {formatWhen(r.next_follow_up_at, tag)}
                     </p>
                     {r.follow_up_note && <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{r.follow_up_note}</p>}
                   </div>
@@ -250,7 +252,7 @@ function FollowUpsInner() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-foreground">{contactLabel(e.contact)}</p>
                     <p className="text-xs text-muted-foreground">
-                      {e.sequence?.name} · {t("repliedWhen", { when: formatWhen(e.replied_at ?? e.updated_at) })}
+                      {e.sequence?.name} · {t("repliedWhen", { when: formatWhen(e.replied_at ?? e.updated_at, tag) })}
                     </p>
                   </div>
                   {href && (
@@ -273,7 +275,7 @@ function FollowUpsInner() {
                     <p className="truncate text-sm font-medium text-foreground">{contactLabel(e.contact)}</p>
                     <p className="text-xs text-muted-foreground">
                       {e.sequence?.name} · {t("stepOf", { step: Math.min(e.next_step + 1, total), total })}
-                      {e.next_run_at && ` · ${formatWhen(e.next_run_at)}`}
+                      {e.next_run_at && ` · ${formatWhen(e.next_run_at, tag)}`}
                     </p>
                   </div>
                   {canAct && (

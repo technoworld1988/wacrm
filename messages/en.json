@@ -14,7 +14,8 @@
     "noAccount": "Don't have an account?",
     "createAccount": "Create account",
     "linkExpired": "That link has expired. For a password reset, use “Forgot password?” to request a new one; if you were confirming your email, sign up again.",
-    "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from."
+    "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from.",
+    "poweredBy": "Powered by TECHNO WORLD"
   },
   "Sidebar": {
     "title": "CRM Template for WhatsApp",
@@ -2055,7 +2056,17 @@
       "useTheme": "Use {name} theme",
       "themeId": "Theme id: {id}",
       "language": "Language",
-      "languageHint": "Changes the app's words for you on this device. Customer messages are not translated."
+      "languageHint": "Changes the app's words for you on this device. Customer messages are not translated.",
+      "modeLight": "Light",
+      "modeDark": "Dark",
+      "themeTaglines": {
+        "technoworld": "Aurora blue with gold highlights — the default.",
+        "violet": "Confident, slightly playful.",
+        "emerald": "Growth-coded, nods at messaging without copying WhatsApp green.",
+        "cobalt": "Clean B2B-SaaS blue — calm and product-y.",
+        "amber": "Warm and friendly — feels good for SMB teams.",
+        "rose": "Bold and modern — D2C, creator-economy, lifestyle."
+      }
     },
     "security": {
       "title": "Login & security",

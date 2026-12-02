@@ -21,6 +21,7 @@ import { Plus } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { formatCurrency } from "@/lib/currency";
 import { useTranslations } from "next-intl";
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 interface PipelineBoardProps {
   stages: PipelineStage[];
@@ -202,6 +203,7 @@ function StageColumn({
   onEditDeal: (deal: Deal) => void;
 }) {
   const t = useTranslations("Pipelines.board");
+  const tag = useIntlTag();
   const { setNodeRef, isOver } = useDroppable({ id: stage.id });
 
   return (
@@ -226,7 +228,7 @@ function StageColumn({
         </span>
       </div>
       <p className="text-xs text-muted-foreground">
-        {formatCurrency(totalValue, currency)}
+        {formatCurrency(totalValue, currency, tag)}
       </p>
 
       <div

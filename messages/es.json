@@ -14,7 +14,8 @@
     "noAccount": "¿No tienes una cuenta?",
     "createAccount": "Crear cuenta",
     "linkExpired": "Ese enlace expiró. Para restablecer la contraseña, usa “¿Olvidaste tu contraseña?” y pide uno nuevo; si estabas confirmando tu correo, regístrate de nuevo.",
-    "linkInvalid": "No se pudo iniciar sesión con ese enlace. Si estabas confirmando tu correo, es posible que ya esté verificado; inicia sesión abajo. Para restablecer la contraseña, pide un enlace nuevo y ábrelo en el mismo navegador desde el que lo solicitaste."
+    "linkInvalid": "No se pudo iniciar sesión con ese enlace. Si estabas confirmando tu correo, es posible que ya esté verificado; inicia sesión abajo. Para restablecer la contraseña, pide un enlace nuevo y ábrelo en el mismo navegador desde el que lo solicitaste.",
+    "poweredBy": "Powered by TECHNO WORLD"
   },
   "Sidebar": {
     "title": "Plantilla de CRM para WhatsApp",
@@ -2055,7 +2056,17 @@
       "useTheme": "Usar el tema {name}",
       "themeId": "ID del tema: {id}",
       "language": "Idioma",
-      "languageHint": "Cambia los textos de la app para ti en este dispositivo. Los mensajes de clientes no se traducen."
+      "languageHint": "Cambia los textos de la app para ti en este dispositivo. Los mensajes de clientes no se traducen.",
+      "modeLight": "Light",
+      "modeDark": "Dark",
+      "themeTaglines": {
+        "technoworld": "Aurora blue with gold highlights — the default.",
+        "violet": "Confident, slightly playful.",
+        "emerald": "Growth-coded, nods at messaging without copying WhatsApp green.",
+        "cobalt": "Clean B2B-SaaS blue — calm and product-y.",
+        "amber": "Warm and friendly — feels good for SMB teams.",
+        "rose": "Bold and modern — D2C, creator-economy, lifestyle."
+      }
     },
     "security": {
       "title": "Acceso y seguridad",

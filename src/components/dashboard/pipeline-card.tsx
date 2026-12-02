@@ -19,6 +19,7 @@ import { formatCurrency } from '@/lib/currency'
 import { ratio, type DashboardOverview } from '@/lib/dashboard/overview'
 import { EmptyState } from './empty-state'
 import { Skeleton } from './skeleton'
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 export function PipelineCard({
   data,
@@ -28,6 +29,7 @@ export function PipelineCard({
   currency: string
 }) {
   const t = useTranslations('Dashboard.overview.pipeline')
+  const tag = useIntlTag();
   const format = useFormatter()
   const [chosen, setChosen] = useState<string | null>(null)
 
@@ -87,7 +89,7 @@ export function PipelineCard({
                   />
                 </div>
                 <span className="text-right font-medium text-foreground tabular-nums">
-                  {formatCurrency(s.totalValue, currency)}
+                  {formatCurrency(s.totalValue, currency, tag)}
                 </span>
               </li>
             ))}
@@ -98,7 +100,7 @@ export function PipelineCard({
             <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
               <span>
                 {t('open')}{' '}
-                <b className="font-semibold text-foreground tabular-nums">{formatCurrency(openValue, currency)}</b>
+                <b className="font-semibold text-foreground tabular-nums">{formatCurrency(openValue, currency, tag)}</b>
               </span>
               <span>
                 {t('winRate')}{' '}

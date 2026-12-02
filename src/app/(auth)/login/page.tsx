@@ -199,7 +199,7 @@ function LoginPageInner() {
         </CardContent>
       </Card>
       <div className="[&_a]:text-white/70 [&_a:hover]:text-white">
-        <PoweredBy brand={brand} label="Powered by TECHNO WORLD" />
+        <PoweredBy brand={brand} label={t("poweredBy")} />
       </div>
     </div>
   );

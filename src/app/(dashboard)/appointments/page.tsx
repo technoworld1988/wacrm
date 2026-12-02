@@ -14,6 +14,7 @@ import { sendJson } from "@/components/followups/shared";
 import { AppointmentDialog, type AppointmentRow } from "@/components/appointments/appointment-dialog";
 import { ReminderSettings, type ReminderSettingsRow } from "@/components/appointments/reminder-settings";
 import { StatusBadge, reminderLine } from "@/components/appointments/status";
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 type Tab = "upcoming" | "attention" | "past" | "settings";
 const TABS: Tab[] = ["upcoming", "attention", "past", "settings"];
@@ -24,6 +25,7 @@ function dayKey(d: Date): string {
 
 function AppointmentsInner() {
   const t = useTranslations("Appointments");
+  const tag = useIntlTag();
   const router = useRouter();
   const params = useSearchParams();
   const tab = (TABS.includes(params.get("tab") as Tab) ? params.get("tab") : "upcoming") as Tab;
@@ -92,7 +94,7 @@ function AppointmentsInner() {
           ? t("today")
           : k === dayKey(tomorrow)
             ? t("tomorrow")
-            : d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+            : d.toLocaleDateString(tag, { weekday: "long", day: "numeric", month: "long" });
       g = { key: k, label, items: [] };
       groups.push(g);
     }
@@ -174,7 +176,7 @@ function AppointmentsInner() {
                   return (
                     <li key={a.id} className="flex flex-wrap items-start gap-3 px-4 py-3">
                       <div className="w-16 shrink-0 pt-0.5 text-sm font-semibold text-foreground">
-                        {start.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}
+                        {start.toLocaleTimeString(tag, { hour: "numeric", minute: "2-digit" })}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">

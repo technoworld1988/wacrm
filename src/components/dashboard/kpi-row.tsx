@@ -12,6 +12,7 @@ import {
 import { KpiTile, KpiTileSkeleton, TargetBar } from './kpi-tile'
 import { Sparkline } from './sparkline'
 import { useFormatDuration } from './use-format-duration'
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 export function KpiRow({
   data,
@@ -21,6 +22,7 @@ export function KpiRow({
   currency: string
 }) {
   const t = useTranslations('Dashboard.overview.kpi')
+  const tag = useIntlTag();
   const format = useFormatter()
   const formatDuration = useFormatDuration()
 
@@ -70,7 +72,7 @@ export function KpiRow({
         title={t('dealsWon')}
         info={t('dealsWonInfo')}
         value={format.number(kpis.dealsWon)}
-        unit={formatCurrency(kpis.dealsWonValue, currency)}
+        unit={formatCurrency(kpis.dealsWonValue, currency, tag)}
         change={compare(kpis.dealsWon, kpis.dealsWonPrevious)}
         comparisonLabel={comparisonLabel}
         footer={<Sparkline values={seriesValues(volume.series, 'dealsWon')} />}
