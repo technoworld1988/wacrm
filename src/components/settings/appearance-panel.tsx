@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import {
   LOCALE_LABELS,
+  baseLocale,
   rememberLocale,
   SUPPORTED_LOCALES,
   type AppLocale,
@@ -93,7 +94,7 @@ export function AppearancePanel() {
  */
 function LanguagePicker() {
   const t = useTranslations("Settings.appearance");
-  const current = useLocale();
+  const current = baseLocale(useLocale());
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 

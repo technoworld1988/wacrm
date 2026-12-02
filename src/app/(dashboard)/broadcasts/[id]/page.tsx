@@ -44,6 +44,7 @@ import {
 import { isBroadcastDeliveryInFlight } from '@/lib/whatsapp/broadcast-delivery-lease';
 import { useTranslations } from 'next-intl';
 import { useIntlTag } from "@/hooks/use-intl-tag";
+import { LocalNum } from "@/components/ui/local-num";
 
 interface StatCardProps {
   label: string;
@@ -62,7 +63,7 @@ function StatCard({ label, value, total, icon, color }: StatCardProps) {
         <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${color}`}>
           {icon}
         </div>
-        <span className="text-xs text-muted-foreground">{pct}%</span>
+        <span className="text-xs text-muted-foreground"><LocalNum value={pct} percent /></span>
       </div>
       <p className="mt-3 text-2xl font-bold text-foreground">{value.toLocaleString(tag)}</p>
       <p className="text-xs text-muted-foreground">{label}</p>

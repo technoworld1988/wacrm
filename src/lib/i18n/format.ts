@@ -8,12 +8,21 @@
  *
  * Browser-safe: no server imports.
  */
-export type IntlTag = 'en-IN' | 'hi-IN' | 'bn-IN'
+// The digit system is pinned in the tag (-u-nu-…): iPhone/Safari otherwise
+// shows 0-9 for Bengali, while Chrome shows Bengali digits.
+export type IntlTag = 'en-IN' | 'hi-IN-u-nu-latn' | 'bn-IN-u-nu-beng'
 
 export function intlTag(locale: string | undefined | null): IntlTag {
-  if (locale === 'hi') return 'hi-IN'
-  if (locale === 'bn') return 'bn-IN'
+  const base = (locale ?? '').split('-')[0]
+  if (base === 'hi') return 'hi-IN-u-nu-latn'
+  if (base === 'bn') return 'bn-IN-u-nu-beng'
   return 'en-IN'
+}
+
+/** Hindi/Bengali say the part of day (সকাল/দুপুর/রাত, सुबह/दोपहर/रात) instead of AM/PM. */
+export function timeOptions(tag: IntlTag, extra: Intl.DateTimeFormatOptions = {}): Intl.DateTimeFormatOptions {
+  const base: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: '2-digit', ...extra }
+  return tag === 'en-IN' ? base : { ...base, dayPeriod: 'short' }
 }
 
 export function fmtNumber(n: number, tag: IntlTag, opts?: Intl.NumberFormatOptions): string {
@@ -26,7 +35,7 @@ export function fmtDate(d: Date | string, tag: IntlTag, opts: Intl.DateTimeForma
   return date.toLocaleDateString(tag, opts)
 }
 
-export function fmtTime(d: Date | string, tag: IntlTag, opts: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: '2-digit' }): string {
+export function fmtTime(d: Date | string, tag: IntlTag, opts: Intl.DateTimeFormatOptions = timeOptions(tag)): string {
   const date = typeof d === 'string' ? new Date(d) : d
   if (Number.isNaN(date.getTime())) return ''
   return date.toLocaleTimeString(tag, opts)
@@ -35,7 +44,7 @@ export function fmtTime(d: Date | string, tag: IntlTag, opts: Intl.DateTimeForma
 export function fmtDateTime(d: Date | string, tag: IntlTag): string {
   const date = typeof d === 'string' ? new Date(d) : d
   if (Number.isNaN(date.getTime())) return ''
-  return date.toLocaleString(tag, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })
+  return date.toLocaleString(tag, { day: 'numeric', month: 'short', year: 'numeric', ...timeOptions(tag) })
 }
 
 const UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [

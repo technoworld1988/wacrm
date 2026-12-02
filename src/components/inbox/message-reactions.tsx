@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { cn } from "@/lib/utils";
 import type { MessageReaction } from "@/types";
 import { groupReactions } from "@/lib/inbox/business-reaction";
+import { LocalNum } from "@/components/ui/local-num";
 
 interface MessageReactionsProps {
   reactions: MessageReaction[];
@@ -36,7 +37,7 @@ export function MessageReactions({
           )}
         >
           <span className="text-sm leading-none">{g.emoji}</span>
-          {g.count > 1 && <span>{g.count}</span>}
+          {g.count > 1 && <span><LocalNum value={g.count} /></span>}
         </button>
       ))}
     </div>

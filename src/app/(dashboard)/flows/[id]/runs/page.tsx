@@ -16,7 +16,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { toast } from "sonner";
-import { fmtDateTime, fmtRelative, fmtTime } from "@/lib/i18n/format";
+import { fmtDateTime, fmtRelative, fmtTime, timeOptions } from "@/lib/i18n/format";
 
 import { useTranslations } from "next-intl";
 
@@ -328,7 +328,7 @@ function EventLine({ ev }: { ev: EventRow }) {
   return (
     <div className="flex items-start gap-2 rounded-md px-2 py-1 text-xs">
       <span className="w-32 shrink-0 text-[10px] text-muted-foreground">
-        {fmtTime(ev.created_at, tag, { hour: "numeric", minute: "2-digit", second: "2-digit" })}
+        {fmtTime(ev.created_at, tag, timeOptions(tag, { second: "2-digit" }))}
       </span>
       <span className={cn("w-32 shrink-0 font-mono text-[10px]", cls)}>
         {ev.event_type}

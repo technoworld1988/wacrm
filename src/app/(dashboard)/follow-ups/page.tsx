@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
 import { SequenceEditor } from "@/components/followups/sequence-editor";
 import { formatWhen, sendJson, type Enrollment, type Sequence } from "@/components/followups/shared";
 import { useIntlTag } from "@/hooks/use-intl-tag";
+import { LocalNum } from "@/components/ui/local-num";
 
 interface ReminderRow {
   id: string;
@@ -195,7 +196,7 @@ function FollowUpsInner() {
           >
             {k === "today" ? t("tabToday") : t("tabSequences")}
             {k === "today" && !loading && todayCount > 0 && (
-              <span className="ml-1.5 rounded-full bg-primary px-1.5 text-[11px] text-primary-foreground">{todayCount}</span>
+              <span className="ml-1.5 rounded-full bg-primary px-1.5 text-[11px] text-primary-foreground"><LocalNum value={todayCount} /></span>
             )}
           </button>
         ))}

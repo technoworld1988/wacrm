@@ -23,7 +23,9 @@ export default getRequestConfig(async () => {
   }
 
   return {
-    locale,
+    // Pin the digit system for ICU numbers ({count}, plurals, dates in
+    // messages): Safari would otherwise print 0-9 for Bengali.
+    locale: locale === 'bn' ? 'bn-u-nu-beng' : locale,
     messages
   };
 });

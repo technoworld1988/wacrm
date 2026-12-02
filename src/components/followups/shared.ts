@@ -1,4 +1,4 @@
-import type { IntlTag } from "@/lib/i18n/format";
+import { timeOptions, type IntlTag } from "@/lib/i18n/format";
 // Shared client-side types + helpers for the follow-ups UI.
 
 export interface SequenceStep {
@@ -55,7 +55,7 @@ export async function sendJson(
 /** "Today, 10:00 am" / "Tomorrow, …" / "Fri 28 Nov, …" in the viewer's locale. */
 export function formatWhen(iso: string, tag: IntlTag = "en-IN", now: Date = new Date()): string {
   const d = new Date(iso);
-  const time = d.toLocaleTimeString(tag, { hour: "numeric", minute: "2-digit" });
+  const time = d.toLocaleTimeString(tag, timeOptions(tag));
   const dayStart = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
   const diffDays = Math.round((dayStart(d) - dayStart(now)) / 86_400_000);
   const rtf = new Intl.RelativeTimeFormat(tag, { numeric: "auto" });

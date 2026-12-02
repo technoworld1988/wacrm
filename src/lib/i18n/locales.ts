@@ -23,6 +23,11 @@ export function isSupportedLocale(v: unknown): v is AppLocale {
   return typeof v === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(v)
 }
 
+/** 'bn-u-nu-beng' → 'bn' (the active locale carries a digit-system tag). */
+export function baseLocale(locale: string): string {
+  return locale.split('-')[0]
+}
+
 export function defaultLocale(): AppLocale {
   const env = process.env.NEXT_PUBLIC_APP_LOCALE
   return isSupportedLocale(env) ? env : 'en'

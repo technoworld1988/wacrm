@@ -77,6 +77,7 @@ import { SettingsPanelHead } from './settings-panel-head';
 import { ROLE_META } from './role-meta';
 import { type IntlTag } from "@/lib/i18n/format";
 import { useIntlTag } from "@/hooks/use-intl-tag";
+import { LocalNum } from "@/components/ui/local-num";
 
 interface Member {
   user_id: string;
@@ -485,7 +486,7 @@ export function MembersTab() {
               {t('pendingInvitations')}
             </h3>
             <Badge className="bg-muted text-muted-foreground border-border">
-              {invitations.length}
+              <LocalNum value={invitations.length} />
             </Badge>
           </div>
           {/* P10 — make the no-resend design explicit. Admins were

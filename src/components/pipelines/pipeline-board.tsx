@@ -22,6 +22,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { formatCurrency } from "@/lib/currency";
 import { useTranslations } from "next-intl";
 import { useIntlTag } from "@/hooks/use-intl-tag";
+import { LocalNum } from "@/components/ui/local-num";
 
 interface PipelineBoardProps {
   stages: PipelineStage[];
@@ -224,7 +225,7 @@ function StageColumn({
           {stage.name}
         </h3>
         <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-          {deals.length}
+          <LocalNum value={deals.length} />
         </span>
       </div>
       <p className="text-xs text-muted-foreground">

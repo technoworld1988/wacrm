@@ -6,14 +6,14 @@ import { Languages } from "lucide-react";
 import { useLocale } from "next-intl";
 
 import { cn } from "@/lib/utils";
-import { LOCALE_LABELS, SUPPORTED_LOCALES, rememberLocale } from "@/lib/i18n/locales";
+import { LOCALE_LABELS, SUPPORTED_LOCALES, baseLocale, rememberLocale } from "@/lib/i18n/locales";
 
 /**
  * Compact language pills for pages shown before sign-in (login, sign-up,
  * password reset, demo). Same cookie as Settings → Appearance & language.
  */
 export function LanguageSwitcher({ className }: { className?: string }) {
-  const current = useLocale();
+  const current = baseLocale(useLocale());
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 

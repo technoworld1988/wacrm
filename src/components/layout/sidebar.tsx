@@ -117,6 +117,7 @@ interface SidebarProps {
 }
 
 import { useTranslations } from "next-intl";
+import { LocalNum } from "@/components/ui/local-num";
 
 export function Sidebar({ open = false, onClose }: SidebarProps) {
   const t = useTranslations("Sidebar");
@@ -271,7 +272,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                         aria-label={t("unreadNotifications", { count: unreadNotifications })}
                         className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground"
                       >
-                        {unreadNotifications > 9 ? "9+" : unreadNotifications}
+                        {unreadNotifications > 9 ? <><LocalNum value={9} />+</> : <LocalNum value={unreadNotifications} />}
                       </span>
                     )}
                   </Link>
