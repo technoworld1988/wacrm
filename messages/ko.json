@@ -3281,5 +3281,32 @@
     "noTemplate": "템플릿 없음",
     "variableLabel": "변수 {n} 값",
     "settingsSaved": "설정이 저장되었습니다"
+  },
+  "DemoPage": {
+    "metaTitle": "WCRM live demo",
+    "metaDescription": "Try WCRM, the WhatsApp CRM by TECHNO WORLD, with sample data. No sign-up needed.",
+    "title": "Try WCRM — the WhatsApp CRM for your business",
+    "intro": "Open a live demo of <strong>Sharma Interiors</strong>, a sample business with real-looking chats, leads and follow-ups. No sign-up, and nothing is sent to anyone.",
+    "errorBusy": "Too many tries from this network. Please wait a few minutes and try again.",
+    "errorFailed": "The demo couldn’t open just now. Please try again in a minute.",
+    "continue": "Continue the demo",
+    "open": "Open live demo",
+    "whatsapp": "Talk to us on WhatsApp",
+    "whatsappText": "Hi, I saw the WCRM demo and want to know more.",
+    "signedInElsewhere": "You’re signed in as {email}. Opening the demo signs you out of that account in this browser — use a private window to keep both.",
+    "whatToTry": "What to try",
+    "tryInboxTitle": "Inbox",
+    "tryInboxText": "Every WhatsApp chat in one place, shared with your team, with notes and tags.",
+    "tryFollowUpsTitle": "Follow-ups",
+    "tryFollowUpsText": "Today’s list of who to call, and automatic follow-up messages that stop when the customer replies.",
+    "tryPipelinesTitle": "Pipelines",
+    "tryPipelinesText": "Every enquiry as a deal card: New → Site visit → Quote → Won.",
+    "tryBroadcastsTitle": "Broadcasts",
+    "tryBroadcastsText": "Send an offer to hundreds of customers and see who read and replied.",
+    "tryAutomationsTitle": "Automations & AI",
+    "tryAutomationsText": "Instant replies to new enquiries, after-hours messages and AI answers.",
+    "footer": "WCRM by TECHNO WORLD, Kolkata · Official WhatsApp Business Platform",
+    "privacy": "Privacy",
+    "terms": "Terms"
   }
 }

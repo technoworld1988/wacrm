@@ -5,7 +5,9 @@
  *
  * Browser-safe: no server imports.
  */
-export const SUPPORTED_LOCALES = ['en', 'hi', 'bn', 'es', 'pt', 'ko'] as const
+/** Offered to people. (es/pt/ko catalogues still exist for the upstream
+ *  project but are no longer offered in WCRM.) */
+export const SUPPORTED_LOCALES = ['en', 'hi', 'bn'] as const
 export type AppLocale = (typeof SUPPORTED_LOCALES)[number]
 
 export const LOCALE_COOKIE = 'WCRM_LOCALE'
@@ -15,9 +17,6 @@ export const LOCALE_LABELS: Record<AppLocale, string> = {
   en: 'English',
   hi: 'हिन्दी',
   bn: 'বাংলা',
-  es: 'Español',
-  pt: 'Português',
-  ko: '한국어',
 }
 
 export function isSupportedLocale(v: unknown): v is AppLocale {

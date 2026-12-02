@@ -3281,5 +3281,32 @@
     "noTemplate": "कोई टेम्पलेट नहीं",
     "variableLabel": "वेरिएबल {n} की वैल्यू",
     "settingsSaved": "सेटिंग्स सेव हो गईं"
+  },
+  "DemoPage": {
+    "metaTitle": "WCRM लाइव डेमो",
+    "metaDescription": "TECHNO WORLD का WhatsApp CRM, WCRM, सैंपल डेटा के साथ आज़माएं। साइन अप की ज़रूरत नहीं।",
+    "title": "WCRM आज़माएं — आपके बिज़नेस के लिए WhatsApp CRM",
+    "intro": "<strong>Sharma Interiors</strong> का लाइव डेमो खोलें — एक सैंपल बिज़नेस, असली जैसी चैट, लीड और फ़ॉलो-अप के साथ। कोई साइन अप नहीं, और किसी को कुछ नहीं भेजा जाता।",
+    "errorBusy": "इस नेटवर्क से बहुत बार कोशिश हुई। कुछ मिनट रुककर फिर कोशिश करें।",
+    "errorFailed": "अभी डेमो नहीं खुल सका। एक मिनट बाद फिर कोशिश करें।",
+    "continue": "डेमो जारी रखें",
+    "open": "लाइव डेमो खोलें",
+    "whatsapp": "WhatsApp पर हमसे बात करें",
+    "whatsappText": "नमस्ते, मैंने WCRM का डेमो देखा और ज़्यादा जानना चाहता/चाहती हूं।",
+    "signedInElsewhere": "आप {email} से साइन इन हैं। डेमो खोलने पर इस ब्राउज़र में वह अकाउंट साइन आउट हो जाएगा — दोनों रखने के लिए प्राइवेट विंडो इस्तेमाल करें।",
+    "whatToTry": "क्या आज़माएं",
+    "tryInboxTitle": "इनबॉक्स",
+    "tryInboxText": "हर WhatsApp चैट एक जगह, टीम के साथ साझा, नोट्स और टैग के साथ।",
+    "tryFollowUpsTitle": "फ़ॉलो-अप",
+    "tryFollowUpsText": "आज किसे कॉल करना है उसकी लिस्ट, और अपने आप जाने वाले फ़ॉलो-अप मैसेज जो ग्राहक के जवाब देते ही रुक जाते हैं।",
+    "tryPipelinesTitle": "पाइपलाइन",
+    "tryPipelinesText": "हर पूछताछ एक डील कार्ड: नई → साइट विज़िट → कोटेशन → जीती।",
+    "tryBroadcastsTitle": "ब्रॉडकास्ट",
+    "tryBroadcastsText": "सैकड़ों ग्राहकों को ऑफ़र भेजें और देखें किसने पढ़ा और जवाब दिया।",
+    "tryAutomationsTitle": "ऑटोमेशन और AI",
+    "tryAutomationsText": "नई पूछताछ पर तुरंत जवाब, ऑफ़िस के बाद के मैसेज और AI जवाब।",
+    "footer": "WCRM — TECHNO WORLD, कोलकाता · आधिकारिक WhatsApp Business Platform",
+    "privacy": "गोपनीयता",
+    "terms": "शर्तें"
   }
 }
