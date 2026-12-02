@@ -1976,7 +1976,7 @@
       "overview": "개요",
       "profile": "내 프로필",
       "security": "로그인 & 보안",
-      "appearance": "화면 설정",
+      "appearance": "화면 및 언어",
       "whatsapp": "WhatsApp",
       "templates": "템플릿",
       "quick-replies": "빠른 답장",
@@ -2045,7 +2045,7 @@
       "fullNamePlaceholder": "김민지"
     },
     "appearance": {
-      "title": "화면 설정",
+      "title": "화면 및 언어",
       "description": "앱 전체에서 사용할 모드와 강조 색상을 설정합니다. 이 기기에 저장되며, 바로 적용되니 자유롭게 시도해보세요.",
       "mode": "모드",
       "colorMode": "색상 모드",
@@ -2053,7 +2053,9 @@
       "active": "사용 중",
       "accentColor": "강조 색상",
       "useTheme": "{name} 테마 사용",
-      "themeId": "테마 ID: {id}"
+      "themeId": "테마 ID: {id}",
+      "language": "언어",
+      "languageHint": "이 기기에서 앱의 표시 언어를 바꿉니다. 고객 메시지는 번역되지 않습니다."
     },
     "security": {
       "title": "로그인 & 보안",

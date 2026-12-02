@@ -1976,7 +1976,7 @@
       "overview": "Overview",
       "profile": "Your profile",
       "security": "Login & security",
-      "appearance": "Appearance",
+      "appearance": "Appearance & language",
       "whatsapp": "WhatsApp",
       "templates": "Templates",
       "quick-replies": "Quick replies",
@@ -2045,7 +2045,7 @@
       "fullNamePlaceholder": "Ada Lovelace"
     },
     "appearance": {
-      "title": "Appearance",
+      "title": "Appearance & language",
       "description": "Set the mode and accent colour used across the app. Saved to this device — try it, it changes live.",
       "mode": "Mode",
       "colorMode": "Color mode",
@@ -2053,7 +2053,9 @@
       "active": "Active",
       "accentColor": "Accent color",
       "useTheme": "Use {name} theme",
-      "themeId": "Theme id: {id}"
+      "themeId": "Theme id: {id}",
+      "language": "Language",
+      "languageHint": "Changes the app's words for you on this device. Customer messages are not translated."
     },
     "security": {
       "title": "Login & security",

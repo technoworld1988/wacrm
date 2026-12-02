@@ -1,11 +1,19 @@
 "use client";
 
-import { Check, Moon, Palette, SunMoon, Sun } from "lucide-react";
+import { useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { Check, Languages, Moon, Palette, SunMoon, Sun } from "lucide-react";
 
 import { useTheme } from "@/hooks/use-theme";
 import { MODES, THEMES, type Mode, type ThemeId } from "@/lib/themes";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  LOCALE_LABELS,
+  rememberLocale,
+  SUPPORTED_LOCALES,
+  type AppLocale,
+} from "@/lib/i18n/locales";
 import { SettingsPanelHead } from "./settings-panel-head";
 
 /**
@@ -31,7 +39,9 @@ export function AppearancePanel() {
         description={t("description")}
       />
 
-      <div className="space-y-4">
+      <LanguagePicker />
+
+      <div className="mt-8 space-y-4">
         <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
           <SunMoon className="size-4 text-muted-foreground" />
           {t("mode")}
@@ -74,6 +84,63 @@ export function AppearancePanel() {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * Language for this person on this device. Stored in a cookie the server
+ * reads on every request (src/i18n/request.ts), then the page re-renders.
+ */
+function LanguagePicker() {
+  const t = useTranslations("Settings.appearance");
+  const current = useLocale();
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+
+  const pick = (locale: AppLocale) => {
+    if (locale === current) return;
+    rememberLocale(locale);
+    startTransition(() => router.refresh());
+  };
+
+  return (
+    <div className="space-y-4">
+      <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+        <Languages className="size-4 text-muted-foreground" />
+        {t("language")}
+      </h3>
+      <p className="text-xs text-muted-foreground">{t("languageHint")}</p>
+      <div
+        role="radiogroup"
+        aria-label={t("language")}
+        aria-busy={pending}
+        className="grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3"
+      >
+        {SUPPORTED_LOCALES.map((locale) => {
+          const isActive = locale === current;
+          return (
+            <button
+              key={locale}
+              type="button"
+              role="radio"
+              aria-checked={isActive}
+              lang={locale}
+              disabled={pending}
+              onClick={() => pick(locale)}
+              className={cn(
+                "flex items-center justify-between gap-2 rounded-lg border bg-card px-4 py-3 text-left text-sm font-semibold text-foreground transition-colors disabled:opacity-60",
+                isActive
+                  ? "border-primary/60 ring-2 ring-primary/40"
+                  : "border-border hover:bg-muted/40",
+              )}
+            >
+              {LOCALE_LABELS[locale]}
+              {isActive && <Check className="h-4 w-4 text-primary" aria-hidden />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 

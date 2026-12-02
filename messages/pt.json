@@ -1976,7 +1976,7 @@
       "overview": "Visão geral",
       "profile": "Seu perfil",
       "security": "Login e segurança",
-      "appearance": "Aparência",
+      "appearance": "Aparência e idioma",
       "whatsapp": "WhatsApp",
       "templates": "Modelos",
       "quick-replies": "Respostas rápidas",
@@ -2045,7 +2045,7 @@
       "fullNamePlaceholder": "Maria Souza"
     },
     "appearance": {
-      "title": "Aparência",
+      "title": "Aparência e idioma",
       "description": "Defina o modo e a cor de destaque usados no app. Salvo neste dispositivo — experimente, a mudança é imediata.",
       "mode": "Modo",
       "colorMode": "Modo de cor",
@@ -2053,7 +2053,9 @@
       "active": "Ativo",
       "accentColor": "Cor de destaque",
       "useTheme": "Usar o tema {name}",
-      "themeId": "ID do tema: {id}"
+      "themeId": "ID do tema: {id}",
+      "language": "Idioma",
+      "languageHint": "Muda os textos do app para você neste dispositivo. As mensagens dos clientes não são traduzidas."
     },
     "security": {
       "title": "Login e segurança",

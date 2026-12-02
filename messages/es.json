@@ -1976,7 +1976,7 @@
       "overview": "Resumen",
       "profile": "Tu perfil",
       "security": "Acceso y seguridad",
-      "appearance": "Apariencia",
+      "appearance": "Apariencia e idioma",
       "whatsapp": "WhatsApp",
       "templates": "Plantillas",
       "quick-replies": "Respuestas rápidas",
@@ -2045,7 +2045,7 @@
       "fullNamePlaceholder": "María García"
     },
     "appearance": {
-      "title": "Apariencia",
+      "title": "Apariencia e idioma",
       "description": "Define el modo y el color de acento que se usan en toda la app. Se guarda en este dispositivo; pruébalo, cambia al instante.",
       "mode": "Modo",
       "colorMode": "Modo de color",
@@ -2053,7 +2053,9 @@
       "active": "Activo",
       "accentColor": "Color de acento",
       "useTheme": "Usar el tema {name}",
-      "themeId": "ID del tema: {id}"
+      "themeId": "ID del tema: {id}",
+      "language": "Idioma",
+      "languageHint": "Cambia los textos de la app para ti en este dispositivo. Los mensajes de clientes no se traducen."
     },
     "security": {
       "title": "Acceso y seguridad",
