@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export const DEFAULT_LOGO = "/brand/technoworld-logo.webp";
 export const DEFAULT_BRAND_NAME = "TECHNO WORLD";
 /** Where "Contact us" buttons point when an account is paused. */
-export const SUPPORT_WHATSAPP = "https://wa.me/917603066711";
+export { SUPPORT_WHATSAPP } from "@/lib/brand/contact";
 
 export interface BrandInfo {
   whiteLabel: boolean;

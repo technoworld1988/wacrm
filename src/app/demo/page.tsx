@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { DEMO_VISITOR_EMAIL } from "@/lib/demo/provision";
-import { SUPPORT_WHATSAPP } from "@/components/brand/brand";
+import { SUPPORT_WHATSAPP } from "@/lib/brand/contact";
 
 // Public landing for the live demo — the page ads link to. One button
 // signs the visitor into a read-only sample account (see
@@ -36,7 +36,7 @@ export default async function DemoPage({ searchParams }: { searchParams: Promise
   } = await supabase.auth.getUser();
   const isVisitor = user?.email === DEMO_VISITOR_EMAIL;
   const signedInElsewhere = Boolean(user) && !isVisitor;
-  const whatsapp = `${SUPPORT_WHATSAPP}?text=${encodeURIComponent("Hi, I want to know more about WCRM and the Founding offer.")}`;
+  const whatsapp = `${SUPPORT_WHATSAPP}?text=${encodeURIComponent("Hi, I saw the WCRM demo and want to know more.")}`;
 
   return (
     <div className="min-h-screen bg-[#F1F2FA] text-[#1B1655]">
