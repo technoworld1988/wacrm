@@ -987,7 +987,8 @@
       "toastDraftSaved": "초안이 저장되었습니다",
       "broadcastFailed": "브로드캐스트 실패",
       "toastSendTakenOver": "다른 전송 작업이 이 브로드캐스트를 넘겨받아 이 탭에서는 전송을 중단했습니다. 브로드캐스트를 열어 진행 상황을 확인하세요.",
-      "toastSendInterrupted": "서버 연결이 끊겨 전송이 중단되었습니다. 브로드캐스트를 열고 이어서 발송을 눌러 남은 수신자에게 보내세요. 버튼은 5분 이내에 표시됩니다."
+      "toastSendInterrupted": "서버 연결이 끊겨 전송이 중단되었습니다. 브로드캐스트를 열고 이어서 발송을 눌러 남은 수신자에게 보내세요. 버튼은 5분 이내에 표시됩니다.",
+      "toastScheduled": "브로드캐스트가 예약되었습니다"
     },
     "wizard": {
       "next": "다음",
@@ -1099,7 +1100,25 @@
         "estimatedReach": "예상 도달 수",
         "language": "언어",
         "confirmTitle": "브로드캐스트 확인",
-        "confirmDesc": "<b>{template}</b> 템플릿으로 연락처 <b>{count, number}</b>명에게 이 브로드캐스트를 보내려고 합니다. 이 작업은 되돌릴 수 없습니다."
+        "confirmDesc": "<b>{template}</b> 템플릿으로 연락처 <b>{count, number}</b>명에게 이 브로드캐스트를 보내려고 합니다. 이 작업은 되돌릴 수 없습니다.",
+        "whenTitle": "발송 시점",
+        "modeNow": "지금 보내기",
+        "modeLater": "예약 발송",
+        "date": "날짜",
+        "time": "시간 (인도)",
+        "repeat": "반복",
+        "repeat_none": "한 번",
+        "repeat_weekly": "매주",
+        "repeat_monthly": "매월",
+        "tooSoon": "지금부터 최소 5분 이후의 시간을 선택하세요.",
+        "whenHint": "{when}에 발송됩니다. 이 페이지를 닫아도 자동으로 발송됩니다.",
+        "audienceAtSendTime": "대상은 발송 시점에 계산되므로 그 전에 추가한 연락처도 포함됩니다.",
+        "mediaNote": "이 템플릿에는 미디어 헤더가 있습니다. 예약 발송은 이전 단계에서 붙여넣은 파일이 아닌 템플릿에 저장된 파일을 사용합니다.",
+        "scheduleButton": "예약",
+        "scheduledFor": "{when} 예약됨 (인도 시간)",
+        "repeatsHint": "반복: {repeat}. 각 발송은 별도의 브로드캐스트로 표시됩니다.",
+        "cancelSchedule": "예약 취소",
+        "cancelled": "예약이 취소되어 임시 저장으로 보관되었습니다"
       }
     },
     "sending": {
@@ -1359,6 +1378,20 @@
         },
         "when": "{subject} 조건",
         "noUrl": "URL 없음"
+      },
+      "timeBased": {
+        "frequency": "빈도",
+        "daily": "매일",
+        "weekly": "매주",
+        "monthly": "매월",
+        "time": "시간 (인도)",
+        "weekdays": "요일",
+        "monthDay": "날짜",
+        "audience": "받는 사람",
+        "audienceAll": "전체 연락처",
+        "audienceTags": "이 태그가 있는 연락처",
+        "noTags": "아직 태그가 없습니다. 연락처에서 만드세요.",
+        "hint": "해당 시간에 대상의 모든 연락처에 실행됩니다. WhatsApp은 24시간 내 메시지가 없는 사람에게 자유 메시지를 차단하므로 승인된 템플릿 단계만 사용할 수 있습니다. 짧은 달에는 29–31일이 마지막 날에 실행됩니다."
       }
     }
   },
@@ -2719,9 +2752,11 @@
       "keywordRequired": "키워드가 하나 이상 필요합니다",
       "keywordsEmpty": "키워드는 빈 문자열일 수 없습니다",
       "matchTypeInvalid": "일치 유형은 \"exact\", \"contains\" 또는 \"word\"여야 합니다",
-      "scheduleRequired": "일정은 필수입니다",
+      "scheduleRequired": "실행 시점(빈도, 요일/날짜, 시간)을 선택하세요",
       "replyIdRequired": "응답 ID가 하나 이상 필요합니다",
-      "replyIdsEmpty": "응답 ID는 빈 문자열일 수 없습니다"
+      "replyIdsEmpty": "응답 ID는 빈 문자열일 수 없습니다",
+      "audienceRequired": "받는 사람을 선택하세요: 전체 연락처 또는 태그가 있는 연락처",
+      "timeBasedTemplatesOnly": "시간 기반 자동화는 승인된 템플릿만 보낼 수 있습니다 (WhatsApp은 24시간 내 메시지가 없는 사람에게 자유 메시지를 차단합니다)"
     },
     "templates": {
       "nameRequired": "템플릿 이름은 필수입니다.",

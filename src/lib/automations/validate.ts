@@ -2,6 +2,7 @@ import type { AutomationTriggerType } from '@/types'
 import { validateInteractivePayload } from '@/lib/whatsapp/interactive'
 import { getT } from '@/lib/i18n/translate'
 import { isValidTimeZone } from './time-of-day'
+import { isValidSchedule } from '@/lib/scheduling/schedule'
 
 const t = getT('Validation.automations')
 
@@ -31,7 +32,15 @@ interface StepLike {
   branches?: { yes?: StepLike[]; no?: StepLike[] }
 }
 
-export function validateStepsForActivation(steps: StepLike[]): ValidationIssue[] {
+/** Steps a Time-Based automation may not use: it messages contacts who
+ *  have not written in, so only approved templates are allowed — Meta
+ *  rejects free-form messages outside the 24-hour customer window. */
+const FREE_FORM_SENDS = new Set(['send_message', 'send_buttons', 'send_list'])
+
+export function validateStepsForActivation(
+  steps: StepLike[],
+  triggerType?: AutomationTriggerType | string,
+): ValidationIssue[] {
   const issues: ValidationIssue[] = []
   if (!Array.isArray(steps) || steps.length === 0) {
     issues.push({
@@ -41,7 +50,21 @@ export function validateStepsForActivation(steps: StepLike[]): ValidationIssue[]
     return issues
   }
   walk(steps, '', issues)
+  if (triggerType === 'time_based') walkTemplatesOnly(steps, '', issues)
   return issues
+}
+
+function walkTemplatesOnly(steps: StepLike[], prefix: string, issues: ValidationIssue[]): void {
+  steps.forEach((s, i) => {
+    const path = `${prefix}steps[${i}]`
+    if (FREE_FORM_SENDS.has(s.step_type)) {
+      issues.push({ path, message: t('timeBasedTemplatesOnly') })
+    }
+    if (s.step_type === 'condition' && s.branches) {
+      if (s.branches.yes) walkTemplatesOnly(s.branches.yes, `${path}.yes.`, issues)
+      if (s.branches.no) walkTemplatesOnly(s.branches.no, `${path}.no.`, issues)
+    }
+  })
 }
 
 function walk(steps: StepLike[], prefix: string, issues: ValidationIssue[]): void {
@@ -196,8 +219,16 @@ export function validateTriggerForActivation(
       })
     }
   } else if (triggerType === 'time_based') {
-    if (!nonEmpty(cfg.schedule)) {
+    if (!isValidSchedule(cfg)) {
       issues.push({ path: 'trigger.schedule', message: t('scheduleRequired') })
+    }
+    const audience = cfg.audience as { type?: unknown; tagIds?: unknown } | undefined
+    if (
+      !audience ||
+      (audience.type !== 'all' && audience.type !== 'tags') ||
+      (audience.type === 'tags' && (!Array.isArray(audience.tagIds) || audience.tagIds.length === 0))
+    ) {
+      issues.push({ path: 'trigger.audience', message: t('audienceRequired') })
     }
   } else if (triggerType === 'tag_added') {
     if (!nonEmpty(cfg.tag_id)) {

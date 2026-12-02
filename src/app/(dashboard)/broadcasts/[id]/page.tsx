@@ -43,6 +43,7 @@ import {
 } from '@/lib/broadcast-status';
 import { isBroadcastDeliveryInFlight } from '@/lib/whatsapp/broadcast-delivery-lease';
 import { useTranslations } from 'next-intl';
+import { ScheduleBanner } from '@/components/broadcasts/schedule-banner';
 
 interface StatCardProps {
   label: string;
@@ -415,6 +416,8 @@ export default function BroadcastDetailPage() {
           </Button>
         )}
       </div>
+
+      <ScheduleBanner broadcast={broadcast} onChanged={() => router.push('/broadcasts')} />
 
       {/* Resume / retry (issue #472). Only rendered when there is
           actually something outstanding. */}

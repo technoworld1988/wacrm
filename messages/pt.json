@@ -987,7 +987,8 @@
       "toastDraftSaved": "Rascunho salvo",
       "broadcastFailed": "Falha no disparo",
       "toastSendTakenOver": "Outro envio assumiu esta transmissão, então esta aba parou de enviar. Abra a transmissão para acompanhar o progresso.",
-      "toastSendInterrupted": "O envio parou porque a conexão com o servidor caiu. Abra a transmissão e use Retomar envio para enviar aos destinatários restantes. O botão aparece em até 5 minutos."
+      "toastSendInterrupted": "O envio parou porque a conexão com o servidor caiu. Abra a transmissão e use Retomar envio para enviar aos destinatários restantes. O botão aparece em até 5 minutos.",
+      "toastScheduled": "Transmissão agendada"
     },
     "wizard": {
       "next": "Avançar",
@@ -1099,7 +1100,25 @@
         "estimatedReach": "Alcance estimado",
         "language": "Idioma",
         "confirmTitle": "Confirmar disparo",
-        "confirmDesc": "Você está prestes a enviar este disparo para <b>{count, number}</b> {count, plural, =1 {contato} other {contatos}} usando o modelo <b>{template}</b>. Esta ação não pode ser desfeita."
+        "confirmDesc": "Você está prestes a enviar este disparo para <b>{count, number}</b> {count, plural, =1 {contato} other {contatos}} usando o modelo <b>{template}</b>. Esta ação não pode ser desfeita.",
+        "whenTitle": "Quando enviar",
+        "modeNow": "Enviar agora",
+        "modeLater": "Agendar",
+        "date": "Data",
+        "time": "Hora (Índia)",
+        "repeat": "Repetir",
+        "repeat_none": "Uma vez",
+        "repeat_weekly": "Toda semana",
+        "repeat_monthly": "Todo mês",
+        "tooSoon": "Escolha um horário pelo menos 5 minutos a partir de agora.",
+        "whenHint": "Será enviado {when}. Pode fechar esta página — o envio é automático.",
+        "audienceAtSendTime": "O público é calculado no envio, então contatos adicionados até lá são incluídos.",
+        "mediaNote": "Este modelo tem cabeçalho de mídia. Um envio agendado usa o arquivo salvo no modelo, não o colado na etapa anterior.",
+        "scheduleButton": "Agendar",
+        "scheduledFor": "Agendada para {when} (horário da Índia)",
+        "repeatsHint": "Repete: {repeat}. Cada envio aparece como uma transmissão própria.",
+        "cancelSchedule": "Cancelar agendamento",
+        "cancelled": "Agendamento cancelado — mantido como rascunho"
       }
     },
     "sending": {
@@ -1359,6 +1378,20 @@
         },
         "when": "quando {subject}",
         "noUrl": "sem URL"
+      },
+      "timeBased": {
+        "frequency": "Frequência",
+        "daily": "Todo dia",
+        "weekly": "Toda semana",
+        "monthly": "Todo mês",
+        "time": "Hora (Índia)",
+        "weekdays": "Nestes dias",
+        "monthDay": "Dia do mês",
+        "audience": "Enviar para",
+        "audienceAll": "Todos os contatos",
+        "audienceTags": "Contatos com estas etiquetas",
+        "noTags": "Ainda não há etiquetas — crie uma em Contatos.",
+        "hint": "Executa para cada contato do público nesse horário. Só é possível usar passos com modelos aprovados, pois o WhatsApp bloqueia mensagens livres para quem não escreveu nas últimas 24 horas. Se o mês for mais curto, os dias 29–31 executam no último dia."
       }
     }
   },
@@ -2719,9 +2752,11 @@
       "keywordRequired": "é necessária pelo menos uma palavra-chave",
       "keywordsEmpty": "as palavras-chave não podem ser vazias",
       "matchTypeInvalid": "o tipo de correspondência deve ser \"exact\", \"contains\" ou \"word\"",
-      "scheduleRequired": "o agendamento é obrigatório",
+      "scheduleRequired": "Escolha quando executa: frequência, dia e hora",
       "replyIdRequired": "é necessário pelo menos um ID de resposta",
-      "replyIdsEmpty": "os IDs de resposta não podem ser vazios"
+      "replyIdsEmpty": "os IDs de resposta não podem ser vazios",
+      "audienceRequired": "Escolha quem recebe: todos os contatos ou contatos com uma etiqueta",
+      "timeBasedTemplatesOnly": "Automações por horário só podem enviar modelos aprovados (o WhatsApp bloqueia mensagens livres para quem não escreveu nas últimas 24 horas)"
     },
     "templates": {
       "nameRequired": "O nome do modelo é obrigatório.",

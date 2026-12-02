@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react"
 import { useRouter } from "next/navigation"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
 import {
   ArrowLeft,
@@ -892,26 +892,140 @@ function TriggerCard({
               </div>
             )}
             {type === "time_based" && (
-              <div>
-                <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                  {t("schedule")}
-                </label>
-                <Input
-                  placeholder={t("schedulePlaceholder")}
-                  value={(config.schedule as string) ?? ""}
-                  onChange={(e) =>
-                    onConfigChange({ ...config, schedule: e.target.value })
-                  }
-                  className="bg-muted text-foreground"
-                />
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  {t("scheduleHint")}
-                </p>
-              </div>
+              <TimeBasedConfig config={config} onChange={onConfigChange} t={t} />
             )}
           </div>
         )}
       </div>
+    </div>
+  )
+}
+
+const WEEKDAYS = [1, 2, 3, 4, 5, 6, 0] as const
+
+/** Time-Based trigger: how often, which day(s), what time (India), and who. */
+function TimeBasedConfig({
+  config,
+  onChange,
+  t,
+}: {
+  config: Record<string, unknown>
+  onChange: (c: Record<string, unknown>) => void
+  t: ReturnType<typeof useTranslations>
+}) {
+  const { tags } = useResources()
+  const locale = useLocale()
+  const frequency = (config.frequency as string) ?? "daily"
+  const time = (config.time as string) ?? "10:00"
+  const weekdays = (config.weekdays as number[] | undefined) ?? [1]
+  const monthDay = (config.month_day as number | undefined) ?? 1
+  const audience = (config.audience as { type?: string; tagIds?: string[] } | undefined) ?? { type: "all" }
+  const tagIds = audience.tagIds ?? []
+
+  // Older automations stored a cron string; replace it with a real schedule.
+  const full = {
+    frequency,
+    time,
+    ...(frequency === "weekly" ? { weekdays } : {}),
+    ...(frequency === "monthly" ? { month_day: monthDay } : {}),
+    audience: audience.type === "tags" ? { type: "tags", tagIds } : { type: "all" },
+  }
+  useEffect(() => {
+    if (!config.frequency || !config.time || !config.audience) onChange(full)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const set = (patch: Record<string, unknown>) => onChange({ ...full, ...patch })
+  const dayName = (d: number) =>
+    new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + d)))
+
+  const selectClass = "h-9 w-full rounded-md border border-border bg-muted px-2 text-sm text-foreground"
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">{t("timeBased.frequency")}</label>
+          <select value={frequency} onChange={(e) => set({ frequency: e.target.value })} className={selectClass}>
+            <option value="daily">{t("timeBased.daily")}</option>
+            <option value="weekly">{t("timeBased.weekly")}</option>
+            <option value="monthly">{t("timeBased.monthly")}</option>
+          </select>
+        </div>
+        <div>
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">{t("timeBased.time")}</label>
+          <Input type="time" value={time} onChange={(e) => set({ time: e.target.value })} className="bg-muted text-foreground" />
+        </div>
+      </div>
+      {frequency === "weekly" && (
+        <div>
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">{t("timeBased.weekdays")}</label>
+          <div className="flex flex-wrap gap-1.5">
+            {WEEKDAYS.map((d) => {
+              const on = weekdays.includes(d)
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => {
+                    const next = on ? weekdays.filter((x) => x !== d) : [...weekdays, d]
+                    set({ weekdays: next.length ? next : weekdays })
+                  }}
+                  className={`rounded-md border px-2.5 py-1 text-xs ${
+                    on ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground"
+                  }`}
+                >
+                  {dayName(d)}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+      {frequency === "monthly" && (
+        <div>
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">{t("timeBased.monthDay")}</label>
+          <select value={monthDay} onChange={(e) => set({ month_day: Number(e.target.value) })} className={selectClass}>
+            {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
+              <option key={d} value={d}>{d}</option>
+            ))}
+          </select>
+        </div>
+      )}
+      <div>
+        <label className="mb-1 block text-xs font-medium text-muted-foreground">{t("timeBased.audience")}</label>
+        <select
+          value={audience.type === "tags" ? "tags" : "all"}
+          onChange={(e) => set({ audience: e.target.value === "tags" ? { type: "tags", tagIds } : { type: "all" } })}
+          className={selectClass}
+        >
+          <option value="all">{t("timeBased.audienceAll")}</option>
+          <option value="tags">{t("timeBased.audienceTags")}</option>
+        </select>
+        {audience.type === "tags" && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {tags.length === 0 && <p className="text-xs text-muted-foreground">{t("timeBased.noTags")}</p>}
+            {tags.map((tg) => {
+              const on = tagIds.includes(tg.id)
+              return (
+                <button
+                  key={tg.id}
+                  type="button"
+                  onClick={() =>
+                    set({
+                      audience: { type: "tags", tagIds: on ? tagIds.filter((x) => x !== tg.id) : [...tagIds, tg.id] },
+                    })
+                  }
+                  className={`rounded-full border px-2.5 py-0.5 text-xs ${
+                    on ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground"
+                  }`}
+                >
+                  {tg.name}
+                </button>
+              )
+            })}
+          </div>
+        )}
+      </div>
+      <p className="text-[11px] text-muted-foreground">{t("timeBased.hint")}</p>
     </div>
   )
 }
