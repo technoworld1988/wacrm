@@ -340,6 +340,23 @@
         "hoursOnly": "{value}시간",
         "days": "{value}일 {remainder}시간",
         "daysOnly": "{value}일"
+      },
+      "metaCost": {
+        "title": "이번 달 WhatsApp 요금",
+        "description": "WhatsApp 메시지에 대한 Meta 집계",
+        "sample": "샘플",
+        "billing": "Meta 결제",
+        "approx": "추정치 · 이번 달 {count}건 전송됨",
+        "costUnavailable": "Meta가 이 계정의 비용 정보를 제공하지 않았습니다",
+        "marketing": "마케팅 (프로모션, 브로드캐스트)",
+        "utility": "유틸리티 (알림, 청구서, 업데이트)",
+        "authentication": "인증 (OTP)",
+        "service": "유료 답장 (무료 1,000건 이후)",
+        "messages": "{count}건",
+        "freeReplies": "이번 달 사용한 무료 답장",
+        "freeRepliesHint": "Meta는 번호당 매월 1,000건의 무료 답장을 제공하며, 이후 답장은 요금이 부과됩니다.",
+        "freeFromAds": "클릭 투 WhatsApp 광고로 시작된 대화라서 {count}건이 무료였습니다.",
+        "footnote": "Meta가 고객님의 결제 수단으로 직접 청구하며 세금이 추가됩니다. 최종 금액은 Meta 청구서에서 확인하세요."
       }
     }
   },

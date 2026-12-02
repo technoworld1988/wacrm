@@ -340,6 +340,23 @@
         "hoursOnly": "{value} h",
         "days": "{value} d {remainder} h",
         "daysOnly": "{value} d"
+      },
+      "metaCost": {
+        "title": "Cargos de WhatsApp este mes",
+        "description": "Cifras de Meta para tus mensajes de WhatsApp",
+        "sample": "Ejemplo",
+        "billing": "Facturación de Meta",
+        "approx": "Aproximado · {count} mensajes entregados este mes",
+        "costUnavailable": "Meta no compartió cifras de costo para esta cuenta",
+        "marketing": "Marketing (ofertas, difusiones)",
+        "utility": "Utilidad (recordatorios, facturas, avisos)",
+        "authentication": "Autenticación (OTP)",
+        "service": "Respuestas pagadas (tras las 1.000 gratis)",
+        "messages": "{count} msjs",
+        "freeReplies": "Respuestas gratis usadas este mes",
+        "freeRepliesHint": "Meta da 1.000 respuestas gratis por número cada mes; después, cada respuesta se cobra.",
+        "freeFromAds": "{count} mensajes fueron gratis porque el chat empezó desde un anuncio de clic a WhatsApp.",
+        "footnote": "Meta lo cobra a tu propio método de pago, más impuestos. Los importes finales están en tu factura de Meta."
       }
     }
   },
