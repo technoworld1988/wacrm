@@ -44,6 +44,7 @@ import { useTranslations } from 'next-intl';
 import { planCustomValueWrites } from '@/lib/contacts/custom-value-writes';
 import { contactHandle } from '@/lib/whatsapp/wa-identity';
 import { parseInternationalPhone } from '@/lib/whatsapp/phone-utils';
+import { MonthDayPicker } from '@/components/wishes/month-day-picker';
 
 interface ContactDetailViewProps {
   open: boolean;
@@ -59,6 +60,7 @@ export function ContactDetailView({
   onUpdated,
 }: ContactDetailViewProps) {
   const t = useTranslations('Contacts.detailView');
+  const tWishes = useTranslations('Wishes');
   const supabase = createClient();
   const { accountId, defaultCurrency } = useAuth();
 
@@ -77,6 +79,8 @@ export function ContactDetailView({
   const [editPhone, setEditPhone] = useState('');
   const [editEmail, setEditEmail] = useState('');
   const [editCompany, setEditCompany] = useState('');
+  const [editBirthday, setEditBirthday] = useState<string | null>(null);
+  const [editAnniversary, setEditAnniversary] = useState<string | null>(null);
   const [savingDetails, setSavingDetails] = useState(false);
 
   // Tags tab
@@ -116,6 +120,8 @@ export function ContactDetailView({
       setEditPhone(data.phone);
       setEditEmail(data.email ?? '');
       setEditCompany(data.company ?? '');
+      setEditBirthday(data.birthday ?? null);
+      setEditAnniversary(data.anniversary ?? null);
     }
     setLoading(false);
   }, [contactId, supabase]);
@@ -224,6 +230,10 @@ export function ContactDetailView({
         phone: editPhone.trim(),
         email: editEmail.trim() || null,
         company: editCompany.trim() || null,
+        // Only sent when changed, so saving works before the wishes
+        // database update (migration 069) is applied.
+        ...(editBirthday !== (contact?.birthday ?? null) ? { birthday: editBirthday } : {}),
+        ...(editAnniversary !== (contact?.anniversary ?? null) ? { anniversary: editAnniversary } : {}),
         updated_at: new Date().toISOString(),
       })
       .eq('id', contactId);
@@ -533,6 +543,14 @@ export function ContactDetailView({
                       onChange={(e) => setEditCompany(e.target.value)}
                       className="bg-muted border-border text-foreground h-8 text-sm"
                     />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-muted-foreground text-xs">{tWishes('birthday')}</Label>
+                    <MonthDayPicker value={editBirthday} onChange={setEditBirthday} label={tWishes('birthday')} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-muted-foreground text-xs">{tWishes('anniversary')}</Label>
+                    <MonthDayPicker value={editAnniversary} onChange={setEditAnniversary} label={tWishes('anniversary')} />
                   </div>
                   <Button
                     onClick={saveDetails}

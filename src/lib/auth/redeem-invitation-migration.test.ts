@@ -32,6 +32,10 @@ const tablesWithoutDomainData = new Set([
   // settings row is configuration.
   "invoices",
   "invoice_settings",
+  // Wishes (069): settings are configuration; the log hangs off contacts
+  // and cascades with them.
+  "wish_settings",
+  "wish_log",
 ]);
 
 function accountScopedTables(): Set<string> {

@@ -11,6 +11,7 @@ import type { AutomationContext } from '@/lib/automations/engine'
 import { processDueFollowUps } from '@/lib/followups/engine'
 import { processDueAppointmentReminders } from '@/lib/appointments/engine'
 import { processDuePaymentReminders } from '@/lib/invoices/engine'
+import { processDueWishes } from '@/lib/wishes/engine'
 
 /**
  * Drain due `automation_pending_executions` rows. Meant to be hit
@@ -56,6 +57,10 @@ export async function GET(request: Request) {
     console.error('[invoices] cron failed:', err)
     return 0
   })
+  const wishes = await processDueWishes().catch((err) => {
+    console.error('[wishes] cron failed:', err)
+    return 0
+  })
 
   const admin = supabaseAdmin()
   const { data: due, error } = await admin
@@ -67,7 +72,7 @@ export async function GET(request: Request) {
     .limit(50)
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  if (!due || due.length === 0) return NextResponse.json({ processed: 0, expired, requeued, followUps, reminders, payments })
+  if (!due || due.length === 0) return NextResponse.json({ processed: 0, expired, requeued, followUps, reminders, payments, wishes })
 
   let processed = 0
   for (const row of due) {
@@ -91,5 +96,5 @@ export async function GET(request: Request) {
     processed++
   }
 
-  return NextResponse.json({ processed, expired, requeued, followUps, reminders, payments })
+  return NextResponse.json({ processed, expired, requeued, followUps, reminders, payments, wishes })
 }

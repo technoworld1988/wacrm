@@ -3032,6 +3032,11 @@
       "noContact": "Escolha primeiro um contato do WhatsApp na fatura.",
       "windowClosed": "O cliente não mandou mensagem nas últimas 24 horas. Defina um template de lembrete em Empresa e lembretes para enviar agora.",
       "sendFailed": "O WhatsApp não conseguiu enviar. Verifique a conexão e o template."
+    },
+    "wishes": {
+      "invalid": "Invalid request.",
+      "variableRequired": "Fill in every template variable.",
+      "hourInvalid": "Choose a time between 7 AM and 7 PM."
     }
   },
   "AccountGate": {
@@ -3122,7 +3127,8 @@
     "quickTomorrow": "Amanhã 10h",
     "quick3days": "Em 3 dias",
     "quickWeek": "Em uma semana",
-    "panelNone": "Nenhum follow-up em andamento para este contato."
+    "panelNone": "Nenhum follow-up em andamento para este contato.",
+    "tabWishes": "Wishes"
   },
   "Appointments": {
     "title": "Agendamentos",
@@ -3279,5 +3285,41 @@
     "noTemplate": "Sem template",
     "variableLabel": "Valor da variável {n}",
     "settingsSaved": "Configurações salvas"
+  },
+  "Wishes": {
+    "birthday": "Birthday",
+    "anniversary": "Anniversary",
+    "day": "Day",
+    "month": "Month",
+    "clearDate": "Clear date",
+    "pendingTitle": "Wishes are almost ready",
+    "pendingHint": "This feature needs a one-time database update on the server. It will be switched on with the next update.",
+    "offBanner": "Wishes are off. Choose an approved birthday or anniversary template below to switch them on.",
+    "todayTitle": "Today",
+    "todayEmpty": "No birthdays or anniversaries today.",
+    "statusSent": "Wish sent",
+    "statusFailed": "Couldn't send: {error}",
+    "statusSending": "Sending…",
+    "statusWillSend": "Will be sent at {time}",
+    "statusOff": "Not sent — wishes are off",
+    "openChat": "Open chat",
+    "upcomingTitle": "Next 7 days",
+    "upcomingEmpty": "Nothing in the next 7 days.",
+    "inDays": "{count, plural, =1 {tomorrow} other {in # days}}",
+    "failedTitle": "Couldn't send (last 30 days)",
+    "genericError": "Something went wrong. Please try again.",
+    "saved": "Wish settings saved",
+    "settingsTitle": "Automatic wishes",
+    "settingsHint": "On each customer's birthday or anniversary, WCRM sends your approved greeting template on WhatsApp — once a year, between your chosen time and 8 PM (India time).",
+    "enabled": "Send wishes automatically",
+    "sendAt": "Send from",
+    "birthdayTemplate": "Birthday template",
+    "anniversaryTemplate": "Anniversary template",
+    "noTemplate": "No template (don't send)",
+    "variableLabel": "Value for variable {n}",
+    "noApprovedTemplates": "No approved templates yet. Create one in Settings → Templates and submit it to Meta first.",
+    "costHint": "Meta treats greetings as Marketing messages: about ₹0.86 + GST each, charged to your own Meta account. Customers who block your number won't get them.",
+    "datesHint": "Add dates on each contact (Contacts → Edit), or import a CSV with birthday and anniversary columns — formats like 25/12, 25-12-1990 or 25 Dec all work. The year is never needed.",
+    "save": "Save"
   }
 }

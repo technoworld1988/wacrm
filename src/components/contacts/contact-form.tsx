@@ -27,6 +27,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Loader2, AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { MonthDayPicker } from '@/components/wishes/month-day-picker';
 
 interface ContactFormProps {
   open: boolean;
@@ -48,6 +49,7 @@ export function ContactForm({
   onViewExisting,
 }: ContactFormProps) {
   const t = useTranslations('Contacts.form');
+  const tWishes = useTranslations('Wishes');
   const supabase = createClient();
   const { accountId } = useAuth();
   const isEdit = !!contact;
@@ -56,6 +58,8 @@ export function ContactForm({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
+  const [birthday, setBirthday] = useState<string | null>(null);
+  const [anniversary, setAnniversary] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   // Duplicate-phone detection for NEW contacts. `exact` (same digits)
@@ -77,6 +81,8 @@ export function ContactForm({
       setPhone(contact?.phone ?? '');
       setEmail(contact?.email ?? '');
       setCompany(contact?.company ?? '');
+      setBirthday(contact?.birthday ?? null);
+      setAnniversary(contact?.anniversary ?? null);
       setSelectedTagIds(contactTags.map((ct) => ct.tag_id));
       setDupMatch(null);
       fetchTags();
@@ -170,6 +176,9 @@ export function ContactForm({
             phone: phone.trim(),
             email: email.trim() || null,
             company: company.trim() || null,
+            // Only when changed: works before the wishes migration (069).
+            ...(birthday !== (contact?.birthday ?? null) ? { birthday } : {}),
+            ...(anniversary !== (contact?.anniversary ?? null) ? { anniversary } : {}),
             updated_at: new Date().toISOString(),
           })
           .eq('id', contactId);
@@ -184,6 +193,8 @@ export function ContactForm({
             phone: phone.trim(),
             email: email.trim() || null,
             company: company.trim() || null,
+            ...(birthday ? { birthday } : {}),
+            ...(anniversary ? { anniversary } : {}),
           })
           .select('id')
           .single();
@@ -334,6 +345,17 @@ export function ContactForm({
               placeholder={t('companyPlaceholder')}
               className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
             />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label className="text-muted-foreground">{tWishes('birthday')}</Label>
+              <MonthDayPicker value={birthday} onChange={setBirthday} label={tWishes('birthday')} />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-muted-foreground">{tWishes('anniversary')}</Label>
+              <MonthDayPicker value={anniversary} onChange={setAnniversary} label={tWishes('anniversary')} />
+            </div>
           </div>
 
           <div className="space-y-2">

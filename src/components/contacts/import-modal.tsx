@@ -289,6 +289,10 @@ export function ImportModal({
           name: row.name || null,
           email: row.email || null,
           company: row.company || null,
+          // Only when the file has them, so imports keep working before
+          // the wishes migration (069) is applied.
+          ...(row.birthday ? { birthday: row.birthday } : {}),
+          ...(row.anniversary ? { anniversary: row.anniversary } : {}),
         }));
 
         const { data, error } = await supabase

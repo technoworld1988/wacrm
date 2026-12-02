@@ -118,6 +118,9 @@ export interface Contact {
   name?: string;
   email?: string;
   company?: string;
+  /** "MM-DD" (migration 069), used for automatic wishes. */
+  birthday?: string | null;
+  anniversary?: string | null;
   avatar_url?: string;
   created_at: string;
   updated_at: string;
