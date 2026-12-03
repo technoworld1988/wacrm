@@ -152,6 +152,11 @@ const ADDABLE_STEPS: AutomationStepType[] = [
   "close_conversation",
 ]
 
+/** Time-Based runs message people who haven't written in 24h, so only
+ *  approved templates can go out — hide the free-form send steps. */
+const TIME_BASED_HIDDEN: ReadonlySet<AutomationStepType> = new Set(["send_message", "send_buttons", "send_list"])
+const TriggerTypeContext = createContext<AutomationTriggerType | null>(null)
+
 const TRIGGER_OPTIONS: { value: AutomationTriggerType }[] = [
   { value: "new_message_received" },
   { value: "first_inbound_message" },
@@ -789,6 +794,7 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
               onConfigChange={(c) => patchTop("trigger_config", c)}
               t={t}
             />
+            <TriggerTypeContext.Provider value={state.trigger_type}>
             <StepList
               steps={state.steps}
               basePath={[]}
@@ -800,6 +806,7 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
               deleteStepAt={deleteStepAt}
               moveStepAt={moveStepAt}
             />
+            </TriggerTypeContext.Provider>
           </ResourcesProvider>
         </div>
       </div>
@@ -1391,6 +1398,9 @@ function BranchColumn({
 
 function AddButton({ onPick }: { onPick: (t: AutomationStepType) => void }) {
   const t = useTranslations("Automations.builder")
+  const triggerType = useContext(TriggerTypeContext)
+  const steps =
+    triggerType === "time_based" ? ADDABLE_STEPS.filter((s) => !TIME_BASED_HIDDEN.has(s)) : ADDABLE_STEPS
   return (
     <div className="relative flex flex-col items-center">
       <div className="h-4 w-[2px] bg-border" aria-hidden />
@@ -1405,7 +1415,7 @@ function AddButton({ onPick }: { onPick: (t: AutomationStepType) => void }) {
           align="start"
           className="max-h-80 min-w-56 overflow-y-auto border-border bg-popover"
         >
-          {ADDABLE_STEPS.map((tp) => {
+          {steps.map((tp) => {
             const Icon = STEP_META[tp].icon
             return (
               <DropdownMenuItem key={tp} onClick={() => onPick(tp)}>
