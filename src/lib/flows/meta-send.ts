@@ -15,6 +15,7 @@ import {
 } from '@/lib/whatsapp/phone-utils'
 import { resolveContactSendTarget } from '@/lib/whatsapp/wa-identity'
 import { assertConversationInAccount } from '@/lib/whatsapp/conversation-scope'
+import { assertServiceWindowOpen } from '@/lib/whatsapp/service-window'
 import { supabaseAdmin } from './admin-client'
 import { getT } from '@/lib/i18n/translate'
 
@@ -107,6 +108,15 @@ export async function engineSendText(
   // Same for the conversation the message lands in — see
   // conversation-scope.ts (GHSA-m4fx-g6pr-hrw8).
   await assertConversationInAccount(db, args.conversationId, args.accountId)
+
+  // Free-form only inside WhatsApp's 24h window (see service-window.ts).
+  await assertServiceWindowOpen(db, {
+    conversationId: args.conversationId,
+    senderType: 'bot',
+    contentType: 'text',
+    contentText: args.text,
+    aiGenerated: args.aiGenerated,
+  })
 
   // Phone number, or the business-scoped user ID when Meta has never
   // given us a number for this customer (issue #519).
@@ -221,6 +231,14 @@ export async function engineSendMedia(
   // Same for the conversation the message lands in — see
   // conversation-scope.ts (GHSA-m4fx-g6pr-hrw8).
   await assertConversationInAccount(db, args.conversationId, args.accountId)
+
+  // Free-form only inside WhatsApp's 24h window (see service-window.ts).
+  await assertServiceWindowOpen(db, {
+    conversationId: args.conversationId,
+    senderType: 'bot',
+    contentType: args.kind,
+    contentText: args.caption ?? `[${args.kind}]`,
+  })
 
   // Phone number, or the business-scoped user ID when Meta has never
   // given us a number for this customer (issue #519).
@@ -377,6 +395,14 @@ async function sendInteractiveViaMeta(
   // Same for the conversation the message lands in — see
   // conversation-scope.ts (GHSA-m4fx-g6pr-hrw8).
   await assertConversationInAccount(db, input.conversationId, input.accountId)
+
+  // Free-form only inside WhatsApp's 24h window (see service-window.ts).
+  await assertServiceWindowOpen(db, {
+    conversationId: input.conversationId,
+    senderType: 'bot',
+    contentType: 'interactive',
+    contentText: input.bodyText,
+  })
 
   // Phone number, or the business-scoped user ID when Meta has never
   // given us a number for this customer (issue #519).

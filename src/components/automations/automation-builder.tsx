@@ -1580,14 +1580,50 @@ function StepEditor({
   switch (step.step_type) {
     case "send_message":
       return (
-        <FieldBlock label={t("config.messageText")}>
-          <Textarea
-            value={(cfg.text as string) ?? ""}
-            onChange={(e) => set({ text: e.target.value })}
-            placeholder={t("config.placeholderMessageText")}
-            className="min-h-24 bg-muted text-foreground"
-          />
-        </FieldBlock>
+        <>
+          <FieldBlock label={t("config.messageText")}>
+            <Textarea
+              value={(cfg.text as string) ?? ""}
+              onChange={(e) => set({ text: e.target.value })}
+              placeholder={t("config.placeholderMessageText")}
+              className="min-h-24 bg-muted text-foreground"
+            />
+          </FieldBlock>
+          {/* Backup for when WhatsApp's 24h reply window has closed —
+              free text is not delivered then, an approved template is. */}
+          <div className="rounded-md border border-border p-3 space-y-2">
+            <p className="text-xs font-medium text-foreground">{t("config.fallbackTitle")}</p>
+            <p className="text-xs text-muted-foreground">{t("config.fallbackHint")}</p>
+            <SendTemplateFields
+              templateName={(cfg.fallback_template_name as string) ?? ""}
+              language={(cfg.fallback_language as string) ?? ""}
+              onChange={(patch) =>
+                set({
+                  fallback_template_name: patch.template_name || undefined,
+                  fallback_language: patch.language || undefined,
+                })
+              }
+              t={t}
+            />
+            {cfg.fallback_template_name ? (
+              <FieldBlock label={t.raw("config.fallbackVariables")}>
+                <Textarea
+                  value={((cfg.fallback_variables as string[] | undefined) ?? []).join("\n")}
+                  onChange={(e) =>
+                    set({
+                      fallback_variables: e.target.value
+                        .split("\n")
+                        .map((v) => v.trim())
+                        .filter((v, i, all) => v !== "" || i < all.length - 1),
+                    })
+                  }
+                  placeholder={t.raw("config.fallbackVariablesPlaceholder")}
+                  className="min-h-16 bg-muted text-foreground"
+                />
+              </FieldBlock>
+            ) : null}
+          </div>
+        </>
       )
     case "send_buttons":
     case "send_list":

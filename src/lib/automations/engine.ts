@@ -24,6 +24,7 @@ import { addContactTagIfAbsent } from '@/lib/contacts/tag-write'
 import { MAX_TAG_CHAIN_DEPTH, getTagChainDepth } from '@/lib/contacts/tag-chain'
 import { engineSendText, engineSendTemplate, engineSendInteractive } from './meta-send'
 import { enrollContact } from '@/lib/followups/engine'
+import { checkServiceWindow } from '@/lib/whatsapp/service-window'
 import { validateInteractivePayload } from '@/lib/whatsapp/interactive'
 import { isDeliverableUrl } from '@/lib/webhooks/ssrf'
 import { getT } from '@/lib/i18n/translate'
@@ -744,6 +745,44 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
       const text = interpolate(cfg.text, args)
       if (!text.trim()) throw new Error(tErr('emptyText'))
       const conversationId = await resolveConversationId(args)
+      // 24h window closed + a backup template set → send the template
+      // instead of free text (which WhatsApp would not deliver). Without
+      // a backup, engineSendText records a failed bubble and throws a
+      // clear "window closed" error for the run log.
+      if (cfg.fallback_template_name && !(await checkServiceWindow(db, conversationId))) {
+        const vars = cfg.fallback_variables ?? []
+        let contactInfo: { name?: string | null; phone?: string | null } = {}
+        if (vars.some((v) => /\{\{\s*contact\./.test(v))) {
+          const { data } = await db
+            .from('contacts')
+            .select('name, phone')
+            .eq('id', args.contactId)
+            .eq('account_id', args.automation.account_id)
+            .maybeSingle()
+          contactInfo = data ?? {}
+        }
+        const params = vars.map((v) =>
+          interpolate(
+            v.replace(/\{\{\s*contact\.(name|first_name|phone)\s*\}\}/g, (_, f: string) => {
+              const name = (contactInfo.name ?? '').trim()
+              if (f === 'phone') return contactInfo.phone ?? ''
+              if (f === 'first_name') return name.split(/\s+/)[0] ?? ''
+              return name
+            }),
+            args,
+          ),
+        )
+        const { whatsapp_message_id } = await engineSendTemplate({
+          accountId: args.automation.account_id,
+          userId: args.automation.user_id,
+          conversationId,
+          contactId: args.contactId,
+          templateName: cfg.fallback_template_name,
+          language: cfg.fallback_language,
+          params,
+        })
+        return `24h window closed — sent backup template ${cfg.fallback_template_name} via Meta (${whatsapp_message_id})`
+      }
       const { whatsapp_message_id } = await engineSendText({
         accountId: args.automation.account_id,
         userId: args.automation.user_id,

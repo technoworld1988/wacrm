@@ -489,7 +489,8 @@
       "downloadFailed": "첨부파일을 다운로드할 수 없습니다",
       "viewImage": "이미지 보기",
       "expandVideo": "동영상 확대",
-      "imageAlt": "공유된 이미지"
+      "imageAlt": "공유된 이미지",
+      "resendAsTemplate": "Resend as template"
     },
     "mediaViewer": {
       "counter": "{total}개 중 {index}번째",
@@ -1385,7 +1386,11 @@
         "sequenceLabel": "Follow-up sequence",
         "sequenceHint": "The contact gets the sequence’s approved templates on schedule (9 AM–8 PM IST). It stops by itself when they reply. A contact can be in one running sequence at a time.",
         "sequenceNone": "No active follow-up sequences yet. Create one on the Follow-ups page first.",
-        "sequenceSelect": "Choose a sequence"
+        "sequenceSelect": "Choose a sequence",
+        "fallbackTitle": "If 24 hours have passed (optional)",
+        "fallbackHint": "WhatsApp only delivers normal messages within 24 hours of the customer's last message. After that, send this approved template instead. Without one, the step fails and the message shows as not sent in the chat.",
+        "fallbackVariables": "Template values for {{1}}, {{2}}, … (one per line). You can use {{contact.name}}, {{contact.first_name}}, {{contact.phone}}.",
+        "fallbackVariablesPlaceholder": "{{contact.name}}"
       },
       "preview": {
         "noText": "아직 텍스트 없음",

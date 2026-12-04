@@ -551,6 +551,15 @@ export type AutomationTriggerConfig =
 
 export interface SendMessageStepConfig {
   text: string;
+  /**
+   * Optional backup for when WhatsApp's 24-hour reply window has closed
+   * (free text can't be delivered then). Stored in step_config JSON, so
+   * no migration. `fallback_variables` fill {{1}}, {{2}}, … in order and
+   * support the same {{placeholders}} as `text`.
+   */
+  fallback_template_name?: string;
+  fallback_language?: string;
+  fallback_variables?: string[];
 }
 
 /**

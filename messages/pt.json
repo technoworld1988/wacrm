@@ -489,7 +489,8 @@
       "downloadFailed": "Não foi possível baixar o anexo",
       "viewImage": "Ver imagem",
       "expandVideo": "Expandir vídeo",
-      "imageAlt": "Imagem compartilhada"
+      "imageAlt": "Imagem compartilhada",
+      "resendAsTemplate": "Resend as template"
     },
     "mediaViewer": {
       "counter": "{index} de {total}",
@@ -1385,7 +1386,11 @@
         "sequenceLabel": "Follow-up sequence",
         "sequenceHint": "The contact gets the sequence’s approved templates on schedule (9 AM–8 PM IST). It stops by itself when they reply. A contact can be in one running sequence at a time.",
         "sequenceNone": "No active follow-up sequences yet. Create one on the Follow-ups page first.",
-        "sequenceSelect": "Choose a sequence"
+        "sequenceSelect": "Choose a sequence",
+        "fallbackTitle": "If 24 hours have passed (optional)",
+        "fallbackHint": "WhatsApp only delivers normal messages within 24 hours of the customer's last message. After that, send this approved template instead. Without one, the step fails and the message shows as not sent in the chat.",
+        "fallbackVariables": "Template values for {{1}}, {{2}}, … (one per line). You can use {{contact.name}}, {{contact.first_name}}, {{contact.phone}}.",
+        "fallbackVariablesPlaceholder": "{{contact.name}}"
       },
       "preview": {
         "noText": "sem texto ainda",

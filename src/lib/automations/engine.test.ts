@@ -169,6 +169,10 @@ const followupState = vi.hoisted(() => ({
 vi.mock("@/lib/followups/engine", () => ({
   enrollContact: vi.fn(async () => followupState.result),
 }));
+const windowState = vi.hoisted(() => ({ open: true }));
+vi.mock("@/lib/whatsapp/service-window", () => ({
+  checkServiceWindow: vi.fn(async () => windowState.open),
+}));
 
 vi.mock("./meta-send", () => ({
   engineSendText: vi.fn(async () => ({ whatsapp_message_id: "m1" })),
@@ -186,13 +190,14 @@ import {
   runAutomationsForTrigger,
   triggerMatches,
 } from "./engine";
-import { engineSendInteractive, engineSendText } from "./meta-send";
+import { engineSendInteractive, engineSendTemplate, engineSendText } from "./meta-send";
 import { enrollContact } from "@/lib/followups/engine";
 import type { Automation, KeywordMatchTriggerConfig } from "@/types";
 
 const ACCOUNT = "acct-1";
 
 beforeEach(() => {
+  windowState.open = true;
   h.state.owned = null;
   h.state.ownedCustomField = null;
   h.state.ownedConversation = null;
@@ -1233,6 +1238,81 @@ describe("wait_for_reply", () => {
   });
 });
 
+
+describe("send_message backup template (24h window)", () => {
+  function auto(): Record<string, unknown> {
+    return {
+      id: "a-fallback",
+      account_id: ACCOUNT,
+      user_id: "u1",
+      name: "Follow-up",
+      trigger_type: "new_message_received",
+      trigger_config: {},
+      is_active: true,
+    };
+  }
+  function sendStep(config: Record<string, unknown>) {
+    return {
+      id: "s1",
+      automation_id: "a-fallback",
+      step_type: "send_message",
+      position: 0,
+      step_config: config,
+      parent_step_id: null,
+      branch: null,
+    };
+  }
+  async function run() {
+    await runAutomationsForTrigger({
+      accountId: ACCOUNT,
+      triggerType: "new_message_received",
+      contactId: "c1",
+      context: { message_text: "INV-7", conversation_id: "conv1" },
+    });
+  }
+
+  beforeEach(() => {
+    h.state.owned = { id: "c1" };
+    h.state.ownedConversation = { id: "conv1" };
+    h.state.automations = [auto()];
+  });
+
+  it("sends the backup template instead of text when the window is closed", async () => {
+    windowState.open = false;
+    h.state.steps = [
+      sendStep({
+        text: "Still interested?",
+        fallback_template_name: "followup_v1",
+        fallback_language: "en_US",
+        fallback_variables: ["Friend", "{{message.text}}"],
+      }),
+    ];
+    await run();
+    expect(engineSendText).not.toHaveBeenCalled();
+    expect(engineSendTemplate).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(engineSendTemplate).mock.calls[0][0]).toMatchObject({
+      templateName: "followup_v1",
+      language: "en_US",
+      params: ["Friend", "INV-7"],
+    });
+  });
+
+  it("sends normal text while the window is open", async () => {
+    windowState.open = true;
+    h.state.steps = [sendStep({ text: "Still interested?", fallback_template_name: "followup_v1" })];
+    await run();
+    expect(engineSendText).toHaveBeenCalledTimes(1);
+    expect(engineSendTemplate).not.toHaveBeenCalled();
+  });
+
+  it("without a backup, sends text (the sender itself enforces the window)", async () => {
+    windowState.open = false;
+    h.state.steps = [sendStep({ text: "Still interested?" })];
+    await run();
+    expect(engineSendText).toHaveBeenCalledTimes(1);
+    expect(engineSendTemplate).not.toHaveBeenCalled();
+  });
+});
 
 describe("start_followup step", () => {
   function auto(): Record<string, unknown> {
