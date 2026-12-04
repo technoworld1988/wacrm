@@ -89,3 +89,20 @@ describe('parseContactCsv', () => {
     });
   });
 });
+
+describe('birthday and anniversary columns', () => {
+  it('reads common date formats and drops the year', () => {
+    const csv = `phone,name,birthday,anniversary
++919830012345,Riya,25/12/1990,5 Jan
++919830012346,Amit,not a date,`
+    const { rows } = parseContactCsv(csv)
+    expect(rows[0].birthday).toBe('12-25')
+    expect(rows[0].anniversary).toBe('01-05')
+    expect(rows[1].birthday).toBeUndefined()
+    expect(rows[1].anniversary).toBeUndefined()
+  })
+  it('accepts a dob column', () => {
+    const { rows } = parseContactCsv(`phone,dob\n+919830012345,1988-03-07`)
+    expect(rows[0].birthday).toBe('03-07')
+  })
+})

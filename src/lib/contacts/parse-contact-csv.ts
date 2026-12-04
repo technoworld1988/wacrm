@@ -1,3 +1,5 @@
+import { parseLooseDate } from '@/lib/wishes/schedule';
+
 /**
  * CSV parsing for the contacts import modal. Shared + unit-tested so
  * tag-column handling stays aligned with phone/name/email/company.
@@ -10,6 +12,10 @@ export interface ParsedContactRow {
   company?: string;
   /** Tag names from the optional `tags` column (comma/semicolon separated). */
   tagNames: string[];
+  /** "MM-DD" from optional `birthday` / `anniversary` columns (any common
+   *  date format; the year is dropped). Only set when the cell parses. */
+  birthday?: string;
+  anniversary?: string;
 }
 
 /** Split a CSV cell into unique tag names (case-insensitive de-dupe). */
@@ -75,6 +81,8 @@ export function parseContactCsv(text: string): ParseContactCsvResult {
   const emailIdx = headers.indexOf('email');
   const companyIdx = headers.indexOf('company');
   const tagsIdx = headers.indexOf('tags');
+  const birthdayIdx = headers.findIndex((h) => h === 'birthday' || h === 'dob' || h === 'date of birth');
+  const anniversaryIdx = headers.indexOf('anniversary');
 
   const rows: ParsedContactRow[] = [];
 
@@ -108,6 +116,11 @@ export function parseContactCsv(text: string): ParseContactCsvResult {
       tagNames:
         tagsIdx >= 0 ? parseTagCell(values[tagsIdx]?.replace(/["']/g, '')) : [],
     });
+    const row = rows[rows.length - 1];
+    const birthday = birthdayIdx >= 0 ? parseLooseDate(values[birthdayIdx]?.replace(/["']/g, '')) : null;
+    const anniversary = anniversaryIdx >= 0 ? parseLooseDate(values[anniversaryIdx]?.replace(/["']/g, '')) : null;
+    if (birthday) row.birthday = birthday;
+    if (anniversary) row.anniversary = anniversary;
   }
 
   return {

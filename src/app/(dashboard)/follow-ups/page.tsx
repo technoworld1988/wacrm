@@ -27,6 +27,7 @@ import { confirmDialog } from "@/components/ui/confirm-dialog";
 import { cn } from "@/lib/utils";
 import { SequenceEditor } from "@/components/followups/sequence-editor";
 import { formatWhen, sendJson, type Enrollment, type Sequence } from "@/components/followups/shared";
+import { WishesTab } from "@/components/wishes/wishes-tab";
 
 interface ReminderRow {
   id: string;
@@ -43,7 +44,8 @@ function FollowUpsInner() {
   const t = useTranslations("FollowUps");
   const router = useRouter();
   const params = useSearchParams();
-  const tab = params.get("tab") === "sequences" ? "sequences" : "today";
+  const rawTab = params.get("tab");
+  const tab = rawTab === "sequences" || rawTab === "wishes" ? rawTab : "today";
   const { accountId } = useAuth();
   const canEdit = useCan("edit-settings");
   const canAct = useCan("send-messages");
@@ -122,8 +124,8 @@ function FollowUpsInner() {
     };
   }, [accountId, version]);
 
-  const setTab = (next: "today" | "sequences") =>
-    router.replace(next === "today" ? "/follow-ups" : "/follow-ups?tab=sequences", { scroll: false });
+  const setTab = (next: "today" | "sequences" | "wishes") =>
+    router.replace(next === "today" ? "/follow-ups" : `/follow-ups?tab=${next}`, { scroll: false });
 
   const chatHref = (c?: { conversations?: { id: string }[] } | null) =>
     c?.conversations?.[0]?.id ? `/inbox?c=${c.conversations[0].id}` : null;
@@ -179,7 +181,7 @@ function FollowUpsInner() {
       </div>
 
       <div className="inline-flex rounded-lg border border-border bg-muted p-1" role="tablist">
-        {(["today", "sequences"] as const).map((k) => (
+        {(["today", "sequences", "wishes"] as const).map((k) => (
           <button
             key={k}
             type="button"
@@ -191,7 +193,7 @@ function FollowUpsInner() {
               tab === k ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            {k === "today" ? t("tabToday") : t("tabSequences")}
+            {k === "today" ? t("tabToday") : k === "sequences" ? t("tabSequences") : t("tabWishes")}
             {k === "today" && !loading && todayCount > 0 && (
               <span className="ml-1.5 rounded-full bg-primary px-1.5 text-[11px] text-primary-foreground">{todayCount}</span>
             )}
@@ -199,7 +201,9 @@ function FollowUpsInner() {
         ))}
       </div>
 
-      {loading ? (
+      {tab === "wishes" ? (
+        <WishesTab />
+      ) : loading ? (
         <div className="flex justify-center py-16">
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
         </div>
