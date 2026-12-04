@@ -2031,7 +2031,26 @@
       "phoneNumberIdNotNumeric": "전화번호 ID는 숫자만 포함해야 합니다. 전화번호가 아닌, Meta → WhatsApp → API 설정에 표시된 숫자 ID를 복사하세요.",
       "wabaIdNotNumeric": "WhatsApp 비즈니스 계정 ID는 숫자만 포함해야 합니다. Meta → WhatsApp → API 설정에서 복사하세요.",
       "wabaSubscribed": "WhatsApp 비즈니스 계정이 이 앱에 구독되어 있어 수신 웹훅을 받을 수 있습니다.",
-      "wabaNotSubscribed": "WhatsApp 비즈니스 계정이 이 앱에 구독되어 있지 않아 Meta가 수신 웹훅을 전달하지 않습니다. 액세스 토큰을 다시 입력하고 저장해 구독하세요."
+      "wabaNotSubscribed": "WhatsApp 비즈니스 계정이 이 앱에 구독되어 있지 않아 Meta가 수신 웹훅을 전달하지 않습니다. 액세스 토큰을 다시 입력하고 저장해 구독하세요.",
+      "connect": {
+        "title": "Connect WhatsApp",
+        "desc": "Connect your WhatsApp Business number in a few clicks with your Facebook login. No tokens or IDs to copy.",
+        "descConnected": "Your number is connected. Use this only to switch to a different number.",
+        "needFacebook": "A Facebook account that manages your business (or you can create the business during setup).",
+        "needNumber": "A phone number that can receive an SMS or call for the code, and is not active on the WhatsApp app.",
+        "needCard": "A card to pay Meta for messages (added in WhatsApp Manager after connecting).",
+        "button": "Connect WhatsApp",
+        "reconnectButton": "Connect a different number",
+        "done": "WhatsApp connected",
+        "doneWithNumber": "WhatsApp connected: {number}",
+        "registerFailed": "The number was saved but is not live yet: {error}. Try connecting again.",
+        "addCard": "Last step: add a payment method in WhatsApp Manager. Without it, Meta stops delivering your replies after the first 1,000 free ones each month.",
+        "addCardLink": "Open WhatsApp Manager",
+        "connectedToast": "WhatsApp connected",
+        "cancelled": "Connection cancelled",
+        "failed": "Could not connect WhatsApp. Please try again.",
+        "sdkFailed": "Could not open Facebook. Check your internet or ad blocker and try again."
+      }
     },
     "sections": {
       "overview": "개요",

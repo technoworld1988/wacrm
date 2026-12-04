@@ -25,6 +25,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Switch } from '@/components/ui/switch';
 import { SettingsPanelHead } from './settings-panel-head';
+import { ConnectWhatsAppCard } from './connect-whatsapp-card';
 import {
   Accordion,
   AccordionItem,
@@ -738,6 +739,17 @@ export function WhatsAppConfig() {
               </div>
             )}
           </Alert>
+        )}
+
+        {/* Connect WhatsApp (Embedded Signup) — renders nothing until the
+            server has META_EMBEDDED_SIGNUP_CONFIG_ID set. */}
+        {canEditSettings && (
+          <ConnectWhatsAppCard
+            alreadyConnected={connectionStatus === 'connected'}
+            onConnected={() => {
+              if (accountId) void fetchConfig(accountId);
+            }}
+          />
         )}
 
         {/* API Credentials */}
