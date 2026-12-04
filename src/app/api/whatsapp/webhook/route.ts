@@ -1,6 +1,7 @@
 import { NextResponse, after } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { decrypt, encrypt, isLegacyFormat } from '@/lib/whatsapp/encryption'
+import { handleCoexistenceChange, isCoexistenceField } from '@/lib/whatsapp/coexistence-webhook'
 import { getMediaUrl, downloadMedia } from '@/lib/whatsapp/meta-api'
 import { mirrorInboundMedia } from '@/lib/whatsapp/mirror-inbound-media'
 import { normalizePhone } from '@/lib/whatsapp/phone-utils'
@@ -340,6 +341,16 @@ async function processWebhook(body: { entry?: WhatsAppWebhookEntry[] }) {
           },
           supabaseAdmin(),
         )
+        continue
+      }
+
+      // Coexistence fields (business also uses the WhatsApp Business
+      // phone app): phone-app echoes, one-time chat history import,
+      // phone contacts, disconnect events. None of these were handled
+      // before; they carry no `statuses` / inbound `messages` for the
+      // branches below, so routing them here changes nothing else.
+      if (isCoexistenceField(change.field)) {
+        await handleCoexistenceChange(supabaseAdmin(), change, entry.id)
         continue
       }
 
