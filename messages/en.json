@@ -340,6 +340,23 @@
         "hoursOnly": "{value} h",
         "days": "{value} d {remainder} h",
         "daysOnly": "{value} d"
+      },
+      "metaCost": {
+        "title": "WhatsApp charges this month",
+        "description": "Meta's own figures for your WhatsApp messages",
+        "sample": "Sample",
+        "billing": "Meta billing",
+        "approx": "Approximate · {count} messages delivered this month",
+        "costUnavailable": "Meta didn't share cost figures for this account",
+        "marketing": "Marketing (offers, broadcasts)",
+        "utility": "Utility (reminders, invoices, updates)",
+        "authentication": "Authentication (OTPs)",
+        "service": "Paid replies (after the free 1,000)",
+        "messages": "{count} msgs",
+        "freeReplies": "Free replies used this month",
+        "freeRepliesHint": "Meta gives 1,000 free replies per number each month; after that each reply is charged.",
+        "freeFromAds": "{count} messages were free because the chat started from a Click-to-WhatsApp ad.",
+        "footnote": "Charged by Meta to your own payment method, plus GST. Final amounts are on your Meta bill."
       }
     }
   },

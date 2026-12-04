@@ -23,6 +23,7 @@ import { derivePresence } from '@/lib/presence'
 import { ActivityFeed } from '@/components/dashboard/activity-feed'
 import { AttentionRow } from '@/components/dashboard/attention-row'
 import { CampaignsCard } from '@/components/dashboard/campaigns-card'
+import { MetaCostCard } from '@/components/dashboard/meta-cost-card'
 import { KpiRow } from '@/components/dashboard/kpi-row'
 import { MessageVolumeCard } from '@/components/dashboard/message-volume-card'
 import { OverviewHeader } from '@/components/dashboard/overview-header'
@@ -169,6 +170,8 @@ function DashboardPageInner() {
             <div className="lg:col-span-2 2xl:col-span-1">
               <CampaignsCard data={data} />
             </div>
+            {/* Owners/admins only; renders nothing otherwise. */}
+            <MetaCostCard />
           </div>
 
           <ActivityFeed items={activity} loading={activityLoading} />
