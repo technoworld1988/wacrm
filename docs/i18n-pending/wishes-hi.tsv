@@ -1,35 +1,35 @@
-Wishes.birthday	"जन्मदिन"
-Wishes.anniversary	"सालगिरह"
-Wishes.day	"दिन"
-Wishes.month	"महीना"
-Wishes.clearDate	"तारीख हटाएं"
-Wishes.pendingTitle	"शुभकामनाएं लगभग तैयार हैं"
-Wishes.pendingHint	"इस फ़ीचर के लिए सर्वर पर एक बार डेटाबेस अपडेट चाहिए। अगले अपडेट के साथ यह चालू हो जाएगा।"
-Wishes.offBanner	"शुभकामनाएं बंद हैं। चालू करने के लिए नीचे कोई मंज़ूर जन्मदिन या सालगिरह टेम्पलेट चुनें।"
-Wishes.todayTitle	"आज"
-Wishes.todayEmpty	"आज किसी का जन्मदिन या सालगिरह नहीं।"
-Wishes.statusSent	"शुभकामना भेजी गई"
-Wishes.statusFailed	"नहीं भेज सके: {error}"
-Wishes.statusSending	"भेजी जा रही है…"
-Wishes.statusWillSend	"{time} पर भेजी जाएगी"
-Wishes.statusOff	"नहीं भेजी — शुभकामनाएं बंद हैं"
-Wishes.openChat	"चैट खोलें"
-Wishes.upcomingTitle	"अगले 7 दिन"
-Wishes.upcomingEmpty	"अगले 7 दिनों में कुछ नहीं।"
-Wishes.inDays	"{count, plural, =1 {कल} other {# दिन में}}"
-Wishes.failedTitle	"नहीं जा सकीं (पिछले 30 दिन)"
-Wishes.genericError	"कुछ गड़बड़ हो गई। फिर से कोशिश करें।"
-Wishes.saved	"शुभकामना सेटिंग्स सेव हो गईं"
-Wishes.settingsTitle	"अपने आप शुभकामनाएं"
-Wishes.settingsHint	"हर ग्राहक के जन्मदिन या सालगिरह पर WCRM आपका मंज़ूर शुभकामना टेम्पलेट WhatsApp पर भेजता है — साल में एक बार, आपके चुने समय से रात 8 बजे (भारत समय) के बीच।"
-Wishes.enabled	"शुभकामनाएं अपने आप भेजें"
-Wishes.sendAt	"भेजना शुरू करें"
-Wishes.birthdayTemplate	"जन्मदिन टेम्पलेट"
-Wishes.anniversaryTemplate	"सालगिरह टेम्पलेट"
-Wishes.noTemplate	"कोई टेम्पलेट नहीं (न भेजें)"
-Wishes.variableLabel	"वेरिएबल {n} की वैल्यू"
-Wishes.noApprovedTemplates	"अभी कोई मंज़ूर टेम्पलेट नहीं। पहले सेटिंग्स → टेम्पलेट में बनाकर Meta को भेजें।"
-Wishes.costHint	"Meta शुभकामनाओं को मार्केटिंग मैसेज मानता है: हर एक लगभग ₹0.86 + GST, आपके अपने Meta अकाउंट से। जिन ग्राहकों ने आपका नंबर ब्लॉक किया है, उन्हें नहीं जाएंगी।"
-Wishes.datesHint	"हर कॉन्टैक्ट पर तारीख डालें (कॉन्टैक्ट → बदलें), या birthday और anniversary कॉलम वाली CSV इम्पोर्ट करें — 25/12, 25-12-1990 या 25 Dec जैसे सभी फ़ॉर्मेट चलते हैं। साल की ज़रूरत नहीं।"
-Wishes.save	"सेव करें"
-FollowUps.tabWishes	"शुभकामनाएं"
+Wishes.birthday	जन्मदिन
+Wishes.anniversary	सालगिरह
+Wishes.day	दिन
+Wishes.month	महीना
+Wishes.clearDate	तारीख हटाएं
+Wishes.pendingTitle	शुभकामनाएं लगभग तैयार हैं
+Wishes.pendingHint	इस फ़ीचर के लिए सर्वर पर एक बार डेटाबेस अपडेट चाहिए। अगले अपडेट के साथ यह चालू हो जाएगा।
+Wishes.offBanner	शुभकामनाएं बंद हैं। चालू करने के लिए नीचे कोई मंज़ूर जन्मदिन या सालगिरह टेम्पलेट चुनें।
+Wishes.todayTitle	आज
+Wishes.todayEmpty	आज किसी का जन्मदिन या सालगिरह नहीं।
+Wishes.statusSent	शुभकामना भेजी गई
+Wishes.statusFailed	नहीं भेज सके: {error}
+Wishes.statusSending	भेजी जा रही है…
+Wishes.statusWillSend	{time} पर भेजी जाएगी
+Wishes.statusOff	नहीं भेजी — शुभकामनाएं बंद हैं
+Wishes.openChat	चैट खोलें
+Wishes.upcomingTitle	अगले 7 दिन
+Wishes.upcomingEmpty	अगले 7 दिनों में कुछ नहीं।
+Wishes.inDays	{count, plural, =1 {कल} other {# दिन में}}
+Wishes.failedTitle	नहीं जा सकीं (पिछले 30 दिन)
+Wishes.genericError	कुछ गड़बड़ हो गई। फिर से कोशिश करें।
+Wishes.saved	शुभकामना सेटिंग्स सेव हो गईं
+Wishes.settingsTitle	अपने आप शुभकामनाएं
+Wishes.settingsHint	हर ग्राहक के जन्मदिन या सालगिरह पर WCRM आपका मंज़ूर शुभकामना टेम्पलेट WhatsApp पर भेजता है — साल में एक बार, आपके चुने समय से रात 8 बजे (भारत समय) के बीच।
+Wishes.enabled	शुभकामनाएं अपने आप भेजें
+Wishes.sendAt	भेजना शुरू करें
+Wishes.birthdayTemplate	जन्मदिन टेम्पलेट
+Wishes.anniversaryTemplate	सालगिरह टेम्पलेट
+Wishes.noTemplate	कोई टेम्पलेट नहीं (न भेजें)
+Wishes.variableLabel	वेरिएबल {n} की वैल्यू
+Wishes.noApprovedTemplates	अभी कोई मंज़ूर टेम्पलेट नहीं। पहले सेटिंग्स → टेम्पलेट में बनाकर Meta को भेजें।
+Wishes.costHint	Meta शुभकामनाओं को मार्केटिंग मैसेज मानता है: हर एक लगभग ₹0.86 + GST, आपके अपने Meta अकाउंट से। जिन ग्राहकों ने आपका नंबर ब्लॉक किया है, उन्हें नहीं जाएंगी।
+Wishes.datesHint	हर कॉन्टैक्ट पर तारीख डालें (कॉन्टैक्ट → बदलें), या birthday और anniversary कॉलम वाली CSV इम्पोर्ट करें — 25/12, 25-12-1990 या 25 Dec जैसे सभी फ़ॉर्मेट चलते हैं। साल की ज़रूरत नहीं।
+Wishes.save	सेव करें
+FollowUps.tabWishes	शुभकामनाएं

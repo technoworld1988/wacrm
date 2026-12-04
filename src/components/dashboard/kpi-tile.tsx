@@ -9,6 +9,9 @@ import { InfoTip } from '@/components/ui/info-tip'
 import type { Change } from '@/lib/dashboard/overview'
 import { cn } from '@/lib/utils'
 import { Skeleton } from './skeleton'
+import { LocalNum } from '@/components/ui/local-num'
+import { useIntlTag } from '@/hooks/use-intl-tag'
+import { fmtNumber } from '@/lib/i18n/format'
 
 const TONE_CLASS = {
   good: 'bg-status-good/12 text-status-good',
@@ -90,11 +93,12 @@ export function KpiTileSkeleton() {
 
 export function TargetBar({ value, target }: { value: number | null; target: number }) {
   const t = useTranslations('Dashboard.overview.kpi')
+  const tag = useIntlTag()
   const max = target * 2
   const fill = value == null ? 0 : Math.min(100, (value / max) * 100)
   const onTarget = value != null && value <= target
   return (
-    <div className="pt-1.5" role="img" aria-label={t('target', { minutes: target })}>
+    <div className="pt-1.5" role="img" aria-label={t('target', { minutes: fmtNumber(target, tag) })}>
       <div className="relative h-2 rounded-full bg-muted">
         <div
           className={cn('absolute inset-y-0 left-0 rounded-full', onTarget ? 'bg-status-good' : 'bg-status-serious')}
@@ -103,9 +107,9 @@ export function TargetBar({ value, target }: { value: number | null; target: num
         <div className="absolute -inset-y-1 left-1/2 w-0.5 rounded-full bg-foreground/70" />
       </div>
       <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground tabular-nums">
-        <span>0</span>
-        <span>{t('target', { minutes: target })}</span>
-        <span>{t('targetMax', { minutes: max })}</span>
+        <span><LocalNum value={0} /></span>
+        <span>{t('target', { minutes: fmtNumber(target, tag) })}</span>
+        <span>{t('targetMax', { minutes: fmtNumber(max, tag) })}</span>
       </div>
     </div>
   )

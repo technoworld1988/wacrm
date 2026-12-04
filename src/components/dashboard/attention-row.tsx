@@ -11,6 +11,9 @@ import { cn } from '@/lib/utils'
 import { FailedMessagesDialog } from './failed-messages-dialog'
 import { Skeleton } from './skeleton'
 import { useFormatDuration } from './use-format-duration'
+import { LocalNum } from '@/components/ui/local-num'
+import { useIntlTag } from '@/hooks/use-intl-tag'
+import { fmtNumber } from '@/lib/i18n/format'
 
 type Tone = 'critical' | 'warning' | 'serious' | 'calm'
 
@@ -44,7 +47,7 @@ function TileBody({
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
-          <span className="text-xl leading-none font-semibold text-foreground tabular-nums">{value}</span>
+          <span className="text-xl leading-none font-semibold text-foreground tabular-nums"><LocalNum value={value} /></span>
           <span className="truncate text-sm text-foreground/90">{label}</span>
         </span>
         <span className="mt-1 block truncate text-xs text-muted-foreground">{meta}</span>
@@ -65,6 +68,7 @@ export function AttentionRow({
 }) {
   const t = useTranslations('Dashboard.overview.attention')
   const formatDuration = useFormatDuration()
+  const tag = useIntlTag()
   const [failedOpen, setFailedOpen] = useState(false)
 
   if (!data) {
@@ -90,7 +94,7 @@ export function AttentionRow({
           label={t('waiting')}
           meta={
             oldest
-              ? t('waitingMeta', { wait: oldest, count: a.waitingOverTarget })
+              ? t('waitingMeta', { wait: oldest, count: fmtNumber(a.waitingOverTarget, tag) })
               : t('waitingNone')
           }
         />
