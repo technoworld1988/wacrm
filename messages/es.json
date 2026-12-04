@@ -168,7 +168,7 @@
         "unassigned": "Sin asignar",
         "onlineNow": "{count, plural, =0 {Ningún compañero conectado} =1 {1 compañero conectado} other {# compañeros conectados}}",
         "closing": "Ventanas de respuesta a punto de cerrar",
-        "closingMeta": "Las respuestas gratuitas terminan en menos de 2 horas",
+        "closingMeta": "Las respuestas normales terminan en menos de 2 horas; después, solo plantillas",
         "failed": "Mensajes fallidos",
         "failedMeta": "Últimas 24 horas · ver por qué"
       },
@@ -241,7 +241,7 @@
         "emptyHint": "Ningún cliente espera respuesta.",
         "unknownContact": "Contacto desconocido",
         "noPreview": "Sin vista previa",
-        "windowLeft": "Quedan {time} para responder gratis",
+        "windowLeft": "Quedan {time} para responder con normalidad",
         "handedOff": "Derivada por la IA",
         "assigned": "Asignada",
         "unassigned": "Sin asignar"
@@ -3076,7 +3076,7 @@
     "sendNow": "De inmediato",
     "afterDays": "{count, plural, =1 {Tras # día} other {Tras # días}}",
     "howItWorks": "Cada mensaje es una plantilla de WhatsApp aprobada, enviada entre las 9:00 y las 20:00 (hora de India). La secuencia se detiene sola en cuanto el cliente responde.",
-    "tipQuickReply": "Consejo: añade a la primera plantilla un botón de respuesta rápida como “Sí, envíame detalles”. Un toque del cliente abre la ventana gratuita de 24 horas.",
+    "tipQuickReply": "Consejo: añade a la primera plantilla un botón de respuesta rápida como “Sí, envíame detalles”. Un toque del cliente abre la ventana de chat de 24 horas para que tu equipo responda con normalidad.",
     "fieldName": "Nombre",
     "namePlaceholder": "Seguimiento de nuevos contactos",
     "fieldAutoEnroll": "Iniciar automáticamente para nuevos contactos",
