@@ -1194,7 +1194,8 @@
         "wait": "Wait",
         "condition": "Condition (If/Else)",
         "send_webhook": "Send Webhook",
-        "close_conversation": "Close Conversation"
+        "close_conversation": "Close Conversation",
+        "start_followup": "Start Follow-up Sequence"
       },
       "triggers": {
         "new_message_received": {
@@ -1344,7 +1345,11 @@
         "matchExact": "Exact",
         "waitForReply": "Wait for reply before continuing",
         "waitForReplyHint": "Pauses here until the customer taps a button or replies (up to 24h). The steps after this one, including If/Else on message content, then use their reply.",
-        "closeConversationHint": "Sets the conversation status to \"closed\". No configuration needed."
+        "closeConversationHint": "Sets the conversation status to \"closed\". No configuration needed.",
+        "sequenceLabel": "Follow-up sequence",
+        "sequenceHint": "The contact gets the sequence’s approved templates on schedule (9 AM–8 PM IST). It stops by itself when they reply. A contact can be in one running sequence at a time.",
+        "sequenceNone": "No active follow-up sequences yet. Create one on the Follow-ups page first.",
+        "sequenceSelect": "Choose a sequence"
       },
       "preview": {
         "noText": "no text yet",
@@ -1358,7 +1363,8 @@
           "days": "days"
         },
         "when": "when {subject}",
-        "noUrl": "no url"
+        "noUrl": "no url",
+        "pickSequence": "pick a sequence"
       }
     }
   },
@@ -2633,7 +2639,9 @@
       "conversationNotInAccount": "conversation does not belong to this account",
       "noContactForConversation": "cannot resolve conversation: no contact",
       "noConversation": "cannot send: contact has no existing conversation",
-      "tagAddedNoConversation": "tag_added automation cannot send: contact has no existing conversation"
+      "tagAddedNoConversation": "tag_added automation cannot send: contact has no existing conversation",
+      "needsSequence": "Choose a follow-up sequence for this step.",
+      "followupFailed": "Could not start the follow-up sequence ({reason})."
     }
   },
   "Validation": {
@@ -2721,7 +2729,8 @@
       "matchTypeInvalid": "match type must be \"exact\", \"contains\" or \"word\"",
       "scheduleRequired": "schedule is required",
       "replyIdRequired": "at least one reply id is required",
-      "replyIdsEmpty": "reply ids cannot be empty strings"
+      "replyIdsEmpty": "reply ids cannot be empty strings",
+      "needsSequence": "Choose a follow-up sequence."
     },
     "templates": {
       "nameRequired": "Template name is required.",

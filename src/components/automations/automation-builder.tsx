@@ -27,6 +27,7 @@ import {
   GitBranch,
   Webhook,
   CircleSlash,
+  CalendarClock,
   Zap,
   Loader2,
   ArrowDown,
@@ -134,6 +135,7 @@ const STEP_META: Record<AutomationStepType, StepMeta> = {
   condition: { label: "condition", icon: GitBranch, border: "border-l-amber-500" },
   send_webhook: { label: "send_webhook", icon: Webhook, border: "border-l-primary" },
   close_conversation: { label: "close_conversation", icon: CircleSlash, border: "border-l-primary" },
+  start_followup: { label: "start_followup", icon: CalendarClock, border: "border-l-primary" },
 }
 
 const ADDABLE_STEPS: AutomationStepType[] = [
@@ -141,6 +143,7 @@ const ADDABLE_STEPS: AutomationStepType[] = [
   "send_buttons",
   "send_list",
   "send_template",
+  "start_followup",
   "add_tag",
   "remove_tag",
   "assign_conversation",
@@ -217,6 +220,8 @@ function blankConfig(type: AutomationStepType): Record<string, unknown> {
       return { url: "", headers: {}, body_template: "" }
     case "close_conversation":
       return {}
+    case "start_followup":
+      return { sequence_id: "" }
     default:
       return {}
   }
@@ -239,6 +244,13 @@ interface AutomationResources {
   customFields: CustomField[]
   pipelines: PipelineOption[]
   stages: PipelineStageOption[]
+  sequences: SequenceOption[]
+}
+
+interface SequenceOption {
+  id: string
+  name: string
+  is_active: boolean
 }
 
 interface PipelineOption {
@@ -260,6 +272,7 @@ const ResourcesContext = createContext<AutomationResources>({
   customFields: [],
   pipelines: [],
   stages: [],
+  sequences: [],
 })
 
 function useResources(): AutomationResources {
@@ -273,6 +286,7 @@ function ResourcesProvider({ children }: { children: ReactNode }) {
   const [customFields, setCustomFields] = useState<CustomField[]>([])
   const [pipelines, setPipelines] = useState<PipelineOption[]>([])
   const [stages, setStages] = useState<PipelineStageOption[]>([])
+  const [sequences, setSequences] = useState<SequenceOption[]>([])
 
   useEffect(() => {
     let cancelled = false
@@ -283,7 +297,7 @@ function ResourcesProvider({ children }: { children: ReactNode }) {
     // actually be sent (anything else 400s at send time), matching the
     // broadcast picker.
     void (async () => {
-      const [tagsRes, templatesRes, customFieldsRes, pipelinesRes, stagesRes] =
+      const [tagsRes, templatesRes, customFieldsRes, pipelinesRes, stagesRes, sequencesRes] =
         await Promise.all([
           supabase.from("tags").select("*").order("name"),
           supabase
@@ -297,6 +311,10 @@ function ResourcesProvider({ children }: { children: ReactNode }) {
             .from("pipeline_stages")
             .select("id, name, pipeline_id, position")
             .order("position"),
+          supabase
+            .from("followup_sequences")
+            .select("id, name, is_active")
+            .order("name"),
         ])
       if (cancelled) return
       setTags((tagsRes.data as TagRecord[] | null) ?? [])
@@ -304,6 +322,7 @@ function ResourcesProvider({ children }: { children: ReactNode }) {
       setCustomFields((customFieldsRes.data as CustomField[] | null) ?? [])
       setPipelines((pipelinesRes.data as PipelineOption[] | null) ?? [])
       setStages((stagesRes.data as PipelineStageOption[] | null) ?? [])
+      setSequences((sequencesRes.data as SequenceOption[] | null) ?? [])
     })()
 
     // Members go through the API so we inherit its email-visibility
@@ -327,7 +346,7 @@ function ResourcesProvider({ children }: { children: ReactNode }) {
 
   return (
     <ResourcesContext.Provider
-      value={{ tags, members, templates, customFields, pipelines, stages }}
+      value={{ tags, members, templates, customFields, pipelines, stages, sequences }}
     >
       {children}
     </ResourcesContext.Provider>
@@ -567,6 +586,41 @@ function DealPipelineFields({
         </select>
       </FieldBlock>
     </>
+  )
+}
+
+/** Follow-up sequence dropdown (active sequences only). */
+function StartFollowupFields({
+  sequenceId,
+  onChange,
+  t,
+}: {
+  sequenceId: string
+  onChange: (id: string) => void
+  t: ReturnType<typeof useTranslations>
+}) {
+  const { sequences } = useResources()
+  const active = sequences.filter((s) => s.is_active || s.id === sequenceId)
+  return (
+    <FieldBlock label={t("config.sequenceLabel")}>
+      {active.length === 0 ? (
+        <p className="text-xs text-muted-foreground">{t("config.sequenceNone")}</p>
+      ) : (
+        <select
+          value={sequenceId}
+          onChange={(e) => onChange(e.target.value)}
+          className={SELECT_CLASS}
+        >
+          <option value="">{t("config.sequenceSelect")}</option>
+          {active.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.name}
+            </option>
+          ))}
+        </select>
+      )}
+      <p className="mt-1 text-xs text-muted-foreground">{t("config.sequenceHint")}</p>
+    </FieldBlock>
   )
 }
 
@@ -1448,6 +1502,14 @@ function StepEditor({
           </label>
         </>
       )
+    case "start_followup":
+      return (
+        <StartFollowupFields
+          sequenceId={(cfg.sequence_id as string) ?? ""}
+          onChange={(id) => set({ sequence_id: id })}
+          t={t}
+        />
+      )
     case "send_template":
       return (
         <SendTemplateFields
@@ -1642,6 +1704,8 @@ function previewFor(
       return t("preview.when", { subject: String(step.step_config.subject ?? "?") })
     case "send_webhook":
       return (step.step_config.url as string) || t("preview.noUrl")
+    case "start_followup":
+      return step.step_config.sequence_id ? t("steps.start_followup") : t("preview.pickSequence")
     default:
       return ""
   }

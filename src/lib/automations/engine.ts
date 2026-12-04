@@ -8,6 +8,7 @@ import type {
   InteractiveReplyTriggerConfig,
   TagTriggerConfig,
   SendMessageStepConfig,
+  StartFollowupStepConfig,
   SendButtonsStepConfig,
   SendListStepConfig,
   SendTemplateStepConfig,
@@ -22,6 +23,7 @@ import { supabaseAdmin } from './admin-client'
 import { addContactTagIfAbsent } from '@/lib/contacts/tag-write'
 import { MAX_TAG_CHAIN_DEPTH, getTagChainDepth } from '@/lib/contacts/tag-chain'
 import { engineSendText, engineSendTemplate, engineSendInteractive } from './meta-send'
+import { enrollContact } from '@/lib/followups/engine'
 import { validateInteractivePayload } from '@/lib/whatsapp/interactive'
 import { isDeliverableUrl } from '@/lib/webhooks/ssrf'
 import { getT } from '@/lib/i18n/translate'
@@ -984,6 +986,26 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
       })
       if (!res.ok) throw new Error(tErr('webhookStatus', { status: String(res.status) }))
       return `webhook ${res.status}`
+    }
+
+    case 'start_followup': {
+      // Hands the contact to a follow-up sequence, which (unlike plain
+      // wait + send steps) stops by itself when the customer replies and
+      // only sends 9 AM–8 PM IST. Typical use: "Tag added: quoted" →
+      // start the "Quote follow-up" sequence.
+      const cfg = step.step_config as StartFollowupStepConfig
+      if (!args.contactId) throw new Error(tErr('needsContact', { step: 'start_followup' }))
+      if (!cfg.sequence_id) throw new Error(tErr('needsSequence'))
+      const r = await enrollContact({
+        accountId: args.automation.account_id,
+        sequenceId: cfg.sequence_id,
+        contactId: args.contactId,
+        enrolledBy: args.automation.user_id,
+      })
+      if (r.ok) return `follow-up sequence started (${r.enrollmentId})`
+      // Already in a running sequence: not an error — one at a time per contact.
+      if (r.reason === 'already_running') return 'contact already in a running follow-up sequence — skipped'
+      throw new Error(tErr('followupFailed', { reason: r.reason }))
     }
 
     case 'close_conversation': {

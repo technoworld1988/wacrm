@@ -163,6 +163,13 @@ vi.mock("./admin-client", () => {
   };
 });
 
+const followupState = vi.hoisted(() => ({
+  result: { ok: true, enrollmentId: "enr-1" } as Record<string, unknown>,
+}));
+vi.mock("@/lib/followups/engine", () => ({
+  enrollContact: vi.fn(async () => followupState.result),
+}));
+
 vi.mock("./meta-send", () => ({
   engineSendText: vi.fn(async () => ({ whatsapp_message_id: "m1" })),
   engineSendTemplate: vi.fn(async () => ({ whatsapp_message_id: "m1" })),
@@ -180,6 +187,7 @@ import {
   triggerMatches,
 } from "./engine";
 import { engineSendInteractive, engineSendText } from "./meta-send";
+import { enrollContact } from "@/lib/followups/engine";
 import type { Automation, KeywordMatchTriggerConfig } from "@/types";
 
 const ACCOUNT = "acct-1";
@@ -1222,5 +1230,73 @@ describe("wait_for_reply", () => {
         vi.useRealTimers();
       }
     });
+  });
+});
+
+
+describe("start_followup step", () => {
+  function auto(): Record<string, unknown> {
+    return {
+      id: "a-fu",
+      account_id: ACCOUNT,
+      user_id: "u1",
+      name: "Quoted → follow-up",
+      trigger_type: "new_message_received",
+      trigger_config: {},
+      is_active: true,
+    };
+  }
+  function fuStep(config: Record<string, unknown>) {
+    return {
+      id: "s-fu",
+      automation_id: "a-fu",
+      step_type: "start_followup",
+      position: 0,
+      step_config: config,
+      parent_step_id: null,
+      branch: null,
+    };
+  }
+  async function run() {
+    await runAutomationsForTrigger({
+      accountId: ACCOUNT,
+      triggerType: "new_message_received",
+      contactId: "c1",
+      context: { message_text: "hi", conversation_id: "conv1" },
+    });
+  }
+
+  beforeEach(() => {
+    followupState.result = { ok: true, enrollmentId: "enr-1" };
+    h.state.owned = { id: "c1" };
+    h.state.ownedConversation = { id: "conv1" };
+    h.state.automations = [auto()];
+  });
+
+  it("enrolls the contact in the chosen sequence", async () => {
+    h.state.steps = [fuStep({ sequence_id: "seq-1" })];
+    await run();
+    expect(enrollContact).toHaveBeenCalledWith({
+      accountId: ACCOUNT,
+      sequenceId: "seq-1",
+      contactId: "c1",
+      enrolledBy: "u1",
+    });
+    expect(JSON.stringify(h.state.logUpdates)).not.toContain('"failed"');
+  });
+
+  it("treats an already-running sequence as skipped, not failed", async () => {
+    followupState.result = { ok: false, reason: "already_running" };
+    h.state.steps = [fuStep({ sequence_id: "seq-1" })];
+    await run();
+    expect(enrollContact).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(h.state.logUpdates)).toContain("already in a running follow-up");
+  });
+
+  it("fails the step when the sequence is gone", async () => {
+    followupState.result = { ok: false, reason: "sequence_not_found" };
+    h.state.steps = [fuStep({ sequence_id: "seq-x" })];
+    await run();
+    expect(JSON.stringify(h.state.logUpdates)).toContain("sequence_not_found");
   });
 });
