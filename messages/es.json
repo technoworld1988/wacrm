@@ -1004,7 +1004,8 @@
       "toastDraftSaved": "Borrador guardado",
       "broadcastFailed": "Falló la difusión",
       "toastSendTakenOver": "Otro envío tomó el control de esta difusión, así que esta pestaña dejó de enviar. Abre la difusión para seguir su progreso.",
-      "toastSendInterrupted": "El envío se detuvo porque se perdió la conexión con el servidor. Abre la difusión y usa Reanudar envío para enviar a los destinatarios restantes. El botón aparece en un máximo de 5 minutos."
+      "toastSendInterrupted": "El envío se detuvo porque se perdió la conexión con el servidor. Abre la difusión y usa Reanudar envío para enviar a los destinatarios restantes. El botón aparece en un máximo de 5 minutos.",
+      "toastScheduled": "Difusión programada"
     },
     "wizard": {
       "next": "Siguiente",
@@ -1116,7 +1117,25 @@
         "estimatedReach": "Alcance estimado",
         "language": "Idioma",
         "confirmTitle": "Confirmar difusión",
-        "confirmDesc": "Estás a punto de enviar esta difusión a <b>{count, number}</b> {count, plural, =1 {contacto} other {contactos}} con la plantilla <b>{template}</b>. Esta acción no se puede deshacer."
+        "confirmDesc": "Estás a punto de enviar esta difusión a <b>{count, number}</b> {count, plural, =1 {contacto} other {contactos}} con la plantilla <b>{template}</b>. Esta acción no se puede deshacer.",
+        "whenTitle": "Cuándo enviar",
+        "modeNow": "Enviar ahora",
+        "modeLater": "Programar",
+        "date": "Fecha",
+        "time": "Hora (India)",
+        "repeat": "Repetir",
+        "repeat_none": "Una vez",
+        "repeat_weekly": "Cada semana",
+        "repeat_monthly": "Cada mes",
+        "tooSoon": "Elige una hora al menos 5 minutos a partir de ahora.",
+        "whenHint": "Se envía {when}. Puedes cerrar esta página: se envía sola.",
+        "audienceAtSendTime": "La audiencia se calcula al enviar, así que se incluyen los contactos que añadas antes.",
+        "mediaNote": "Esta plantilla tiene un encabezado multimedia. Un envío programado usa el archivo guardado en la plantilla, no el pegado en el paso anterior.",
+        "scheduleButton": "Programar",
+        "scheduledFor": "Programada para {when} (hora de India)",
+        "repeatsHint": "Se repite: {repeat}. Cada envío aparece como su propia difusión.",
+        "cancelSchedule": "Cancelar programación",
+        "cancelled": "Programación cancelada; se guardó como borrador"
       }
     },
     "sending": {
@@ -1382,6 +1401,20 @@
         "when": "cuando {subject}",
         "noUrl": "sin URL",
         "pickSequence": "pick a sequence"
+      },
+      "timeBased": {
+        "frequency": "Frecuencia",
+        "daily": "Cada día",
+        "weekly": "Cada semana",
+        "monthly": "Cada mes",
+        "time": "Hora (India)",
+        "weekdays": "Estos días",
+        "monthDay": "Día del mes",
+        "audience": "Enviar a",
+        "audienceAll": "Todos los contactos",
+        "audienceTags": "Contactos con estas etiquetas",
+        "noTags": "Aún no hay etiquetas; crea una en Contactos.",
+        "hint": "Se ejecuta para cada contacto de la audiencia a esa hora. Solo se pueden usar pasos con plantillas aprobadas, porque WhatsApp bloquea mensajes libres a quien no escribió en las últimas 24 horas. Si el mes es más corto, los días 29–31 se ejecutan el último día."
       }
     }
   },
@@ -2744,10 +2777,12 @@
       "keywordRequired": "se requiere al menos una palabra clave",
       "keywordsEmpty": "las palabras clave no pueden estar vacías",
       "matchTypeInvalid": "el tipo de coincidencia debe ser \"exact\", \"contains\" o \"word\"",
-      "scheduleRequired": "la programación es obligatoria",
+      "scheduleRequired": "Elige cuándo se ejecuta: frecuencia, día y hora",
       "replyIdRequired": "se requiere al menos un ID de respuesta",
       "replyIdsEmpty": "los IDs de respuesta no pueden estar vacíos",
-      "needsSequence": "Choose a follow-up sequence."
+      "needsSequence": "Choose a follow-up sequence.",
+      "audienceRequired": "Elige quién lo recibe: todos los contactos o los que tienen una etiqueta",
+      "timeBasedTemplatesOnly": "Las automatizaciones programadas solo pueden enviar plantillas aprobadas (WhatsApp bloquea mensajes libres a quien no escribió en las últimas 24 horas)"
     },
     "templates": {
       "nameRequired": "El nombre de la plantilla es obligatorio.",

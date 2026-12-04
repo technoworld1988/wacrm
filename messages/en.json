@@ -1004,7 +1004,8 @@
       "toastDraftSaved": "Draft saved",
       "broadcastFailed": "Broadcast failed",
       "toastSendTakenOver": "Another delivery took over this broadcast, so this tab stopped sending. Open the broadcast to follow its progress.",
-      "toastSendInterrupted": "Sending stopped because the connection to the server dropped. Open the broadcast and select Resume sending to reach the remaining recipients. The button appears within 5 minutes."
+      "toastSendInterrupted": "Sending stopped because the connection to the server dropped. Open the broadcast and select Resume sending to reach the remaining recipients. The button appears within 5 minutes.",
+      "toastScheduled": "Broadcast scheduled"
     },
     "wizard": {
       "next": "Next",
@@ -1116,7 +1117,25 @@
         "estimatedReach": "Estimated Reach",
         "language": "Language",
         "confirmTitle": "Confirm Broadcast",
-        "confirmDesc": "You are about to send this broadcast to <b>{count, number}</b> {count, plural, =1 {contact} other {contacts}} using the <b>{template}</b> template. This action cannot be undone."
+        "confirmDesc": "You are about to send this broadcast to <b>{count, number}</b> {count, plural, =1 {contact} other {contacts}} using the <b>{template}</b> template. This action cannot be undone.",
+        "whenTitle": "When to send",
+        "modeNow": "Send now",
+        "modeLater": "Schedule for later",
+        "date": "Date",
+        "time": "Time (India)",
+        "repeat": "Repeat",
+        "repeat_none": "Once",
+        "repeat_weekly": "Every week",
+        "repeat_monthly": "Every month",
+        "tooSoon": "Pick a time at least 5 minutes from now.",
+        "whenHint": "Goes out {when}. You can close this page — it sends by itself.",
+        "audienceAtSendTime": "The audience is worked out at send time, so contacts you add before then are included.",
+        "mediaNote": "This template has a media header. A scheduled send uses the image or file saved on the template, not one pasted in the previous step.",
+        "scheduleButton": "Schedule",
+        "scheduledFor": "Scheduled for {when} (India time)",
+        "repeatsHint": "Repeats: {repeat}. Each send shows up as its own broadcast.",
+        "cancelSchedule": "Cancel schedule",
+        "cancelled": "Schedule cancelled — kept as a draft"
       }
     },
     "sending": {
@@ -1382,6 +1401,20 @@
         "when": "when {subject}",
         "noUrl": "no url",
         "pickSequence": "pick a sequence"
+      },
+      "timeBased": {
+        "frequency": "How often",
+        "daily": "Every day",
+        "weekly": "Every week",
+        "monthly": "Every month",
+        "time": "Time (India)",
+        "weekdays": "On these days",
+        "monthDay": "Day of the month",
+        "audience": "Send to",
+        "audienceAll": "All contacts",
+        "audienceTags": "Contacts with these tags",
+        "noTags": "No tags yet — create one under Contacts.",
+        "hint": "Runs for every contact in the audience at that time. Only approved template steps can be used, because WhatsApp blocks free-form messages to people who have not written in the last 24 hours. If the month is shorter, day 29–31 runs on its last day."
       }
     }
   },
@@ -2744,10 +2777,12 @@
       "keywordRequired": "at least one keyword is required",
       "keywordsEmpty": "keywords cannot be empty strings",
       "matchTypeInvalid": "match type must be \"exact\", \"contains\" or \"word\"",
-      "scheduleRequired": "schedule is required",
+      "scheduleRequired": "Choose when it runs: how often, the day and the time",
       "replyIdRequired": "at least one reply id is required",
       "replyIdsEmpty": "reply ids cannot be empty strings",
-      "needsSequence": "Choose a follow-up sequence."
+      "needsSequence": "Choose a follow-up sequence.",
+      "audienceRequired": "Choose who receives it: all contacts or contacts with a tag",
+      "timeBasedTemplatesOnly": "Time-Based automations can only send approved templates (WhatsApp blocks free-form messages to people who have not written in the last 24 hours)"
     },
     "templates": {
       "nameRequired": "Template name is required.",

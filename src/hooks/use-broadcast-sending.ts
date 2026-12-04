@@ -20,6 +20,7 @@ import {
 import { fetchAllInChunks, fetchAllPages } from '@/lib/supabase/paged-query';
 import { BroadcastRecipient, Contact, MessageTemplate } from '@/types';
 import { getT } from '@/lib/i18n/translate';
+import { resolveVariables, type VariableMapping } from '@/lib/broadcast-variables';
 
 export type {
   AudienceConfig,
@@ -27,17 +28,9 @@ export type {
   CustomFieldOperator,
 } from '@/lib/broadcast-audience';
 
-/**
- * Variable mapping — each template placeholder (by key, usually "1",
- * "2", …) is resolved at send time. `field` maps to a built-in contact
- * field (name/phone/email/company); `custom_field` maps to a
- * contact_custom_values.value row keyed by the custom_fields.id stored
- * in `value`.
- */
-export type VariableMapping =
-  | { type: 'static'; value: string }
-  | { type: 'field'; value: string }
-  | { type: 'custom_field'; value: string };
+import type { BroadcastRepeat } from '@/lib/scheduling/schedule';
+
+export { resolveVariables, type VariableMapping };
 
 interface BroadcastPayload {
   name: string;
@@ -62,6 +55,9 @@ export interface BroadcastSendOutcome {
 
 interface UseBroadcastSendingReturn {
   createAndSendBroadcast: (payload: BroadcastPayload) => Promise<BroadcastSendOutcome>;
+  /** Save the broadcast to go out later (and optionally repeat). The
+   *  server cron sends it; this tab can be closed. Returns its id. */
+  scheduleBroadcast: (payload: BroadcastPayload, when: Date, repeat: BroadcastRepeat) => Promise<string>;
   isProcessing: boolean;
   progress: number;
 }
@@ -111,44 +107,6 @@ interface BroadcastApiResult {
 
 /** contactId → (customFieldId → value). */
 type CustomValueIndex = Map<string, Map<string, string>>;
-
-/**
- * Per-contact resolution of custom-field placeholders. Static and
- * built-in-field mappings resolve synchronously; custom fields read
- * from a pre-built index to avoid N+1 queries during the send loop.
- */
-export function resolveVariables(
-  variables: Record<string, VariableMapping>,
-  contact: Contact,
-  customValues?: Map<string, string>,
-): string[] {
-  // Keys are typically "1","2",... — numeric-aware sort keeps
-  // {{1}} before {{10}}.
-  const keys = Object.keys(variables).sort((a, b) => {
-    const an = Number(a);
-    const bn = Number(b);
-    if (Number.isFinite(an) && Number.isFinite(bn)) return an - bn;
-    return a.localeCompare(b);
-  });
-
-  return keys.map((key) => {
-    const v = variables[key];
-    if (v.type === 'static') return v.value;
-
-    if (v.type === 'field') {
-      const fieldMap: Record<string, string | undefined> = {
-        name: contact.name,
-        phone: contact.phone,
-        email: contact.email,
-        company: contact.company,
-      };
-      return fieldMap[v.value] ?? '';
-    }
-
-    // custom_field
-    return customValues?.get(v.value) ?? '';
-  });
-}
 
 /**
  * Bulk-fetch contact_custom_values for a set of contacts. Returns an
@@ -295,6 +253,74 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
     return keys
       .map((k) => byKey.get(k))
       .filter((c): c is Contact => Boolean(c));
+  }
+
+  async function scheduleBroadcast(
+    payload: BroadcastPayload,
+    when: Date,
+    repeat: BroadcastRepeat,
+  ): Promise<string> {
+    setIsProcessing(true);
+    setProgress(10);
+    const supabase = createClient();
+    try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      const user = session?.user;
+      if (!user) throw new Error(t('notSignedIn'));
+      if (!accountId) throw new Error(t('notLinkedToAccount'));
+
+      // Tag / custom-field / "all" audiences are worked out again at send
+      // time, so contacts added in the meantime are included. A CSV has no
+      // lasting definition, so its contacts are created now and kept by id.
+      let contactIds: string[] | undefined;
+      if (payload.audience.type === 'csv') {
+        const contacts = await resolveAudience(payload.audience);
+        if (contacts.length === 0) throw new Error(t('noContactsForAudience'));
+        contactIds = contacts.map((c) => c.id);
+      }
+      setProgress(60);
+
+      const anchorDay = Number(
+        new Intl.DateTimeFormat('en-IN', { day: 'numeric', timeZone: 'Asia/Kolkata' }).format(when),
+      );
+      const { data, error } = await supabase
+        .from('broadcasts')
+        .insert({
+          user_id: user.id,
+          account_id: accountId,
+          name: payload.name,
+          template_name: payload.template.name,
+          template_language: payload.template.language ?? 'en_US',
+          template_variables: payload.variables,
+          audience_filter: {
+            type: payload.audience.type,
+            tagIds: payload.audience.tagIds,
+            customField: payload.audience.customField,
+            excludeTagIds: payload.audience.excludeTagIds,
+            contactIds,
+            schedule: { repeat, anchorDay },
+          },
+          scheduled_at: when.toISOString(),
+          status: 'scheduled',
+          total_recipients: 0,
+          sent_count: 0,
+          delivered_count: 0,
+          read_count: 0,
+          replied_count: 0,
+          failed_count: 0,
+        })
+        .select('id')
+        .single();
+      if (error || !data) {
+        throw new Error(t('createBroadcastFailed', { error: error?.message ?? t('unknownErrorLower') }));
+      }
+      setProgress(100);
+      return data.id as string;
+    } finally {
+      setIsProcessing(false);
+    }
   }
 
   async function createAndSendBroadcast(payload: BroadcastPayload): Promise<BroadcastSendOutcome> {
@@ -608,5 +634,5 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
     }
   }
 
-  return { createAndSendBroadcast, isProcessing, progress };
+  return { createAndSendBroadcast, scheduleBroadcast, isProcessing, progress };
 }

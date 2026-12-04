@@ -15,8 +15,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { ArrowLeft, Send, Loader2, Users, Save } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { ArrowLeft, Send, Loader2, Users, Save, CalendarClock } from 'lucide-react';
+import { BROADCAST_REPEATS, fromIst, istParts, type BroadcastRepeat } from '@/lib/scheduling/schedule';
+
+import { useLocale, useTranslations } from 'next-intl';
 
 interface Step4Props {
   name: string;
@@ -24,6 +26,8 @@ interface Step4Props {
   template: MessageTemplate;
   audience: AudienceConfig;
   onSend: () => void;
+  /** Present when the broadcast can be scheduled for later. */
+  onSchedule?: (when: Date, repeat: BroadcastRepeat) => void;
   onSaveDraft?: () => void;
   onBack: () => void;
   isProcessing: boolean;
@@ -36,6 +40,7 @@ export function Step4ScheduleSend({
   template,
   audience,
   onSend,
+  onSchedule,
   onSaveDraft,
   onBack,
   isProcessing,
@@ -45,6 +50,35 @@ export function Step4ScheduleSend({
   const [showConfirm, setShowConfirm] = useState(false);
   const [estimatedReach, setEstimatedReach] = useState<number>(0);
   const [loadingReach, setLoadingReach] = useState(true);
+  const tag = useLocale();
+  const [mode, setMode] = useState<'now' | 'later'>('now');
+  // Default: tomorrow 10:00 India time.
+  const [date, setDate] = useState(() => {
+    const p = istParts(new Date(Date.now() + 86_400_000));
+    return `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
+  });
+  const [time, setTime] = useState('10:00');
+  const [repeat, setRepeat] = useState<BroadcastRepeat>('none');
+
+  const when = (() => {
+    const [y, m, d] = date.split('-').map(Number);
+    const [hh, mm] = time.split(':').map(Number);
+    if (![y, m, d, hh, mm].every(Number.isFinite)) return null;
+    return fromIst(y, m, d, hh, mm);
+  })();
+  const tooSoon = !when || when.getTime() < Date.now() + 5 * 60_000;
+  const isMediaHeader =
+    template.header_type === 'image' || template.header_type === 'video' || template.header_type === 'document';
+  const whenLabel = when
+    ? new Intl.DateTimeFormat(tag, {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZone: 'Asia/Kolkata',
+      }).format(when)
+    : '';
 
   useEffect(() => {
     async function calculateReach() {
@@ -122,6 +156,62 @@ export function Step4ScheduleSend({
         </div>
       </div>
 
+      {/* When to send */}
+      {onSchedule && (
+        <div className="space-y-3 rounded-xl border border-border bg-card/50 p-4">
+          <p className="text-sm font-medium text-foreground">{t('scheduleSend.whenTitle')}</p>
+          <div className="inline-flex rounded-lg border border-border bg-muted p-0.5">
+            {(['now', 'later'] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setMode(m)}
+                className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+                  mode === m ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {m === 'now' ? t('scheduleSend.modeNow') : t('scheduleSend.modeLater')}
+              </button>
+            ))}
+          </div>
+          {mode === 'later' && (
+            <div className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1 block text-xs text-muted-foreground">{t('scheduleSend.date')}</label>
+                  <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="border-border bg-muted text-foreground" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-muted-foreground">{t('scheduleSend.time')}</label>
+                  <Input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="border-border bg-muted text-foreground" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-muted-foreground">{t('scheduleSend.repeat')}</label>
+                  <select
+                    value={repeat}
+                    onChange={(e) => setRepeat(e.target.value as BroadcastRepeat)}
+                    className="h-9 w-full rounded-md border border-border bg-muted px-2 text-sm text-foreground"
+                  >
+                    {BROADCAST_REPEATS.map((r) => (
+                      <option key={r} value={r}>
+                        {t(`scheduleSend.repeat_${r}`)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {tooSoon ? t('scheduleSend.tooSoon') : t('scheduleSend.whenHint', { when: whenLabel })}
+              </p>
+              <p className="text-xs text-muted-foreground">{t('scheduleSend.audienceAtSendTime')}</p>
+              {isMediaHeader && (
+                <p className="text-xs text-amber-600 dark:text-amber-400">{t('scheduleSend.mediaNote')}</p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Processing overlay */}
       {isProcessing && (
         <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
@@ -165,6 +255,16 @@ export function Step4ScheduleSend({
             </Button>
           )}
 
+          {mode === 'later' && onSchedule ? (
+            <Button
+              disabled={!name.trim() || isProcessing || tooSoon}
+              onClick={() => when && onSchedule(when, repeat)}
+              className="bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+            >
+              <CalendarClock className="h-4 w-4" />
+              {t('scheduleSend.scheduleButton')}
+            </Button>
+          ) : (
           <Dialog open={showConfirm} onOpenChange={setShowConfirm}>
           <DialogTrigger
             render={
@@ -211,6 +311,7 @@ export function Step4ScheduleSend({
             </DialogFooter>
           </DialogContent>
         </Dialog>
+          )}
         </div>
       </div>
     </div>

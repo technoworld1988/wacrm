@@ -286,13 +286,11 @@ describe("validateTriggerForActivation", () => {
     ).toEqual([]);
   });
 
-  it("requires schedule on time_based triggers", () => {
+  it("requires a schedule and an audience on time_based triggers", () => {
     expect(validateTriggerForActivation("time_based", {})).toEqual([
-      { path: "trigger.schedule", message: "schedule is required" },
+      { path: "trigger.schedule", message: "Choose when it runs: how often, the day and the time" },
+      { path: "trigger.audience", message: "Choose who receives it: all contacts or contacts with a tag" },
     ]);
-    expect(
-      validateTriggerForActivation("time_based", { schedule: "0 9 * * *" }),
-    ).toEqual([]);
   });
 
   it("requires tag_id on tag_added triggers", () => {
@@ -321,5 +319,56 @@ describe("validateTriggerForActivation", () => {
 
   it("does not flag unknown trigger types (handled elsewhere)", () => {
     expect(validateTriggerForActivation("some_future_trigger", {})).toEqual([]);
+  });
+});
+
+describe("Time-Based automations", () => {
+  const good = {
+    frequency: "weekly",
+    time: "10:00",
+    weekdays: [1, 4],
+    audience: { type: "all" },
+  };
+
+  it("accepts a full schedule with an audience", () => {
+    expect(validateTriggerForActivation("time_based", good)).toEqual([]);
+    expect(
+      validateTriggerForActivation("time_based", {
+        frequency: "monthly",
+        time: "09:30",
+        month_day: 31,
+        audience: { type: "tags", tagIds: ["t1"] },
+      }),
+    ).toEqual([]);
+  });
+
+  it("rejects the old cron string and a missing audience", () => {
+    const paths = validateTriggerForActivation("time_based", { schedule: "0 9 * * 1-5" }).map((i) => i.path);
+    expect(paths).toEqual(["trigger.schedule", "trigger.audience"]);
+  });
+
+  it("rejects a tag audience with no tags", () => {
+    const paths = validateTriggerForActivation("time_based", {
+      ...good,
+      audience: { type: "tags", tagIds: [] },
+    }).map((i) => i.path);
+    expect(paths).toEqual(["trigger.audience"]);
+  });
+
+  it("allows only template sends, including inside conditions", () => {
+    const steps = [
+      { step_type: "send_template", step_config: { template_name: "offer" } },
+      {
+        step_type: "condition",
+        step_config: { field: "tag", operator: "has", value: "x" },
+        branches: {
+          yes: [{ step_type: "send_message", step_config: { text: "hi" } }],
+        },
+      },
+    ];
+    const timeBased = validateStepsForActivation(steps, "time_based").map((i) => i.path);
+    expect(timeBased).toContain("steps[1].yes.steps[0]");
+    const other = validateStepsForActivation(steps, "tag_added").map((i) => i.path);
+    expect(other).not.toContain("steps[1].yes.steps[0]");
   });
 });

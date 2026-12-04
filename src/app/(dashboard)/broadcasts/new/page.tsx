@@ -12,6 +12,7 @@ import { Step3Personalize } from '@/components/broadcasts/step3-personalize';
 import { Step4ScheduleSend } from '@/components/broadcasts/step4-schedule-send';
 import { useBroadcastSending } from '@/hooks/use-broadcast-sending';
 import { Check } from 'lucide-react';
+import type { BroadcastRepeat } from '@/lib/scheduling/schedule';
 import { useTranslations } from 'next-intl';
 
 const steps = [
@@ -25,7 +26,7 @@ export default function NewBroadcastPage() {
   const router = useRouter();
   const t = useTranslations('Broadcasts.new');
   const { accountId } = useAuth();
-  const { createAndSendBroadcast, isProcessing, progress } = useBroadcastSending();
+  const { createAndSendBroadcast, scheduleBroadcast, isProcessing, progress } = useBroadcastSending();
 
   const [currentStep, setCurrentStep] = useState(0);
   const [template, setTemplate] = useState<MessageTemplate | null>(null);
@@ -71,6 +72,35 @@ export default function NewBroadcastPage() {
       // just no-op, leaving the user confused. Surface the reason.
       const message = err instanceof Error ? err.message : t('broadcastFailed');
       console.error('Broadcast failed:', err);
+      toast.error(message);
+    }
+  }
+
+  async function handleSchedule(when: Date, repeat: BroadcastRepeat) {
+    if (!template) return;
+    try {
+      await scheduleBroadcast(
+        {
+          name,
+          template,
+          audience: {
+            type: audience.type,
+            tagIds: audience.tagIds,
+            customField: audience.customField,
+            csvContacts: audience.csvContacts,
+            excludeTagIds: audience.excludeTagIds,
+          },
+          variables,
+          headerMediaUrl,
+        },
+        when,
+        repeat,
+      );
+      toast.success(t('toastScheduled'));
+      router.push('/broadcasts');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : t('broadcastFailed');
+      console.error('Schedule failed:', err);
       toast.error(message);
     }
   }
@@ -224,6 +254,7 @@ export default function NewBroadcastPage() {
               template={template}
               audience={audience}
               onSend={handleSend}
+              onSchedule={handleSchedule}
               onSaveDraft={handleSaveDraft}
               onBack={() => setCurrentStep(2)}
               isProcessing={isProcessing}

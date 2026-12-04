@@ -1,0 +1,34 @@
+Validation.automations.scheduleRequired	चलने का समय चुनें: कितनी बार, कौन-सा दिन और समय
+Validation.automations.audienceRequired	किसे भेजना है चुनें: सभी कॉन्टैक्ट या किसी टैग वाले कॉन्टैक्ट
+Validation.automations.timeBasedTemplatesOnly	समय-आधारित ऑटोमेशन केवल स्वीकृत टेम्पलेट भेज सकते हैं (WhatsApp उन लोगों को सामान्य मैसेज रोकता है जिन्होंने पिछले 24 घंटे में मैसेज नहीं किया)
+Broadcasts.new.toastScheduled	ब्रॉडकास्ट शेड्यूल हो गया
+Broadcasts.wizard.scheduleSend.whenTitle	कब भेजें
+Broadcasts.wizard.scheduleSend.modeNow	अभी भेजें
+Broadcasts.wizard.scheduleSend.modeLater	बाद के लिए शेड्यूल करें
+Broadcasts.wizard.scheduleSend.date	तारीख
+Broadcasts.wizard.scheduleSend.time	समय (भारत)
+Broadcasts.wizard.scheduleSend.repeat	दोहराएँ
+Broadcasts.wizard.scheduleSend.repeat_none	एक बार
+Broadcasts.wizard.scheduleSend.repeat_weekly	हर हफ़्ते
+Broadcasts.wizard.scheduleSend.repeat_monthly	हर महीने
+Broadcasts.wizard.scheduleSend.tooSoon	अभी से कम से कम 5 मिनट बाद का समय चुनें।
+Broadcasts.wizard.scheduleSend.whenHint	{when} को भेजा जाएगा। आप यह पेज बंद कर सकते हैं — यह अपने आप जाएगा।
+Broadcasts.wizard.scheduleSend.audienceAtSendTime	ऑडियंस भेजने के समय तय होती है, इसलिए तब तक जोड़े गए कॉन्टैक्ट भी शामिल होंगे।
+Broadcasts.wizard.scheduleSend.mediaNote	इस टेम्पलेट में मीडिया हेडर है। शेड्यूल किया गया ब्रॉडकास्ट टेम्पलेट में सेव की गई इमेज या फ़ाइल इस्तेमाल करेगा, पिछले स्टेप में डाली गई नहीं।
+Broadcasts.wizard.scheduleSend.scheduleButton	शेड्यूल करें
+Broadcasts.wizard.scheduleSend.scheduledFor	{when} (भारतीय समय) के लिए शेड्यूल
+Broadcasts.wizard.scheduleSend.repeatsHint	दोहराव: {repeat}। हर बार भेजा गया ब्रॉडकास्ट अलग दिखेगा।
+Broadcasts.wizard.scheduleSend.cancelSchedule	शेड्यूल रद्द करें
+Broadcasts.wizard.scheduleSend.cancelled	शेड्यूल रद्द — ड्राफ़्ट के रूप में रखा गया
+Automations.builder.timeBased.frequency	कितनी बार
+Automations.builder.timeBased.daily	हर दिन
+Automations.builder.timeBased.weekly	हर हफ़्ते
+Automations.builder.timeBased.monthly	हर महीने
+Automations.builder.timeBased.time	समय (भारत)
+Automations.builder.timeBased.weekdays	इन दिनों
+Automations.builder.timeBased.monthDay	महीने की तारीख
+Automations.builder.timeBased.audience	किसे भेजें
+Automations.builder.timeBased.audienceAll	सभी कॉन्टैक्ट
+Automations.builder.timeBased.audienceTags	इन टैग वाले कॉन्टैक्ट
+Automations.builder.timeBased.noTags	अभी कोई टैग नहीं — Contacts में एक बनाएँ।
+Automations.builder.timeBased.hint	उस समय ऑडियंस के हर कॉन्टैक्ट के लिए चलेगा। केवल स्वीकृत टेम्पलेट वाले स्टेप इस्तेमाल हो सकते हैं, क्योंकि WhatsApp उन लोगों को सामान्य मैसेज रोकता है जिन्होंने पिछले 24 घंटे में मैसेज नहीं किया। छोटे महीने में 29–31 तारीख आख़िरी दिन चलेगी।
