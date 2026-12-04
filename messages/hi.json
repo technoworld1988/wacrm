@@ -169,7 +169,7 @@
         "unassigned": "किसी को नहीं सौंपी",
         "onlineNow": "{count, plural, =0 {कोई साथी ऑनलाइन नहीं} =1 {1 साथी ऑनलाइन} other {# साथी ऑनलाइन}}",
         "closing": "रिप्लाई विंडो बंद होने वाली",
-        "closingMeta": "2 घंटे के अंदर रिप्लाई विंडो बंद होगी",
+        "closingMeta": "सामान्य जवाब 2 घंटे में बंद — फिर सिर्फ़ टेम्पलेट",
         "failed": "फ़ेल मैसेज",
         "failedMeta": "पिछले 24 घंटे · कारण देखें"
       },
@@ -242,7 +242,7 @@
         "emptyHint": "कोई ग्राहक जवाब का इंतज़ार नहीं कर रहा।",
         "unknownContact": "अज्ञात कॉन्टैक्ट",
         "noPreview": "कोई प्रीव्यू नहीं",
-        "windowLeft": "रिप्लाई विंडो बंद होने में {time} बाकी",
+        "windowLeft": "सामान्य जवाब के लिए {time} बाकी",
         "handedOff": "AI ने आगे सौंपा",
         "assigned": "सौंपी गई",
         "unassigned": "किसी को नहीं सौंपी"
@@ -341,6 +341,23 @@
         "hoursOnly": "{value} घं.",
         "days": "{value} दिन {remainder} घं.",
         "daysOnly": "{value} दिन"
+      },
+      "metaCost": {
+        "title": "इस महीने के WhatsApp शुल्क",
+        "description": "आपके WhatsApp मैसेज के लिए Meta के अपने आँकड़े",
+        "sample": "नमूना",
+        "billing": "Meta बिलिंग",
+        "approx": "अनुमानित · इस महीने {count} मैसेज डिलीवर हुए",
+        "costUnavailable": "Meta ने इस अकाउंट के शुल्क के आँकड़े नहीं दिए",
+        "marketing": "मार्केटिंग (ऑफ़र, ब्रॉडकास्ट)",
+        "utility": "यूटिलिटी (रिमाइंडर, इनवॉइस, अपडेट)",
+        "authentication": "ऑथेंटिकेशन (OTP)",
+        "service": "पेड जवाब (मुफ़्त 1,000 के बाद)",
+        "messages": "{count} मैसेज",
+        "freeReplies": "इस महीने इस्तेमाल हुए मुफ़्त जवाब",
+        "freeRepliesHint": "Meta हर नंबर को हर महीने 1,000 मुफ़्त जवाब देता है; उसके बाद हर जवाब का शुल्क लगता है।",
+        "freeFromAds": "{count} मैसेज मुफ़्त रहे क्योंकि चैट Click-to-WhatsApp विज्ञापन से शुरू हुई थी।",
+        "footnote": "Meta आपके अपने पेमेंट तरीके से शुल्क लेता है, GST अलग। अंतिम राशि आपके Meta बिल में होगी।"
       }
     }
   },
@@ -473,7 +490,8 @@
       "downloadFailed": "अटैचमेंट डाउनलोड नहीं हो सका",
       "viewImage": "फ़ोटो देखें",
       "expandVideo": "वीडियो बड़ा करें",
-      "imageAlt": "भेजी गई फ़ोटो"
+      "imageAlt": "भेजी गई फ़ोटो",
+      "resendAsTemplate": "टेम्पलेट के रूप में दोबारा भेजें"
     },
     "mediaViewer": {
       "counter": "{total} में से {index}",
@@ -988,7 +1006,8 @@
       "toastDraftSaved": "ड्राफ़्ट सेव हो गया",
       "broadcastFailed": "ब्रॉडकास्ट फ़ेल हुआ",
       "toastSendTakenOver": "किसी दूसरी डिलीवरी ने यह ब्रॉडकास्ट संभाल लिया, इसलिए इस टैब ने भेजना रोक दिया। प्रगति देखने के लिए ब्रॉडकास्ट खोलें।",
-      "toastSendInterrupted": "सर्वर से कनेक्शन टूटने के कारण भेजना रुक गया। बाकी प्राप्तकर्ताओं तक पहुंचने के लिए ब्रॉडकास्ट खोलें और “भेजना फिर शुरू करें” चुनें। बटन 5 मिनट के अंदर दिखेगा।"
+      "toastSendInterrupted": "सर्वर से कनेक्शन टूटने के कारण भेजना रुक गया। बाकी प्राप्तकर्ताओं तक पहुंचने के लिए ब्रॉडकास्ट खोलें और “भेजना फिर शुरू करें” चुनें। बटन 5 मिनट के अंदर दिखेगा।",
+      "toastScheduled": "ब्रॉडकास्ट शेड्यूल हो गया"
     },
     "wizard": {
       "next": "आगे",
@@ -1100,7 +1119,25 @@
         "estimatedReach": "अनुमानित पहुंच",
         "language": "भाषा",
         "confirmTitle": "ब्रॉडकास्ट पक्का करें",
-        "confirmDesc": "आप <b>{template}</b> टेम्पलेट से यह ब्रॉडकास्ट <b>{count, number}</b> {count, plural, =1 {कॉन्टैक्ट} other {कॉन्टैक्ट}} को भेजने वाले हैं। यह वापस नहीं होगा।"
+        "confirmDesc": "आप <b>{template}</b> टेम्पलेट से यह ब्रॉडकास्ट <b>{count, number}</b> {count, plural, =1 {कॉन्टैक्ट} other {कॉन्टैक्ट}} को भेजने वाले हैं। यह वापस नहीं होगा।",
+        "whenTitle": "कब भेजें",
+        "modeNow": "अभी भेजें",
+        "modeLater": "बाद के लिए शेड्यूल करें",
+        "date": "तारीख",
+        "time": "समय (भारत)",
+        "repeat": "दोहराएँ",
+        "repeat_none": "एक बार",
+        "repeat_weekly": "हर हफ़्ते",
+        "repeat_monthly": "हर महीने",
+        "tooSoon": "अभी से कम से कम 5 मिनट बाद का समय चुनें।",
+        "whenHint": "{when} को भेजा जाएगा। आप यह पेज बंद कर सकते हैं — यह अपने आप जाएगा।",
+        "audienceAtSendTime": "ऑडियंस भेजने के समय तय होती है, इसलिए तब तक जोड़े गए कॉन्टैक्ट भी शामिल होंगे।",
+        "mediaNote": "इस टेम्पलेट में मीडिया हेडर है। शेड्यूल किया गया ब्रॉडकास्ट टेम्पलेट में सेव की गई इमेज या फ़ाइल इस्तेमाल करेगा, पिछले स्टेप में डाली गई नहीं।",
+        "scheduleButton": "शेड्यूल करें",
+        "scheduledFor": "{when} (भारतीय समय) के लिए शेड्यूल",
+        "repeatsHint": "दोहराव: {repeat}। हर बार भेजा गया ब्रॉडकास्ट अलग दिखेगा।",
+        "cancelSchedule": "शेड्यूल रद्द करें",
+        "cancelled": "शेड्यूल रद्द — ड्राफ़्ट के रूप में रखा गया"
       }
     },
     "sending": {
@@ -1195,7 +1232,8 @@
         "wait": "रुकें",
         "condition": "शर्त (अगर/वरना)",
         "send_webhook": "वेबहुक भेजें",
-        "close_conversation": "बातचीत बंद करें"
+        "close_conversation": "बातचीत बंद करें",
+        "start_followup": "फ़ॉलो-अप सीक्वेंस शुरू करें"
       },
       "triggers": {
         "new_message_received": {
@@ -1345,7 +1383,15 @@
         "matchExact": "बिल्कुल वही",
         "waitForReply": "आगे बढ़ने से पहले जवाब का इंतज़ार करें",
         "waitForReplyHint": "ग्राहक के बटन दबाने या जवाब देने तक यहीं रुकता है (24 घंटे तक)। इसके बाद के स्टेप, जैसे मैसेज टेक्स्ट पर अगर/वरना, उसी जवाब का इस्तेमाल करते हैं।",
-        "closeConversationHint": "बातचीत की स्थिति \"बंद\" कर देता है। कुछ सेट करने की ज़रूरत नहीं।"
+        "closeConversationHint": "बातचीत की स्थिति \"बंद\" कर देता है। कुछ सेट करने की ज़रूरत नहीं।",
+        "sequenceLabel": "फ़ॉलो-अप सीक्वेंस",
+        "sequenceHint": "कॉन्टैक्ट को सीक्वेंस के स्वीकृत टेम्पलेट तय समय पर मिलेंगे (सुबह 9 – रात 8 बजे IST)। उनके जवाब देते ही यह अपने आप रुक जाता है। एक कॉन्टैक्ट एक समय में एक ही चालू सीक्वेंस में रह सकता है।",
+        "sequenceNone": "अभी कोई चालू फ़ॉलो-अप सीक्वेंस नहीं है। पहले Follow-ups पेज पर एक बनाएँ।",
+        "sequenceSelect": "सीक्वेंस चुनें",
+        "fallbackTitle": "अगर 24 घंटे बीत गए हों (वैकल्पिक)",
+        "fallbackHint": "WhatsApp सामान्य मैसेज सिर्फ़ ग्राहक के आख़िरी मैसेज के 24 घंटे के अंदर डिलीवर करता है। उसके बाद, इसकी जगह यह स्वीकृत टेम्पलेट भेजें। इसके बिना स्टेप फ़ेल होगा और चैट में मैसेज 'नहीं भेजा गया' दिखेगा।",
+        "fallbackVariables": "{{1}}, {{2}}, … के लिए टेम्पलेट वैल्यू (हर लाइन में एक)। आप {{contact.name}}, {{contact.first_name}}, {{contact.phone}} इस्तेमाल कर सकते हैं।",
+        "fallbackVariablesPlaceholder": "{{contact.name}}"
       },
       "preview": {
         "noText": "अभी टेक्स्ट नहीं",
@@ -1359,7 +1405,22 @@
           "days": "दिन"
         },
         "when": "जब {subject}",
-        "noUrl": "कोई url नहीं"
+        "noUrl": "कोई url नहीं",
+        "pickSequence": "सीक्वेंस चुनें"
+      },
+      "timeBased": {
+        "frequency": "कितनी बार",
+        "daily": "हर दिन",
+        "weekly": "हर हफ़्ते",
+        "monthly": "हर महीने",
+        "time": "समय (भारत)",
+        "weekdays": "इन दिनों",
+        "monthDay": "महीने की तारीख",
+        "audience": "किसे भेजें",
+        "audienceAll": "सभी कॉन्टैक्ट",
+        "audienceTags": "इन टैग वाले कॉन्टैक्ट",
+        "noTags": "अभी कोई टैग नहीं — Contacts में एक बनाएँ।",
+        "hint": "उस समय ऑडियंस के हर कॉन्टैक्ट के लिए चलेगा। केवल स्वीकृत टेम्पलेट वाले स्टेप इस्तेमाल हो सकते हैं, क्योंकि WhatsApp उन लोगों को सामान्य मैसेज रोकता है जिन्होंने पिछले 24 घंटे में मैसेज नहीं किया। छोटे महीने में 29–31 तारीख आख़िरी दिन चलेगी।"
       }
     }
   },
@@ -1971,7 +2032,29 @@
       "phoneNumberIdNotNumeric": "फ़ोन नंबर ID में सिर्फ़ अंक होने चाहिए। Meta → WhatsApp → API Setup से अंकों वाली id कॉपी करें, फ़ोन नंबर नहीं।",
       "wabaIdNotNumeric": "WhatsApp Business अकाउंट ID में सिर्फ़ अंक होने चाहिए। इसे Meta → WhatsApp → API Setup से कॉपी करें।",
       "wabaSubscribed": "WhatsApp Business अकाउंट इस ऐप से जुड़ा है — आने वाले वेबहुक पहुंच सकते हैं।",
-      "wabaNotSubscribed": "WhatsApp Business अकाउंट इस ऐप से नहीं जुड़ा, इसलिए Meta आने वाले वेबहुक नहीं भेजेगा। जोड़ने के लिए एक्सेस टोकन दोबारा डालकर फिर सेव करें।"
+      "wabaNotSubscribed": "WhatsApp Business अकाउंट इस ऐप से नहीं जुड़ा, इसलिए Meta आने वाले वेबहुक नहीं भेजेगा। जोड़ने के लिए एक्सेस टोकन दोबारा डालकर फिर सेव करें।",
+      "connect": {
+        "title": "WhatsApp कनेक्ट करें",
+        "desc": "अपने Facebook लॉगिन से कुछ क्लिक में अपना WhatsApp Business नंबर कनेक्ट करें। कोई टोकन या ID कॉपी नहीं करनी।",
+        "descConnected": "आपका नंबर कनेक्ट है। इसका इस्तेमाल सिर्फ़ दूसरे नंबर पर बदलने के लिए करें।",
+        "needFacebook": "एक Facebook अकाउंट जो आपका बिज़नेस संभालता हो (या सेटअप के दौरान बिज़नेस बना सकते हैं)।",
+        "needNumber": "एक फ़ोन नंबर जिस पर कोड के लिए SMS या कॉल आ सके, और जो WhatsApp ऐप पर चालू न हो।",
+        "needCard": "मैसेज के लिए Meta को भुगतान करने के लिए एक कार्ड (कनेक्ट करने के बाद WhatsApp Manager में जोड़ें)।",
+        "button": "WhatsApp कनेक्ट करें",
+        "reconnectButton": "दूसरा नंबर कनेक्ट करें",
+        "done": "WhatsApp कनेक्ट हो गया",
+        "doneWithNumber": "WhatsApp कनेक्ट हो गया: {number}",
+        "registerFailed": "नंबर सेव हो गया पर अभी चालू नहीं है: {error}। फिर से कनेक्ट करके देखें।",
+        "addCard": "आख़िरी स्टेप: WhatsApp Manager में पेमेंट तरीका जोड़ें। इसके बिना, हर महीने पहले 1,000 मुफ़्त जवाबों के बाद Meta आपके जवाब डिलीवर करना बंद कर देता है।",
+        "addCardLink": "WhatsApp Manager खोलें",
+        "connectedToast": "WhatsApp कनेक्ट हो गया",
+        "cancelled": "कनेक्शन रद्द किया गया",
+        "failed": "WhatsApp कनेक्ट नहीं हो सका। कृपया फिर कोशिश करें।",
+        "sdkFailed": "Facebook नहीं खुल सका। अपना इंटरनेट या ऐड ब्लॉकर जाँचें और फिर कोशिश करें।",
+        "needNumberCoex": "आपका बिज़नेस WhatsApp नंबर। आप फ़ोन पर WhatsApp Business ऐप इस्तेमाल करते रह सकते हैं; चैट दोनों जगह दिखेंगी।",
+        "syncing": "आपकी WhatsApp Business ऐप की चैट (पिछले 6 महीने) और कॉन्टैक्ट इम्पोर्ट हो रहे हैं। फ़ोन पर ऐप खुला रखें; इसमें कुछ मिनट लग सकते हैं।",
+        "syncFailed": "कनेक्ट हो गया, पर WCRM आपकी पुरानी चैट और कॉन्टैक्ट इम्पोर्ट करना शुरू नहीं कर सका। नए मैसेज फिर भी दिखेंगे। पुरानी चैट चाहिए तो सपोर्ट से संपर्क करें।"
+      }
     },
     "sections": {
       "overview": "सारांश",
@@ -2646,7 +2729,9 @@
       "conversationNotInAccount": "conversation does not belong to this account",
       "noContactForConversation": "cannot resolve conversation: no contact",
       "noConversation": "cannot send: contact has no existing conversation",
-      "tagAddedNoConversation": "tag_added automation cannot send: contact has no existing conversation"
+      "tagAddedNoConversation": "tag_added automation cannot send: contact has no existing conversation",
+      "needsSequence": "Choose a follow-up sequence for this step.",
+      "followupFailed": "Could not start the follow-up sequence ({reason})."
     }
   },
   "Validation": {
@@ -2732,9 +2817,12 @@
       "keywordRequired": "at least one keyword is required",
       "keywordsEmpty": "keywords cannot be empty strings",
       "matchTypeInvalid": "match type must be \"exact\", \"contains\" or \"word\"",
-      "scheduleRequired": "schedule is required",
+      "scheduleRequired": "Choose when it runs: how often, the day and the time",
       "replyIdRequired": "at least one reply id is required",
-      "replyIdsEmpty": "reply ids cannot be empty strings"
+      "replyIdsEmpty": "reply ids cannot be empty strings",
+      "needsSequence": "Choose a follow-up sequence.",
+      "audienceRequired": "किसे भेजना है चुनें: सभी कॉन्टैक्ट या किसी टैग वाले कॉन्टैक्ट",
+      "timeBasedTemplatesOnly": "समय-आधारित ऑटोमेशन केवल स्वीकृत टेम्पलेट भेज सकते हैं (WhatsApp उन लोगों को सामान्य मैसेज रोकता है जिन्होंने पिछले 24 घंटे में मैसेज नहीं किया)"
     },
     "templates": {
       "nameRequired": "Template name is required.",
@@ -3045,6 +3133,11 @@
       "noContact": "Pick a WhatsApp contact on the invoice first.",
       "windowClosed": "The customer hasn't messaged in the last 24 hours. Set a reminder template in Business & reminders to send it now.",
       "sendFailed": "WhatsApp couldn't send it. Check the connection and template."
+    },
+    "wishes": {
+      "invalid": "Invalid request.",
+      "variableRequired": "Fill in every template variable.",
+      "hourInvalid": "Choose a time between 7 AM and 7 PM."
     }
   },
   "AccountGate": {
@@ -3089,7 +3182,7 @@
     "sendNow": "तुरंत",
     "afterDays": "{count, plural, =1 {# दिन बाद} other {# दिन बाद}}",
     "howItWorks": "हर मैसेज एक मंज़ूर WhatsApp टेम्पलेट होता है, जो सुबह 9 से रात 8 बजे (भारत समय) के बीच जाता है। ग्राहक के जवाब देते ही सीक्वेंस अपने आप रुक जाता है।",
-    "tipQuickReply": "सुझाव: पहले टेम्पलेट में “हां, जानकारी भेजें” जैसा क्विक रिप्लाई बटन रखें। ग्राहक के एक टैप से 24 घंटे की चैट विंडो खुल जाती है।",
+    "tipQuickReply": "सुझाव: पहले टेम्पलेट में “हाँ, जानकारी भेजें” जैसा क्विक रिप्लाई बटन दें। ग्राहक के एक टैप से 24 घंटे की चैट विंडो खुल जाती है, ताकि आपकी टीम सामान्य जवाब दे सके।",
     "fieldName": "नाम",
     "namePlaceholder": "नई लीड फ़ॉलो-अप",
     "fieldAutoEnroll": "नई लीड के लिए अपने आप शुरू करें",
@@ -3135,7 +3228,8 @@
     "quickTomorrow": "कल सुबह 10 बजे",
     "quick3days": "3 दिन बाद",
     "quickWeek": "एक हफ़्ते बाद",
-    "panelNone": "इस कॉन्टैक्ट का कोई फ़ॉलो-अप नहीं चल रहा।"
+    "panelNone": "इस कॉन्टैक्ट का कोई फ़ॉलो-अप नहीं चल रहा।",
+    "tabWishes": "\"शुभकामनाएं\""
   },
   "Appointments": {
     "title": "अपॉइंटमेंट",
@@ -3292,6 +3386,42 @@
     "noTemplate": "कोई टेम्पलेट नहीं",
     "variableLabel": "वेरिएबल {n} की वैल्यू",
     "settingsSaved": "सेटिंग्स सेव हो गईं"
+  },
+  "Wishes": {
+    "birthday": "\"जन्मदिन\"",
+    "anniversary": "\"सालगिरह\"",
+    "day": "\"दिन\"",
+    "month": "\"महीना\"",
+    "clearDate": "\"तारीख हटाएं\"",
+    "pendingTitle": "\"शुभकामनाएं लगभग तैयार हैं\"",
+    "pendingHint": "\"इस फ़ीचर के लिए सर्वर पर एक बार डेटाबेस अपडेट चाहिए। अगले अपडेट के साथ यह चालू हो जाएगा।\"",
+    "offBanner": "\"शुभकामनाएं बंद हैं। चालू करने के लिए नीचे कोई मंज़ूर जन्मदिन या सालगिरह टेम्पलेट चुनें।\"",
+    "todayTitle": "\"आज\"",
+    "todayEmpty": "\"आज किसी का जन्मदिन या सालगिरह नहीं।\"",
+    "statusSent": "\"शुभकामना भेजी गई\"",
+    "statusFailed": "\"नहीं भेज सके: {error}\"",
+    "statusSending": "\"भेजी जा रही है…\"",
+    "statusWillSend": "\"{time} पर भेजी जाएगी\"",
+    "statusOff": "\"नहीं भेजी — शुभकामनाएं बंद हैं\"",
+    "openChat": "\"चैट खोलें\"",
+    "upcomingTitle": "\"अगले 7 दिन\"",
+    "upcomingEmpty": "\"अगले 7 दिनों में कुछ नहीं।\"",
+    "inDays": "\"{count, plural, =1 {कल} other {# दिन में}}\"",
+    "failedTitle": "\"नहीं जा सकीं (पिछले 30 दिन)\"",
+    "genericError": "\"कुछ गड़बड़ हो गई। फिर से कोशिश करें।\"",
+    "saved": "\"शुभकामना सेटिंग्स सेव हो गईं\"",
+    "settingsTitle": "\"अपने आप शुभकामनाएं\"",
+    "settingsHint": "\"हर ग्राहक के जन्मदिन या सालगिरह पर WCRM आपका मंज़ूर शुभकामना टेम्पलेट WhatsApp पर भेजता है — साल में एक बार, आपके चुने समय से रात 8 बजे (भारत समय) के बीच।\"",
+    "enabled": "\"शुभकामनाएं अपने आप भेजें\"",
+    "sendAt": "\"भेजना शुरू करें\"",
+    "birthdayTemplate": "\"जन्मदिन टेम्पलेट\"",
+    "anniversaryTemplate": "\"सालगिरह टेम्पलेट\"",
+    "noTemplate": "\"कोई टेम्पलेट नहीं (न भेजें)\"",
+    "variableLabel": "\"वेरिएबल {n} की वैल्यू\"",
+    "noApprovedTemplates": "\"अभी कोई मंज़ूर टेम्पलेट नहीं। पहले सेटिंग्स → टेम्पलेट में बनाकर Meta को भेजें।\"",
+    "costHint": "\"Meta शुभकामनाओं को मार्केटिंग मैसेज मानता है: हर एक लगभग ₹0.86 + GST, आपके अपने Meta अकाउंट से। जिन ग्राहकों ने आपका नंबर ब्लॉक किया है, उन्हें नहीं जाएंगी।\"",
+    "datesHint": "\"हर कॉन्टैक्ट पर तारीख डालें (कॉन्टैक्ट → बदलें), या birthday और anniversary कॉलम वाली CSV इम्पोर्ट करें — 25/12, 25-12-1990 या 25 Dec जैसे सभी फ़ॉर्मेट चलते हैं। साल की ज़रूरत नहीं।\"",
+    "save": "\"सेव करें\""
   },
   "DemoPage": {
     "metaTitle": "WCRM लाइव डेमो",
