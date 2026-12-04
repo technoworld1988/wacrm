@@ -1,19 +1,31 @@
+import { cookies } from 'next/headers';
 import { getRequestConfig } from 'next-intl/server';
+import { LOCALE_COOKIE, defaultLocale, isSupportedLocale } from '@/lib/i18n/locales';
 
 export default getRequestConfig(async () => {
-  // Read the locale from the environment, defaulting to 'en'
-  const locale = process.env.NEXT_PUBLIC_APP_LOCALE || 'en';
+  // A person's own pick (Settings → Appearance → Language) wins; otherwise
+  // the deployment default (NEXT_PUBLIC_APP_LOCALE), otherwise English.
+  let locale: string = defaultLocale();
+  try {
+    const picked = (await cookies()).get(LOCALE_COOKIE)?.value;
+    if (isSupportedLocale(picked)) locale = picked;
+  } catch {
+    // No request scope (e.g. build-time rendering) — keep the default.
+  }
 
   let messages;
   try {
     messages = (await import(`../../messages/${locale}.json`)).default;
-  } catch (error) {
+  } catch {
     // Fallback to English if the dictionary for the requested locale doesn't exist yet
+    locale = 'en';
     messages = (await import(`../../messages/en.json`)).default;
   }
 
   return {
-    locale,
+    // Pin the digit system for ICU numbers ({count}, plurals, dates in
+    // messages): Safari would otherwise print 0-9 for Bengali.
+    locale: locale === 'bn' ? 'bn-u-nu-beng' : locale,
     messages
   };
 });

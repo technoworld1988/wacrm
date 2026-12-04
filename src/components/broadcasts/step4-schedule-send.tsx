@@ -17,8 +17,8 @@ import {
 } from '@/components/ui/dialog';
 import { ArrowLeft, Send, Loader2, Users, Save, CalendarClock } from 'lucide-react';
 import { BROADCAST_REPEATS, fromIst, istParts, type BroadcastRepeat } from '@/lib/scheduling/schedule';
-
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 interface Step4Props {
   name: string;
@@ -47,10 +47,10 @@ export function Step4ScheduleSend({
   progress,
 }: Step4Props) {
   const t = useTranslations('Broadcasts.wizard');
+  const tag = useIntlTag();
   const [showConfirm, setShowConfirm] = useState(false);
   const [estimatedReach, setEstimatedReach] = useState<number>(0);
   const [loadingReach, setLoadingReach] = useState(true);
-  const tag = useLocale();
   const [mode, setMode] = useState<'now' | 'later'>('now');
   // Default: tomorrow 10:00 India time.
   const [date, setDate] = useState(() => {
@@ -144,7 +144,7 @@ export function Step4ScheduleSend({
               ) : (
                 <>
                   <Users className="h-3.5 w-3.5 text-primary" />
-                  <p className="font-medium text-foreground">{estimatedReach.toLocaleString()}</p>
+                  <p className="font-medium text-foreground">{estimatedReach.toLocaleString(tag)}</p>
                 </>
               )}
             </div>

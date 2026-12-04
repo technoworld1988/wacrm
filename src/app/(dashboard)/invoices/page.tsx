@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { sendJson } from "@/components/followups/shared";
 import { InvoiceEditor, type InvoiceDoc } from "@/components/invoices/invoice-editor";
 import { InvoiceSettings, type InvoiceSettingsRow } from "@/components/invoices/invoice-settings";
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 type Tab = "invoices" | "estimates" | "settings";
 const TABS: Tab[] = ["invoices", "estimates", "settings"];
@@ -34,6 +35,7 @@ const STATUS_STYLE: Record<string, string> = {
 
 function InvoicesInner() {
   const t = useTranslations("Invoices");
+  const tag = useIntlTag();
   const router = useRouter();
   const params = useSearchParams();
   const tab = (TABS.includes(params.get("tab") as Tab) ? params.get("tab") : "invoices") as Tab;
@@ -157,8 +159,8 @@ function InvoicesInner() {
                       </div>
                       <p className="truncate text-sm text-foreground">{d.customer_name}</p>
                       <p className="text-xs text-muted-foreground">
-                        {new Date(`${d.issue_date}T12:00:00Z`).toLocaleDateString(undefined, { day: "numeric", month: "short" })}
-                        {d.due_date && ` · ${d.kind === "invoice" ? t("due") : t("validTill")} ${new Date(`${d.due_date}T12:00:00Z`).toLocaleDateString(undefined, { day: "numeric", month: "short" })}`}
+                        {new Date(`${d.issue_date}T12:00:00Z`).toLocaleDateString(tag, { day: "numeric", month: "short" })}
+                        {d.due_date && ` · ${d.kind === "invoice" ? t("due") : t("validTill")} ${new Date(`${d.due_date}T12:00:00Z`).toLocaleDateString(tag, { day: "numeric", month: "short" })}`}
                         {d.kind === "invoice" && d.reminder_count > 0 && ` · ${t("remindersSent", { count: d.reminder_count })}`}
                       </p>
                       {d.last_error && (

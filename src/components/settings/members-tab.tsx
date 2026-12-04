@@ -75,6 +75,9 @@ import {
 import { InviteMemberDialog } from './invite-member-dialog';
 import { SettingsPanelHead } from './settings-panel-head';
 import { ROLE_META } from './role-meta';
+import { type IntlTag } from "@/lib/i18n/format";
+import { useIntlTag } from "@/hooks/use-intl-tag";
+import { LocalNum } from "@/components/ui/local-num";
 
 interface Member {
   user_id: string;
@@ -105,10 +108,10 @@ const EDITABLE_ROLES: { value: AccountRole }[] = [
 // drift. The colour scale runs amber (owner — scarce, immutable) →
 // primary (admin) → muted (agent / viewer).
 
-function fmtDate(iso: string): string {
+function fmtDate(iso: string, tag: IntlTag): string {
   // Match the rest of the dashboard's locale-light formatting.
   const d = new Date(iso);
-  return d.toLocaleDateString(undefined, {
+  return d.toLocaleDateString(tag, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -127,6 +130,7 @@ function fmtExpiresIn(iso: string, t: (key: string, values?: Record<string, stri
 export function MembersTab() {
   const t = useTranslations('Settings.members');
   const tRoles = useTranslations('Settings.roles');
+  const tag = useIntlTag();
   const { user, canManageMembers } = useAuth();
   const { getPresence, getRow, now } = usePresence();
 
@@ -402,7 +406,7 @@ export function MembersTab() {
                   {/* Joined date stays desktop-only. The mobile row's
                       vertical density makes the joined date noise. */}
                   <div className="hidden sm:block text-right text-xs text-muted-foreground">
-                    {t('joined', { date: fmtDate(member.joined_at) })}
+                    {t('joined', { date: fmtDate(member.joined_at, tag) })}
                   </div>
 
                   {/* Actions cluster. On mobile this is its own row
@@ -482,7 +486,7 @@ export function MembersTab() {
               {t('pendingInvitations')}
             </h3>
             <Badge className="bg-muted text-muted-foreground border-border">
-              {invitations.length}
+              <LocalNum value={invitations.length} />
             </Badge>
           </div>
           {/* P10 — make the no-resend design explicit. Admins were
@@ -533,7 +537,7 @@ export function MembersTab() {
                           </span>
                         </div>
                         <p className="mt-0.5 text-xs text-muted-foreground">
-                          {t('created', { date: fmtDate(inv.created_at) })} · {fmtExpiresIn(inv.expires_at, t)}
+                          {t('created', { date: fmtDate(inv.created_at, tag) })} · {fmtExpiresIn(inv.expires_at, t)}
                         </p>
                       </div>
 

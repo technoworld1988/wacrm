@@ -14,7 +14,8 @@
     "noAccount": "Don't have an account?",
     "createAccount": "Create account",
     "linkExpired": "That link has expired. For a password reset, use “Forgot password?” to request a new one; if you were confirming your email, sign up again.",
-    "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from."
+    "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from.",
+    "poweredBy": "Powered by TECHNO WORLD"
   },
   "Sidebar": {
     "title": "CRM Template for WhatsApp",
@@ -2059,7 +2060,7 @@
       "overview": "Overview",
       "profile": "Your profile",
       "security": "Login & security",
-      "appearance": "Appearance",
+      "appearance": "Appearance & language",
       "whatsapp": "WhatsApp",
       "templates": "Templates",
       "quick-replies": "Quick replies",
@@ -2128,7 +2129,7 @@
       "fullNamePlaceholder": "Ada Lovelace"
     },
     "appearance": {
-      "title": "Appearance",
+      "title": "Appearance & language",
       "description": "Set the mode and accent colour used across the app. Saved to this device — try it, it changes live.",
       "mode": "Mode",
       "colorMode": "Color mode",
@@ -2136,7 +2137,19 @@
       "active": "Active",
       "accentColor": "Accent color",
       "useTheme": "Use {name} theme",
-      "themeId": "Theme id: {id}"
+      "themeId": "Theme id: {id}",
+      "language": "Language",
+      "languageHint": "Changes the app's words for you on this device. Customer messages are not translated.",
+      "modeLight": "Light",
+      "modeDark": "Dark",
+      "themeTaglines": {
+        "technoworld": "Aurora blue with gold highlights — the default.",
+        "violet": "Confident, slightly playful.",
+        "emerald": "Growth-coded, nods at messaging without copying WhatsApp green.",
+        "cobalt": "Clean B2B-SaaS blue — calm and product-y.",
+        "amber": "Warm and friendly — feels good for SMB teams.",
+        "rose": "Bold and modern — D2C, creator-economy, lifestyle."
+      }
     },
     "security": {
       "title": "Login & security",
@@ -3409,5 +3422,32 @@
     "costHint": "Meta treats greetings as Marketing messages: about ₹0.86 + GST each, charged to your own Meta account. Customers who block your number won't get them.",
     "datesHint": "Add dates on each contact (Contacts → Edit), or import a CSV with birthday and anniversary columns — formats like 25/12, 25-12-1990 or 25 Dec all work. The year is never needed.",
     "save": "Save"
+  },
+  "DemoPage": {
+    "metaTitle": "WCRM live demo",
+    "metaDescription": "Try WCRM, the WhatsApp CRM by TECHNO WORLD, with sample data. No sign-up needed.",
+    "title": "Try WCRM — the WhatsApp CRM for your business",
+    "intro": "Open a live demo of <strong>Sharma Interiors</strong>, a sample business with real-looking chats, leads and follow-ups. No sign-up, and nothing is sent to anyone.",
+    "errorBusy": "Too many tries from this network. Please wait a few minutes and try again.",
+    "errorFailed": "The demo couldn’t open just now. Please try again in a minute.",
+    "continue": "Continue the demo",
+    "open": "Open live demo",
+    "whatsapp": "Talk to us on WhatsApp",
+    "whatsappText": "Hi, I saw the WCRM demo and want to know more.",
+    "signedInElsewhere": "You’re signed in as {email}. Opening the demo signs you out of that account in this browser — use a private window to keep both.",
+    "whatToTry": "What to try",
+    "tryInboxTitle": "Inbox",
+    "tryInboxText": "Every WhatsApp chat in one place, shared with your team, with notes and tags.",
+    "tryFollowUpsTitle": "Follow-ups",
+    "tryFollowUpsText": "Today’s list of who to call, and automatic follow-up messages that stop when the customer replies.",
+    "tryPipelinesTitle": "Pipelines",
+    "tryPipelinesText": "Every enquiry as a deal card: New → Site visit → Quote → Won.",
+    "tryBroadcastsTitle": "Broadcasts",
+    "tryBroadcastsText": "Send an offer to hundreds of customers and see who read and replied.",
+    "tryAutomationsTitle": "Automations & AI",
+    "tryAutomationsText": "Instant replies to new enquiries, after-hours messages and AI answers.",
+    "footer": "WCRM by TECHNO WORLD, Kolkata · Official WhatsApp Business Platform",
+    "privacy": "Privacy",
+    "terms": "Terms"
   }
 }

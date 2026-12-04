@@ -11,7 +11,6 @@ import { applyInboxFilter, type InboxFilter } from "@/lib/inbox/inbox-filters";
 import { cn } from "@/lib/utils";
 import type { Conversation, ConversationStatus, Tag } from "@/types";
 import { Search, ChevronDown, X } from "lucide-react";
-import { formatDistanceToNow } from "date-fns";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import {
@@ -22,6 +21,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { fmtRelative } from "@/lib/i18n/format";
+import { useIntlTag } from "@/hooks/use-intl-tag";
+import { LocalNum } from "@/components/ui/local-num";
 
 interface ConversationListProps {
   activeConversationId: string | null;
@@ -279,7 +281,7 @@ export function ConversationList({
                 {t("tags")}
                 {selectedTagIds.length > 0 && (
                   <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
-                    {selectedTagIds.length}
+                    <LocalNum value={selectedTagIds.length} />
                   </span>
                 )}
                 <ChevronDown className="h-3 w-3" />
@@ -439,6 +441,7 @@ function ConversationItem({
   onSelect,
   t,
 }: ConversationItemProps) {
+  const tag = useIntlTag();
   const contact = conversation.contact;
   const displayName = contact?.name || contact?.phone || t("unknown");
   const initials = displayName.charAt(0).toUpperCase();
@@ -448,9 +451,7 @@ function ConversationItem({
   }, [onSelect, conversation]);
 
   const timeAgo = conversation.last_message_at
-    ? formatDistanceToNow(new Date(conversation.last_message_at), {
-        addSuffix: false,
-      })
+    ? fmtRelative(conversation.last_message_at, tag, { suffix: false })
     : "";
 
   return (
@@ -489,7 +490,7 @@ function ConversationItem({
           <div className="flex shrink-0 items-center gap-1.5">
             {conversation.unread_count > 0 && (
               <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
-                {conversation.unread_count}
+                <LocalNum value={conversation.unread_count ?? 0} />
               </span>
             )}
             <span

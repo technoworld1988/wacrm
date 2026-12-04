@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useIntlTag } from '@/hooks/use-intl-tag';
 import { CalendarClock, Repeat } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
@@ -15,7 +16,7 @@ export function broadcastRepeat(b: Pick<Broadcast, 'audience_filter'>): Broadcas
 }
 
 function useWhen(iso: string | undefined): string {
-  const locale = useLocale();
+  const locale = useIntlTag();
   if (!iso) return '';
   return new Intl.DateTimeFormat(locale, {
     weekday: 'short',

@@ -12,9 +12,11 @@ import { Button } from "@/components/ui/button";
 import { formatWhen } from "@/components/followups/shared";
 import { AppointmentDialog, type AppointmentRow } from "./appointment-dialog";
 import { StatusBadge } from "./status";
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 export function AppointmentPanel({ contact }: { contact: { id: string; name?: string | null; phone?: string | null } }) {
   const t = useTranslations("Appointments");
+  const tag = useIntlTag();
   const canAct = useCan("send-messages");
   const [next, setNext] = useState<AppointmentRow | null>(null);
   const [open, setOpen] = useState(false);
@@ -48,7 +50,7 @@ export function AppointmentPanel({ contact }: { contact: { id: string; name?: st
         {next ? (
           <div className="rounded-lg bg-muted px-3 py-2 text-xs">
             <div className="flex items-center justify-between gap-2">
-              <p className="font-medium text-foreground">{formatWhen(next.starts_at)}</p>
+              <p className="font-medium text-foreground">{formatWhen(next.starts_at, tag)}</p>
               <StatusBadge status={next.status} />
             </div>
             <p className="mt-0.5 text-muted-foreground">{next.title}</p>

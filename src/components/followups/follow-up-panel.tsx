@@ -13,6 +13,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useCan } from "@/hooks/use-can";
 import { Button } from "@/components/ui/button";
 import { formatWhen, sendJson, toLocalInput, type Enrollment, type Sequence } from "./shared";
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 interface Props {
   contactId: string;
@@ -20,6 +21,7 @@ interface Props {
 
 export function FollowUpPanel({ contactId }: Props) {
   const t = useTranslations("FollowUps");
+  const tag = useIntlTag();
   const canAct = useCan("send-messages");
   const [sequences, setSequences] = useState<Sequence[]>([]);
   const [latest, setLatest] = useState<Enrollment | null>(null);
@@ -123,7 +125,7 @@ export function FollowUpPanel({ contactId }: Props) {
               })}
             </p>
             {running.next_run_at && (
-              <p className="mt-0.5 text-muted-foreground">{t("panelNext", { when: formatWhen(running.next_run_at) })}</p>
+              <p className="mt-0.5 text-muted-foreground">{t("panelNext", { when: formatWhen(running.next_run_at, tag) })}</p>
             )}
             {canAct && (
               <Button size="sm" variant="outline" className="mt-2 h-7 text-xs" onClick={stop} disabled={busy}>
@@ -179,7 +181,7 @@ export function FollowUpPanel({ contactId }: Props) {
           <div className="flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-xs">
             <BellRing className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
             <div className="min-w-0 flex-1">
-              <p className="text-foreground">{t("reminderAt", { when: formatWhen(reminder.at) })}</p>
+              <p className="text-foreground">{t("reminderAt", { when: formatWhen(reminder.at, tag) })}</p>
               {reminder.note && <p className="mt-0.5 whitespace-pre-wrap text-muted-foreground">{reminder.note}</p>}
             </div>
             {canAct && (

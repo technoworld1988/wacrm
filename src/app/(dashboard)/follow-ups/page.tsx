@@ -28,6 +28,8 @@ import { cn } from "@/lib/utils";
 import { SequenceEditor } from "@/components/followups/sequence-editor";
 import { formatWhen, sendJson, type Enrollment, type Sequence } from "@/components/followups/shared";
 import { WishesTab } from "@/components/wishes/wishes-tab";
+import { useIntlTag } from "@/hooks/use-intl-tag";
+import { LocalNum } from "@/components/ui/local-num";
 
 interface ReminderRow {
   id: string;
@@ -42,6 +44,7 @@ const DAY = 86_400_000;
 
 function FollowUpsInner() {
   const t = useTranslations("FollowUps");
+  const tag = useIntlTag();
   const router = useRouter();
   const params = useSearchParams();
   const rawTab = params.get("tab");
@@ -195,7 +198,7 @@ function FollowUpsInner() {
           >
             {k === "today" ? t("tabToday") : k === "sequences" ? t("tabSequences") : t("tabWishes")}
             {k === "today" && !loading && todayCount > 0 && (
-              <span className="ml-1.5 rounded-full bg-primary px-1.5 text-[11px] text-primary-foreground">{todayCount}</span>
+              <span className="ml-1.5 rounded-full bg-primary px-1.5 text-[11px] text-primary-foreground"><LocalNum value={todayCount} /></span>
             )}
           </button>
         ))}
@@ -218,7 +221,7 @@ function FollowUpsInner() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-foreground">{contactLabel(r)}</p>
                     <p className={cn("text-xs", overdue ? "text-red-500" : "text-muted-foreground")}>
-                      {overdue ? t("overdue") : t("dueToday")} · {formatWhen(r.next_follow_up_at)}
+                      {overdue ? t("overdue") : t("dueToday")} · {formatWhen(r.next_follow_up_at, tag)}
                     </p>
                     {r.follow_up_note && <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{r.follow_up_note}</p>}
                   </div>
@@ -254,7 +257,7 @@ function FollowUpsInner() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-foreground">{contactLabel(e.contact)}</p>
                     <p className="text-xs text-muted-foreground">
-                      {e.sequence?.name} · {t("repliedWhen", { when: formatWhen(e.replied_at ?? e.updated_at) })}
+                      {e.sequence?.name} · {t("repliedWhen", { when: formatWhen(e.replied_at ?? e.updated_at, tag) })}
                     </p>
                   </div>
                   {href && (
@@ -277,7 +280,7 @@ function FollowUpsInner() {
                     <p className="truncate text-sm font-medium text-foreground">{contactLabel(e.contact)}</p>
                     <p className="text-xs text-muted-foreground">
                       {e.sequence?.name} · {t("stepOf", { step: Math.min(e.next_step + 1, total), total })}
-                      {e.next_run_at && ` · ${formatWhen(e.next_run_at)}`}
+                      {e.next_run_at && ` · ${formatWhen(e.next_run_at, tag)}`}
                     </p>
                   </div>
                   {canAct && (

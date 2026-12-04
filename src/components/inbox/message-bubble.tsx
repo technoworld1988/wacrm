@@ -22,7 +22,6 @@ import {
   Copy,
   type LucideIcon,
 } from "lucide-react";
-import { format } from "date-fns";
 import { ReplyQuote } from "./reply-quote";
 import { MessageReactions } from "./message-reactions";
 import { LinkifyText } from "@/lib/inbox/linkify-text";
@@ -39,6 +38,8 @@ import {
   type TemplateMessageHeader,
 } from "@/lib/whatsapp/template-message-view";
 import { useTranslations } from "next-intl";
+import { fmtTime } from "@/lib/i18n/format";
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 interface MessageBubbleProps {
   message: Message;
@@ -388,9 +389,10 @@ export function MessageBubble({
   onResendAsTemplate,
 }: MessageBubbleProps) {
   const t = useTranslations("Inbox.bubble");
+  const tag = useIntlTag();
 
   const isAgent = message.sender_type === "agent" || message.sender_type === "bot";
-  const time = format(new Date(message.created_at), "HH:mm");
+  const time = fmtTime(message.created_at, tag);
   const failure = isAgent ? failureReason(message) : null;
 
   // Row alignment + width cap are owned by <MessageActions> so its hover

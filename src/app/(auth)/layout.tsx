@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 // Shared metadata for auth pages (login / signup / forgot-password).
 // None of these should be indexed — they'd compete with the marketing
@@ -20,5 +21,12 @@ export const metadata: Metadata = {
 };
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
-  return children;
+  return (
+    <>
+      <div className="fixed right-3 top-3 z-50 sm:right-5 sm:top-5">
+        <LanguageSwitcher />
+      </div>
+      {children}
+    </>
+  );
 }

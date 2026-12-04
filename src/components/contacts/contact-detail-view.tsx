@@ -45,6 +45,7 @@ import { planCustomValueWrites } from '@/lib/contacts/custom-value-writes';
 import { contactHandle } from '@/lib/whatsapp/wa-identity';
 import { parseInternationalPhone } from '@/lib/whatsapp/phone-utils';
 import { MonthDayPicker } from '@/components/wishes/month-day-picker';
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 interface ContactDetailViewProps {
   open: boolean;
@@ -61,6 +62,7 @@ export function ContactDetailView({
 }: ContactDetailViewProps) {
   const t = useTranslations('Contacts.detailView');
   const tWishes = useTranslations('Wishes');
+  const tag = useIntlTag();
   const supabase = createClient();
   const { accountId, defaultCurrency } = useAuth();
 
@@ -658,7 +660,7 @@ export function ContactDetailView({
                           </button>
                         </div>
                         <p className="text-xs text-muted-foreground mt-1.5">
-                          {new Date(note.created_at).toLocaleDateString('en-US', {
+                          {new Date(note.created_at).toLocaleDateString(tag, {
                             month: 'short',
                             day: 'numeric',
                             year: 'numeric',
@@ -756,6 +758,7 @@ export function ContactDetailView({
                             {formatCurrency(
                               deal.value ?? 0,
                               deal.currency || defaultCurrency,
+                              tag,
                             )}
                           </span>
                           {deal.status && deal.status !== 'open' && (

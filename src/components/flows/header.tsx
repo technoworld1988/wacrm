@@ -42,6 +42,7 @@ import {
   useFlowEditor,
   type BuilderState,
 } from "./flow-editor-state";
+import { LocalNum } from "@/components/ui/local-num";
 
 export function EditorHeader() {
   const router = useRouter();
@@ -105,7 +106,7 @@ export function EditorHeader() {
             <History className="h-3.5 w-3.5" />
             {t("runs")}
             <span className="ml-0.5 rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-              {flow.execution_count}
+              <LocalNum value={flow.execution_count ?? 0} />
             </span>
           </Button>
           <Button

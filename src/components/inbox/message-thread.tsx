@@ -74,6 +74,8 @@ import {
   isTempMessage,
   newTempMessageId,
 } from "@/lib/inbox/optimistic-messages";
+import { type IntlTag } from "@/lib/i18n/format";
+import { useIntlTag } from "@/hooks/use-intl-tag";
 
 const MESSAGE_PAGE_SIZE = 200;
 
@@ -130,11 +132,11 @@ interface MessageThreadProps {
   onToggleContactPanel?: () => void;
 }
 
-function formatDateSeparator(dateStr: string, t: ReturnType<typeof useTranslations>): string {
+function formatDateSeparator(dateStr: string, t: ReturnType<typeof useTranslations>, tag: IntlTag): string {
   const date = new Date(dateStr);
   if (isToday(date)) return t("today");
   if (isYesterday(date)) return t("yesterday");
-  return format(date, "MMMM d, yyyy");
+  return date.toLocaleDateString(tag, { day: "numeric", month: "long", year: "numeric" });
 }
 
 function groupMessagesByDate(messages: Message[]) {
@@ -191,6 +193,7 @@ export function MessageThread({
   const t = useTranslations("Inbox.messageThread");
   const tTimer = useTranslations("Inbox.sessionTimer");
   const tQuote = useTranslations("Inbox.replyQuote");
+  const tag = useIntlTag();
 
   const { user } = useAuth();
   const { getPresence, getRow, now } = usePresence();
@@ -1227,7 +1230,7 @@ export function MessageThread({
                 {/* Date separator */}
                 <div className="mb-4 flex items-center justify-center">
                   <span className="rounded-full bg-muted px-3 py-1 text-[10px] font-medium text-muted-foreground">
-                    {formatDateSeparator(group.date, t)}
+                    {formatDateSeparator(group.date, t, tag)}
                   </span>
                 </div>
                 {/* Messages */}

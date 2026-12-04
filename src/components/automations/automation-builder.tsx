@@ -8,7 +8,8 @@ import {
   type ReactNode,
 } from "react"
 import { useRouter } from "next/navigation"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
+import { useIntlTag } from "@/hooks/use-intl-tag"
 import { toast } from "sonner"
 import {
   ArrowLeft,
@@ -975,7 +976,7 @@ function TimeBasedConfig({
   t: ReturnType<typeof useTranslations>
 }) {
   const { tags } = useResources()
-  const locale = useLocale()
+  const locale = useIntlTag()
   const frequency = (config.frequency as string) ?? "daily"
   const time = (config.time as string) ?? "10:00"
   const weekdays = (config.weekdays as number[] | undefined) ?? [1]
