@@ -3,6 +3,7 @@ import { verifyMetaWebhookSignature, verifyTokenMatches } from '@/lib/whatsapp/w
 import { readCappedBody } from '@/lib/whatsapp/webhook-body'
 import { processLeadgen, type LeadgenChange } from '@/lib/meta/leads'
 import { handleInstagramMessaging, type InstagramMessagingEvent } from '@/lib/meta/instagram'
+import { handleMessengerMessaging } from '@/lib/meta/messenger'
 
 // Webhooks for Facebook Pages (lead forms) and Instagram messages.
 // WhatsApp keeps its own endpoint at /api/whatsapp/webhook.
@@ -48,6 +49,11 @@ export async function POST(request: Request) {
               const outcome = await processLeadgen(change.value as LeadgenChange)
               console.log('[meta-webhook] lead', outcome)
             }
+          }
+          // Messenger messages to the Page (needs pages_messaging + the
+          // Page subscribed to `messages`).
+          for (const ev of entry.messaging ?? []) {
+            await handleMessengerMessaging(entry.id ?? '', ev)
           }
         } else if (body.object === 'instagram') {
           for (const ev of entry.messaging ?? []) {

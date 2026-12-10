@@ -471,7 +471,8 @@
         "audio": "ऑडियो"
       },
       "uploadFailed": "अपलोड नहीं हो सका।",
-      "instagramWindowClosed": "Instagram पर ग्राहक के आख़िरी मैसेज के 24 घंटे के अंदर ही जवाब दिया जा सकता है।"
+      "instagramWindowClosed": "Instagram पर ग्राहक के आख़िरी मैसेज के 24 घंटे के अंदर ही जवाब दिया जा सकता है।",
+      "messengerWindowClosed": "Messenger पर ग्राहक के आख़िरी मैसेज के 24 घंटे के अंदर ही जवाब दिया जा सकता है।"
     },
     "bubble": {
       "photo": "फ़ोटो",
@@ -2363,7 +2364,7 @@
     },
     "meta": {
       "title": "Facebook और Instagram",
-      "desc": "अपना Facebook पेज कनेक्ट करें ताकि लीड फ़ॉर्म WCRM में आएँ और Instagram मैसेज का जवाब इसी इनबॉक्स से दे सकें।",
+      "desc": "अपना Facebook पेज जोड़ें — लीड फ़ॉर्म की एंट्री WCRM में आएँगी और आप इसी इनबॉक्स से Instagram और Messenger मैसेज का जवाब दे पाएँगे।",
       "none": "अभी कोई Facebook पेज कनेक्ट नहीं है।",
       "noInstagram": "इस पेज से कोई Instagram अकाउंट जुड़ा नहीं है",
       "notSubscribed": "इवेंट नहीं आ रहे — दोबारा कनेक्ट करें",
@@ -2405,7 +2406,8 @@
       "status_saved": "सेव हुआ",
       "status_messaged": "WhatsApp भेजा गया",
       "status_no_phone": "फ़ोन नंबर नहीं",
-      "status_failed": "विफल"
+      "status_failed": "विफल",
+      "messengerMessages": "Messenger मैसेज"
     }
   },
   "SignupPage": {

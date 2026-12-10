@@ -118,6 +118,8 @@ export interface Contact {
   /** Instagram-scoped sender id + handle for Instagram contacts (migration 070). */
   instagram_id?: string | null;
   instagram_username?: string | null;
+  /** Page-scoped Messenger id (migration 071). */
+  messenger_psid?: string | null;
   name?: string;
   email?: string;
   company?: string;
@@ -190,7 +192,7 @@ export interface Conversation {
   updated_at: string;
   contact?: Contact;
   /** 'instagram' threads came in through a connected Facebook Page (migration 070). */
-  channel?: 'whatsapp' | 'instagram';
+  channel?: 'whatsapp' | 'instagram' | 'messenger';
   /**
    * AI auto-reply state for this thread (migration 029 + 033):
    *  - `ai_autoreply_disabled` — the bot is paused here (a human took

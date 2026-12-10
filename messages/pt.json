@@ -471,7 +471,8 @@
         "audio": "áudio"
       },
       "uploadFailed": "Falha no upload.",
-      "instagramWindowClosed": "O Instagram só permite responder até 24 horas após a última mensagem do cliente."
+      "instagramWindowClosed": "O Instagram só permite responder até 24 horas após a última mensagem do cliente.",
+      "messengerWindowClosed": "O Messenger só permite responder em até 24 horas após a última mensagem do cliente."
     },
     "bubble": {
       "photo": "Foto",
@@ -2363,7 +2364,7 @@
     },
     "meta": {
       "title": "Facebook e Instagram",
-      "desc": "Conecte sua Página do Facebook para receber formulários de leads no WCRM e responder mensagens do Instagram nesta caixa de entrada.",
+      "desc": "Conecte sua página do Facebook para receber os formulários de leads no WCRM e responder mensagens do Instagram e do Messenger nesta caixa de entrada.",
       "none": "Nenhuma Página do Facebook conectada ainda.",
       "noInstagram": "Nenhuma conta do Instagram vinculada a esta Página",
       "notSubscribed": "não está recebendo eventos — reconecte",
@@ -2405,7 +2406,8 @@
       "status_saved": "Salvo",
       "status_messaged": "WhatsApp enviado",
       "status_no_phone": "Sem telefone",
-      "status_failed": "Falhou"
+      "status_failed": "Falhou",
+      "messengerMessages": "Mensagens do Messenger"
     }
   },
   "SignupPage": {

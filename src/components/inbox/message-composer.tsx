@@ -117,7 +117,7 @@ interface MessageComposerProps {
   onSendInteractive: (payload: InteractiveMessagePayload, replyToId?: string) => void;
   onOpenTemplates: () => void;
   /** Instagram threads have no templates: replies only inside the 24h window. */
-  channel?: "whatsapp" | "instagram";
+  channel?: "whatsapp" | "instagram" | "messenger";
   replyTo?: ReplyDraft | null;
   onClearReply?: () => void;
 }
@@ -569,9 +569,13 @@ export function MessageComposer({
       {sessionExpired && (
         <div className="mb-2 flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-2">
           <p className="text-xs text-amber-400">
-            {channel === "instagram" ? t("instagramWindowClosed") : t("sessionExpiredHint")}
+            {channel === "instagram"
+              ? t("instagramWindowClosed")
+              : channel === "messenger"
+                ? t("messengerWindowClosed")
+                : t("sessionExpiredHint")}
           </p>
-          {channel !== "instagram" && (
+          {channel === "whatsapp" && (
           <Button
             variant="ghost"
             size="sm"
@@ -723,7 +727,7 @@ export function MessageComposer({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {channel !== "instagram" && (
+          {channel === "whatsapp" && (
           <GatedButton
             variant="ghost"
             size="sm"

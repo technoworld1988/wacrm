@@ -471,7 +471,8 @@
         "audio": "audio"
       },
       "uploadFailed": "Upload failed.",
-      "instagramWindowClosed": "Instagram only allows replies within 24 hours of the customer's last message."
+      "instagramWindowClosed": "Instagram only allows replies within 24 hours of the customer's last message.",
+      "messengerWindowClosed": "Messenger only allows replies within 24 hours of the customer's last message."
     },
     "bubble": {
       "photo": "Photo",
@@ -2363,7 +2364,7 @@
     },
     "meta": {
       "title": "Facebook & Instagram",
-      "desc": "Connect your Facebook Page to receive lead form entries in WCRM and answer Instagram messages from this inbox.",
+      "desc": "Connect your Facebook Page to receive lead form entries in WCRM and answer Instagram and Messenger messages from this inbox.",
       "none": "No Facebook Page connected yet.",
       "noInstagram": "No Instagram account linked to this Page",
       "notSubscribed": "not receiving events — reconnect",
@@ -2405,7 +2406,8 @@
       "status_saved": "Saved",
       "status_messaged": "WhatsApp sent",
       "status_no_phone": "No phone number",
-      "status_failed": "Failed"
+      "status_failed": "Failed",
+      "messengerMessages": "Messenger messages"
     }
   },
   "SignupPage": {

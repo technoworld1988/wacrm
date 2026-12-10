@@ -31,6 +31,7 @@ interface PageRow {
   page_name: string | null;
   instagram_id: string | null;
   instagram_username: string | null;
+  messenger_enabled?: boolean;
   leads_enabled: boolean;
   instagram_enabled: boolean;
   subscribed_at: string | null;
@@ -132,7 +133,7 @@ export function MetaChannelsCard() {
     }
   };
 
-  const toggle = async (pageId: string, field: 'leads_enabled' | 'instagram_enabled', value: boolean) => {
+  const toggle = async (pageId: string, field: 'leads_enabled' | 'instagram_enabled' | 'messenger_enabled', value: boolean) => {
     setData((d) => d && { ...d, pages: d.pages.map((p) => (p.page_id === pageId ? { ...p, [field]: value } : p)) });
     const res = await fetch('/api/meta/pages', {
       method: 'PATCH',
@@ -192,6 +193,14 @@ export function MetaChannelsCard() {
                     {t('instagramMessages')}
                   </label>
                 )}
+                <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <Switch
+                    checked={p.messenger_enabled ?? true}
+                    disabled={!canEdit}
+                    onCheckedChange={(v) => toggle(p.page_id, 'messenger_enabled', v)}
+                  />
+                  {t('messengerMessages')}
+                </label>
                 {canEdit && (
                   <Button variant="ghost" size="sm" onClick={() => disconnect(p.page_id)} aria-label={t('disconnect')}>
                     <Unplug className="h-4 w-4" />

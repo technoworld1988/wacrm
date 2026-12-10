@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { InstagramIcon } from "@/components/icons/brand-icons";
+import { InstagramIcon, MessengerIcon } from "@/components/icons/brand-icons";
 import { createClient } from "@/lib/supabase/client";
 import {
   CONVERSATION_SELECT,
@@ -472,6 +472,14 @@ function ConversationItem({
             title="Instagram"
           >
             <InstagramIcon className="h-2.5 w-2.5" />
+          </span>
+        )}
+        {conversation.channel === "messenger" && (
+          <span
+            className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-tr from-sky-500 to-violet-500 text-white ring-2 ring-background"
+            title="Messenger"
+          >
+            <MessengerIcon className="h-2.5 w-2.5" />
           </span>
         )}
         {contact?.avatar_url ? (

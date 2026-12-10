@@ -471,7 +471,8 @@
         "audio": "오디오"
       },
       "uploadFailed": "업로드에 실패했습니다.",
-      "instagramWindowClosed": "Instagram은 고객의 마지막 메시지 후 24시간 안에만 답장할 수 있습니다."
+      "instagramWindowClosed": "Instagram은 고객의 마지막 메시지 후 24시간 안에만 답장할 수 있습니다.",
+      "messengerWindowClosed": "Messenger는 고객의 마지막 메시지 후 24시간 이내에만 답장할 수 있습니다."
     },
     "bubble": {
       "photo": "사진",
@@ -2363,7 +2364,7 @@
     },
     "meta": {
       "title": "Facebook 및 Instagram",
-      "desc": "Facebook 페이지를 연결하면 리드 양식이 WCRM으로 들어오고 Instagram 메시지에 이 받은편지함에서 답할 수 있습니다.",
+      "desc": "Facebook 페이지를 연결해 WCRM에서 리드 양식 응답을 받고 이 받은편지함에서 Instagram 및 Messenger 메시지에 답하세요.",
       "none": "아직 연결된 Facebook 페이지가 없습니다.",
       "noInstagram": "이 페이지에 연결된 Instagram 계정이 없습니다",
       "notSubscribed": "이벤트 수신 안 됨 — 다시 연결하세요",
@@ -2405,7 +2406,8 @@
       "status_saved": "저장됨",
       "status_messaged": "WhatsApp 발송됨",
       "status_no_phone": "전화번호 없음",
-      "status_failed": "실패"
+      "status_failed": "실패",
+      "messengerMessages": "Messenger 메시지"
     }
   },
   "SignupPage": {

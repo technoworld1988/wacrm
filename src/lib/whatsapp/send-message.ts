@@ -21,6 +21,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { InstagramSendError, sendInstagramReply } from '@/lib/meta/instagram';
+import { MessengerSendError, sendMessengerReply } from '@/lib/meta/messenger';
 
 import {
   sendTextMessage,
@@ -241,6 +242,9 @@ export async function sendMessageToConversation(
 
   if (conversation.channel === 'instagram') {
     return sendOnInstagram(db, accountId, conversation, params);
+  }
+  if (conversation.channel === 'messenger') {
+    return sendOnMessenger(db, accountId, conversation, params);
   }
 
   // A contact is addressable by phone number OR by business-scoped user
@@ -607,6 +611,72 @@ async function sendOnInstagram(
     throw new SendMessageError(
       'db_error',
       `Message sent to Instagram but failed to save: ${error?.message ?? 'unknown'}`,
+      500
+    );
+  }
+  await db
+    .from('conversations')
+    .update({
+      last_message_text: params.contentText || `[${params.messageType}]`,
+      last_message_at: now,
+      updated_at: now,
+    })
+    .eq('id', conversation.id);
+  return { messageId: row.id as string, whatsappMessageId: mid };
+}
+
+/**
+ * Messenger threads: reply through the connected Facebook Page. Same
+ * persistence as WhatsApp (messages row + conversation preview) so the
+ * inbox treats both channels alike.
+ */
+async function sendOnMessenger(
+  db: SupabaseClient,
+  accountId: string,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  conversation: any,
+  params: SendMessageParams
+): Promise<SendMessageResult> {
+  const psid = conversation.contact?.messenger_psid as string | undefined;
+  if (!psid) {
+    throw new SendMessageError('bad_request', 'This contact has no Messenger id', 400);
+  }
+  let mid: string;
+  try {
+    mid = await sendMessengerReply(undefined, {
+      accountId,
+      psid,
+      lastInboundAt: conversation.last_inbound_at ?? null,
+      messageType: params.messageType,
+      text: params.contentText,
+      mediaUrl: params.mediaUrl,
+    });
+  } catch (err) {
+    if (err instanceof MessengerSendError) {
+      throw new SendMessageError(err.code, err.message, err.status);
+    }
+    throw err;
+  }
+  const now = new Date().toISOString();
+  const { data: row, error } = await db
+    .from('messages')
+    .insert({
+      conversation_id: conversation.id,
+      sender_type: 'agent',
+      sender_id: params.senderId ?? null,
+      content_type: params.messageType,
+      content_text: params.contentText ?? null,
+      media_url: params.mediaUrl ?? null,
+      message_id: mid || null,
+      status: 'sent',
+      reply_to_message_id: params.replyToMessageId || null,
+    })
+    .select('id')
+    .single();
+  if (error || !row) {
+    throw new SendMessageError(
+      'db_error',
+      `Message sent to Messenger but failed to save: ${error?.message ?? 'unknown'}`,
       500
     );
   }

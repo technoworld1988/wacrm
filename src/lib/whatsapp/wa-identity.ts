@@ -157,10 +157,12 @@ export function contactHandle(contact: {
   wa_username?: string | null
   wa_user_id?: string | null
   instagram_username?: string | null
+  messenger_psid?: string | null
 }): string {
   if (contact.phone?.trim()) return contact.phone
   if (contact.wa_username?.trim()) return `@${contact.wa_username.trim()}`
   if (contact.instagram_username?.trim()) return `@${contact.instagram_username.trim()} · Instagram`
+  if (contact.messenger_psid?.trim()) return 'Messenger'
   return contact.wa_user_id?.trim() ?? ''
 }
 

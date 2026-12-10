@@ -20,7 +20,7 @@ export async function GET() {
   const [{ data: pages }, { data: settings }, { data: leads }] = await Promise.all([
     db
       .from('meta_pages')
-      .select('id, page_id, page_name, instagram_id, instagram_username, leads_enabled, instagram_enabled, subscribed_at, last_error, created_at')
+      .select('id, page_id, page_name, instagram_id, instagram_username, leads_enabled, instagram_enabled, messenger_enabled, subscribed_at, last_error, created_at')
       .eq('account_id', ctx.accountId)
       .order('created_at', { ascending: true }),
     db
@@ -76,11 +76,12 @@ export async function PATCH(request: Request) {
   const raw = (await request.json().catch(() => null)) as Record<string, unknown> | null
   const db = supabaseAdmin()
 
-  // Toggle a page's leads / Instagram switch.
+  // Toggle a page's leads / Instagram / Messenger switch.
   if (raw && typeof raw.page_id === 'string') {
     const patch: Record<string, unknown> = { updated_at: new Date().toISOString() }
     if (typeof raw.leads_enabled === 'boolean') patch.leads_enabled = raw.leads_enabled
     if (typeof raw.instagram_enabled === 'boolean') patch.instagram_enabled = raw.instagram_enabled
+    if (typeof raw.messenger_enabled === 'boolean') patch.messenger_enabled = raw.messenger_enabled
     const { error } = await db.from('meta_pages').update(patch).eq('account_id', ctx.accountId).eq('page_id', raw.page_id)
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
     return NextResponse.json({ ok: true })
