@@ -130,6 +130,13 @@ export interface ExchangeCodeArgs {
   code: string
   appId: string
   appSecret: string
+  /**
+   * Codes from the Facebook JS SDK (FB.login with response_type 'code') are
+   * bound to an empty redirect_uri and must be exchanged with
+   * `redirect_uri=` (empty). Leave undefined to omit the parameter
+   * (Embedded Signup, which Meta documents without it).
+   */
+  redirectUri?: string
 }
 
 /** GET /oauth/access_token — server to server only. */
@@ -138,6 +145,7 @@ export async function exchangeCodeForBusinessToken(args: ExchangeCodeArgs): Prom
   url.searchParams.set('client_id', args.appId)
   url.searchParams.set('client_secret', args.appSecret)
   url.searchParams.set('code', args.code)
+  if (args.redirectUri !== undefined) url.searchParams.set('redirect_uri', args.redirectUri)
   const res = await fetch(url.toString(), { method: 'GET' })
   let body: Record<string, unknown> = {}
   try {

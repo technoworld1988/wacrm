@@ -114,6 +114,16 @@ describe('exchangeCodeForBusinessToken', () => {
     expect(url.pathname).toMatch(/\/oauth\/access_token$/)
     expect(url.searchParams.get('client_id')).toBe('A')
     expect(url.searchParams.get('code')).toBe('C')
+    expect(url.searchParams.has('redirect_uri')).toBe(false)
+  })
+
+  it('sends an empty redirect_uri for JS SDK codes when asked', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ access_token: 'U' })))
+    vi.stubGlobal('fetch', fetchMock)
+    await exchangeCodeForBusinessToken({ code: 'C', appId: 'A', appSecret: 'S', redirectUri: '' })
+    const url = new URL(fetchMock.mock.calls[0][0])
+    expect(url.searchParams.has('redirect_uri')).toBe(true)
+    expect(url.searchParams.get('redirect_uri')).toBe('')
   })
 
   it('throws a MetaApiError on failure', async () => {

@@ -63,7 +63,8 @@ export function defaultConnectDeps(env: Record<string, string | undefined> = pro
   const appSecret = parseAppSecrets(env.META_PLATFORM_APP_SECRET)[0] ?? ''
   return {
     exchangeCode: async (code) => {
-      const short = await exchangeCodeForBusinessToken({ code, appId, appSecret })
+      // JS SDK login codes are bound to an empty redirect_uri.
+      const short = await exchangeCodeForBusinessToken({ code, appId, appSecret, redirectUri: '' })
       return longLivedUserToken(short, appId, appSecret)
     },
     listPages: async (userToken) => {
@@ -74,7 +75,15 @@ export function defaultConnectDeps(env: Record<string, string | undefined> = pro
       return (Array.isArray(json.data) ? json.data : []) as GraphPage[]
     },
     subscribe: async (pageId, pageToken) => {
-      await graphPost(`${pageId}/subscribed_apps`, pageToken, { subscribed_fields: PAGE_WEBHOOK_FIELDS.join(',') })
+      try {
+        await graphPost(`${pageId}/subscribed_apps`, pageToken, { subscribed_fields: PAGE_WEBHOOK_FIELDS.join(',') })
+      } catch (err) {
+        // The Page-level 'messages' field can need pages_messaging, which we
+        // don't request. Leads only need 'leadgen'; Instagram DMs arrive via
+        // the Instagram webhook object once the app is subscribed to the Page.
+        console.warn('[meta-pages] full subscribe failed, retrying leadgen only:', err instanceof Error ? err.message : err)
+        await graphPost(`${pageId}/subscribed_apps`, pageToken, { subscribed_fields: 'leadgen' })
+      }
     },
   }
 }
