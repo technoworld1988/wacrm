@@ -99,8 +99,10 @@ export function MetaChannelsCard() {
       const FB = await loadFacebookSdk(data.config.appId, data.config.graphVersion);
       FB.login(
         (resp) => {
-          const code = resp.authResponse?.code;
-          if (!code) {
+          // Token flow: codes from the JS SDK are bound to a hidden redirect_uri
+          // the server can't reproduce, so the server verifies this token instead.
+          const accessToken = resp.authResponse?.accessToken;
+          if (!accessToken) {
             setBusy(false);
             toast.message(t('cancelled'));
             return;
@@ -109,7 +111,7 @@ export function MetaChannelsCard() {
             const res = await fetch('/api/meta/pages', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ code }),
+              body: JSON.stringify({ accessToken }),
             });
             const j = await res.json().catch(() => ({}));
             setBusy(false);
@@ -122,7 +124,7 @@ export function MetaChannelsCard() {
             void load();
           })();
         },
-        { config_id: data.config.configId, response_type: 'code', override_default_response_type: true },
+        { config_id: data.config.configId },
       );
     } catch {
       setBusy(false);

@@ -52,11 +52,13 @@ export async function POST(request: Request) {
     return toErrorResponse(err)
   }
   if (!getPagesPublicConfig().enabled) return NextResponse.json({ error: 'not_enabled' }, { status: 409 })
-  const body = (await request.json().catch(() => null)) as { code?: unknown } | null
-  if (!body || typeof body.code !== 'string' || !body.code) {
+  const body = (await request.json().catch(() => null)) as { code?: unknown; accessToken?: unknown } | null
+  const accessToken = typeof body?.accessToken === 'string' && body.accessToken ? body.accessToken : undefined
+  const code = typeof body?.code === 'string' && body.code ? body.code : undefined
+  if (!accessToken && !code) {
     return NextResponse.json({ error: 'code_required' }, { status: 400 })
   }
-  const result = await connectPages(supabaseAdmin(), { accountId: ctx.accountId, userId: ctx.userId, code: body.code })
+  const result = await connectPages(supabaseAdmin(), { accountId: ctx.accountId, userId: ctx.userId, code, accessToken })
   if (!result.ok) {
     console.error('[meta-pages] connect failed:', result.error, result.detail ?? '')
     return NextResponse.json({ error: result.error }, { status: result.error === 'no_pages' ? 404 : 502 })

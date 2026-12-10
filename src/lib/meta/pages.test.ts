@@ -30,6 +30,7 @@ describe('getPagesPublicConfig', () => {
 describe('connectPages', () => {
   const deps = {
     exchangeCode: async () => 'user-token',
+    verifyUserToken: async () => 'user-token',
     listPages: async () => [
       { id: 'p1', name: 'Techno World', access_token: 't1', instagram_business_account: { id: 'ig1', username: 'technoworld1988' } },
       { id: 'p2', name: 'Other', access_token: 't2' },
@@ -57,5 +58,32 @@ describe('connectPages', () => {
     const { db } = fakeDb([])
     const r = await connectPages(db, { accountId: 'a1', userId: 'u1', code: 'c' }, { ...deps, listPages: async () => [] })
     expect(r).toEqual({ ok: false, error: 'no_pages' })
+  })
+
+  it('uses the verified JS SDK token when one is sent (no code exchange)', async () => {
+    const { db } = fakeDb([])
+    const verifyUserToken = vi.fn(async () => 'long-token')
+    const exchangeCode = vi.fn(async () => 'x')
+    const listPages = vi.fn(deps.listPages)
+    const r = await connectPages(
+      db,
+      { accountId: 'a1', userId: 'u1', accessToken: 'short' },
+      { ...deps, verifyUserToken, exchangeCode, listPages },
+    )
+    expect(r.ok).toBe(true)
+    expect(verifyUserToken).toHaveBeenCalledWith('short')
+    expect(exchangeCode).not.toHaveBeenCalled()
+    expect(listPages).toHaveBeenCalledWith('long-token')
+  })
+
+  it('rejects a token that is not for this app', async () => {
+    const { db, upserts } = fakeDb([])
+    const r = await connectPages(
+      db,
+      { accountId: 'a1', userId: 'u1', accessToken: 'foreign' },
+      { ...deps, verifyUserToken: async () => { throw new Error('token_not_for_this_app') } },
+    )
+    expect(r).toMatchObject({ ok: false, error: 'exchange_failed', detail: 'token_not_for_this_app' })
+    expect(upserts).toHaveLength(0)
   })
 })

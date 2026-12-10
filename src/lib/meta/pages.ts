@@ -54,6 +54,8 @@ export interface ConnectedPageSummary {
 
 export interface ConnectPagesDeps {
   exchangeCode: (code: string) => Promise<string>
+  /** Checks a JS SDK user token was issued to this app, returns a long-lived one. */
+  verifyUserToken: (token: string) => Promise<string>
   listPages: (userToken: string) => Promise<GraphPage[]>
   subscribe: (pageId: string, pageToken: string) => Promise<void>
 }
@@ -66,6 +68,16 @@ export function defaultConnectDeps(env: Record<string, string | undefined> = pro
       // JS SDK login codes are bound to an empty redirect_uri.
       const short = await exchangeCodeForBusinessToken({ code, appId, appSecret, redirectUri: '' })
       return longLivedUserToken(short, appId, appSecret)
+    },
+    verifyUserToken: async (token) => {
+      // debug_token with the app token proves the user token belongs to THIS app
+      // (stops a token minted for another app being replayed here).
+      const dbg = await graphGet('debug_token', `${appId}|${appSecret}`, { input_token: token })
+      const d = (dbg.data ?? {}) as { app_id?: string; is_valid?: boolean; type?: string }
+      if (!d.is_valid || String(d.app_id) !== appId || (d.type && d.type !== 'USER')) {
+        throw new Error('token_not_for_this_app')
+      }
+      return longLivedUserToken(token, appId, appSecret)
     },
     listPages: async (userToken) => {
       const json = await graphGet('me/accounts', userToken, {
@@ -94,12 +106,14 @@ export type ConnectPagesResult =
 
 export async function connectPages(
   db: SupabaseClient,
-  args: { accountId: string; userId: string; code: string },
+  args: { accountId: string; userId: string; code?: string; accessToken?: string },
   deps: ConnectPagesDeps = defaultConnectDeps(),
 ): Promise<ConnectPagesResult> {
   let userToken: string
   try {
-    userToken = await deps.exchangeCode(args.code)
+    if (args.accessToken) userToken = await deps.verifyUserToken(args.accessToken)
+    else if (args.code) userToken = await deps.exchangeCode(args.code)
+    else throw new Error('code_or_token_required')
   } catch (err) {
     return { ok: false, error: 'exchange_failed', detail: err instanceof Error ? err.message : String(err) }
   }
