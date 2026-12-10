@@ -573,7 +573,7 @@ async function sendOnInstagram(
   }
   let mid: string;
   try {
-    mid = await sendInstagramReply(db, {
+    mid = await sendInstagramReply(undefined, {
       accountId,
       igsid,
       lastInboundAt: conversation.last_inbound_at ?? null,

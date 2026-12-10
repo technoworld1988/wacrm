@@ -1,8 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/lib/automations/admin-client', () => ({ supabaseAdmin: () => ({}) }))
+const adminState = vi.hoisted(() => ({ page: null as Record<string, unknown> | null }))
+vi.mock('@/lib/automations/admin-client', () => ({
+  supabaseAdmin: () => {
+    const q: Record<string, unknown> = {}
+    for (const k of ['from', 'select', 'eq', 'not', 'limit']) q[k] = () => q
+    q.maybeSingle = async () => ({ data: adminState.page })
+    return q
+  },
+}))
+const graphPost = vi.hoisted(() => vi.fn(async () => ({ message_id: 'mid.1' })))
+vi.mock('./graph', () => ({ graphGet: vi.fn(), graphPost }))
+vi.mock('@/lib/whatsapp/encryption', () => ({ decrypt: (s: string) => `plain:${s}` }))
 
-import { instagramWindowOpen, parseInstagramEvent } from './instagram'
+import { instagramWindowOpen, parseInstagramEvent, sendInstagramReply } from './instagram'
 
 const IG = '17841400000000000'
 
@@ -46,5 +57,30 @@ describe('instagramWindowOpen', () => {
     expect(instagramWindowOpen('2026-12-09T12:30:00Z', now)).toBe(true)
     expect(instagramWindowOpen('2026-12-09T11:59:00Z', now)).toBe(false)
     expect(instagramWindowOpen(null, now)).toBe(false)
+  })
+})
+
+describe('sendInstagramReply', () => {
+  const args = { accountId: 'a1', igsid: '111', lastInboundAt: new Date().toISOString(), messageType: 'text', text: 'Hi' }
+
+  it('reads the Page with the service client (user client cannot see meta_pages) and sends', async () => {
+    adminState.page = { page_id: 'p1', page_access_token: 'enc' }
+    await expect(sendInstagramReply(undefined, args)).resolves.toBe('mid.1')
+    expect(graphPost).toHaveBeenCalledWith('p1/messages', 'plain:enc', undefined, {
+      recipient: { id: '111' },
+      message: { text: 'Hi' },
+    })
+  })
+
+  it('reports not_connected when the account has no Instagram Page', async () => {
+    adminState.page = null
+    await expect(sendInstagramReply(undefined, args)).rejects.toMatchObject({ code: 'not_connected' })
+  })
+
+  it('refuses outside the 24-hour window', async () => {
+    adminState.page = { page_id: 'p1', page_access_token: 'enc' }
+    await expect(
+      sendInstagramReply(undefined, { ...args, lastInboundAt: '2020-01-01T00:00:00Z' }),
+    ).rejects.toMatchObject({ code: 'window_closed' })
   })
 })

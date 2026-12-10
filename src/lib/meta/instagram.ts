@@ -248,7 +248,10 @@ export class InstagramSendError extends Error {
 
 /** Send an agent reply on an Instagram conversation. Returns Meta's message id. */
 export async function sendInstagramReply(
-  db: SupabaseClient,
+  // meta_pages has RLS with no policies (it holds Page tokens), so the
+  // caller's user-scoped client can never read it. Look the Page up with the
+  // service client, scoped by accountId (which the caller already verified).
+  pagesDb: SupabaseClient = supabaseAdmin(),
   args: {
     accountId: string
     igsid: string
@@ -265,7 +268,7 @@ export async function sendInstagramReply(
       422,
     )
   }
-  const { data: page } = await db
+  const { data: page } = await pagesDb
     .from('meta_pages')
     .select('page_id, page_access_token')
     .eq('account_id', args.accountId)
