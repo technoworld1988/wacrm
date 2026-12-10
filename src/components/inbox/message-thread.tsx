@@ -1311,6 +1311,7 @@ export function MessageThread({
         onSendMedia={handleSendMedia}
         onSendInteractive={handleSendInteractive}
         onOpenTemplates={handleOpenTemplates}
+        channel={conversation.channel === "instagram" ? "instagram" : "whatsapp"}
         replyTo={replyTo}
         onClearReply={() => setReplyTo(null)}
       />

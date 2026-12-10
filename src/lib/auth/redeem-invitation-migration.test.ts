@@ -36,6 +36,9 @@ const tablesWithoutDomainData = new Set([
   // and cascades with them.
   "wish_settings",
   "wish_log",
+  "meta_pages",
+  "lead_settings",
+  "meta_leads",
 ]);
 
 function accountScopedTables(): Set<string> {

@@ -116,6 +116,8 @@ interface MessageComposerProps {
   onSendMedia: (payload: SendMediaPayload) => void;
   onSendInteractive: (payload: InteractiveMessagePayload, replyToId?: string) => void;
   onOpenTemplates: () => void;
+  /** Instagram threads have no templates: replies only inside the 24h window. */
+  channel?: "whatsapp" | "instagram";
   replyTo?: ReplyDraft | null;
   onClearReply?: () => void;
 }
@@ -134,6 +136,7 @@ const OPUS_ENCODER_PATH = "/opus/encoderWorker.min.js";
 export function MessageComposer({
   conversationId,
   sessionExpired,
+  channel = "whatsapp",
   onSend,
   onSendMedia,
   onSendInteractive,
@@ -566,8 +569,9 @@ export function MessageComposer({
       {sessionExpired && (
         <div className="mb-2 flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-2">
           <p className="text-xs text-amber-400">
-            {t("sessionExpiredHint")}
+            {channel === "instagram" ? t("instagramWindowClosed") : t("sessionExpiredHint")}
           </p>
+          {channel !== "instagram" && (
           <Button
             variant="ghost"
             size="sm"
@@ -577,6 +581,7 @@ export function MessageComposer({
             <LayoutTemplate className="mr-1 h-3 w-3" />
             {t("templates")}
           </Button>
+          )}
         </div>
       )}
 
@@ -718,6 +723,7 @@ export function MessageComposer({
             </DropdownMenuContent>
           </DropdownMenu>
 
+          {channel !== "instagram" && (
           <GatedButton
             variant="ghost"
             size="sm"
@@ -729,6 +735,7 @@ export function MessageComposer({
           >
             <LayoutTemplate className="h-4 w-4" />
           </GatedButton>
+          )}
 
           <GatedButton
             variant="ghost"

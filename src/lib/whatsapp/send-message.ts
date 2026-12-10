@@ -20,6 +20,7 @@
 // ============================================================
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { InstagramSendError, sendInstagramReply } from '@/lib/meta/instagram';
 
 import {
   sendTextMessage,
@@ -237,6 +238,10 @@ export async function sendMessageToConversation(
   }
 
   const contact = conversation.contact;
+
+  if (conversation.channel === 'instagram') {
+    return sendOnInstagram(db, accountId, conversation, params);
+  }
 
   // A contact is addressable by phone number OR by business-scoped user
   // ID. Meta withholds the phone number for a customer who has adopted
@@ -548,4 +553,70 @@ export async function sendMessageToConversation(
   }
 
   return { messageId: messageRecord.id, whatsappMessageId: waMessageId };
+}
+
+/**
+ * Instagram threads: reply through the linked Facebook Page. Same
+ * persistence as WhatsApp (messages row + conversation preview) so the
+ * inbox treats both channels alike.
+ */
+async function sendOnInstagram(
+  db: SupabaseClient,
+  accountId: string,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  conversation: any,
+  params: SendMessageParams
+): Promise<SendMessageResult> {
+  const igsid = conversation.contact?.instagram_id as string | undefined;
+  if (!igsid) {
+    throw new SendMessageError('bad_request', 'This contact has no Instagram id', 400);
+  }
+  let mid: string;
+  try {
+    mid = await sendInstagramReply(db, {
+      accountId,
+      igsid,
+      lastInboundAt: conversation.last_inbound_at ?? null,
+      messageType: params.messageType,
+      text: params.contentText,
+      mediaUrl: params.mediaUrl,
+    });
+  } catch (err) {
+    if (err instanceof InstagramSendError) {
+      throw new SendMessageError(err.code, err.message, err.status);
+    }
+    throw err;
+  }
+  const now = new Date().toISOString();
+  const { data: row, error } = await db
+    .from('messages')
+    .insert({
+      conversation_id: conversation.id,
+      sender_type: 'agent',
+      sender_id: params.senderId ?? null,
+      content_type: params.messageType,
+      content_text: params.contentText ?? null,
+      media_url: params.mediaUrl ?? null,
+      message_id: mid || null,
+      status: 'sent',
+      reply_to_message_id: params.replyToMessageId || null,
+    })
+    .select('id')
+    .single();
+  if (error || !row) {
+    throw new SendMessageError(
+      'db_error',
+      `Message sent to Instagram but failed to save: ${error?.message ?? 'unknown'}`,
+      500
+    );
+  }
+  await db
+    .from('conversations')
+    .update({
+      last_message_text: params.contentText || `[${params.messageType}]`,
+      last_message_at: now,
+      updated_at: now,
+    })
+    .eq('id', conversation.id);
+  return { messageId: row.id as string, whatsappMessageId: mid };
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { InstagramIcon } from "@/components/icons/brand-icons";
 import { createClient } from "@/lib/supabase/client";
 import {
   CONVERSATION_SELECT,
@@ -443,7 +444,8 @@ function ConversationItem({
 }: ConversationItemProps) {
   const tag = useIntlTag();
   const contact = conversation.contact;
-  const displayName = contact?.name || contact?.phone || t("unknown");
+  const displayName =
+    contact?.name || (contact?.instagram_username ? `@${contact.instagram_username}` : contact?.phone) || t("unknown");
   const initials = displayName.charAt(0).toUpperCase();
 
   const handleClick = useCallback(() => {
@@ -463,7 +465,15 @@ function ConversationItem({
       )}
     >
       {/* Avatar */}
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
+        {conversation.channel === "instagram" && (
+          <span
+            className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 text-white ring-2 ring-background"
+            title="Instagram"
+          >
+            <InstagramIcon className="h-2.5 w-2.5" />
+          </span>
+        )}
         {contact?.avatar_url ? (
           <img
             src={contact.avatar_url}

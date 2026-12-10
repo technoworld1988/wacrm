@@ -115,6 +115,9 @@ export interface Contact {
   /** WhatsApp username without the leading @. Display only: usernames
    *  are user-changeable, so they must never key a contact. */
   wa_username?: string | null;
+  /** Instagram-scoped sender id + handle for Instagram contacts (migration 070). */
+  instagram_id?: string | null;
+  instagram_username?: string | null;
   name?: string;
   email?: string;
   company?: string;
@@ -186,6 +189,8 @@ export interface Conversation {
   created_at: string;
   updated_at: string;
   contact?: Contact;
+  /** 'instagram' threads came in through a connected Facebook Page (migration 070). */
+  channel?: 'whatsapp' | 'instagram';
   /**
    * AI auto-reply state for this thread (migration 029 + 033):
    *  - `ai_autoreply_disabled` — the bot is paused here (a human took
