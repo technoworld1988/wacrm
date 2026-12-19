@@ -2055,7 +2055,8 @@
         "sdkFailed": "Could not open Facebook. Check your internet or ad blocker and try again.",
         "needNumberCoex": "Your business WhatsApp number. You can keep using the WhatsApp Business app on your phone; chats appear in both places.",
         "syncing": "Importing your WhatsApp Business app chats (last 6 months) and contacts. Keep the app open on your phone; this can take a few minutes.",
-        "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats."
+        "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats.",
+        "popupBlocked": "Facebook 창이 차단되었습니다. 이 사이트의 팝업을 허용한 다음(주소창 오른쪽 아이콘) 다시 시도하세요."
       }
     },
     "sections": {
@@ -2407,7 +2408,8 @@
       "status_messaged": "WhatsApp 발송됨",
       "status_no_phone": "전화번호 없음",
       "status_failed": "실패",
-      "messengerMessages": "Messenger 메시지"
+      "messengerMessages": "Messenger 메시지",
+      "popupBlocked": "Facebook 창이 차단되었습니다. 이 사이트의 팝업을 허용한 다음(주소창 오른쪽 아이콘) 다시 시도하세요."
     }
   },
   "SignupPage": {

@@ -2055,7 +2055,8 @@
         "sdkFailed": "Could not open Facebook. Check your internet or ad blocker and try again.",
         "needNumberCoex": "Your business WhatsApp number. You can keep using the WhatsApp Business app on your phone; chats appear in both places.",
         "syncing": "Importing your WhatsApp Business app chats (last 6 months) and contacts. Keep the app open on your phone; this can take a few minutes.",
-        "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats."
+        "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats.",
+        "popupBlocked": "A janela do Facebook foi bloqueada. Permita pop-ups para este site (ícone à direita da barra de endereço) e tente novamente."
       }
     },
     "sections": {
@@ -2407,7 +2408,8 @@
       "status_messaged": "WhatsApp enviado",
       "status_no_phone": "Sem telefone",
       "status_failed": "Falhou",
-      "messengerMessages": "Mensagens do Messenger"
+      "messengerMessages": "Mensagens do Messenger",
+      "popupBlocked": "A janela do Facebook foi bloqueada. Permita pop-ups para este site (ícone à direita da barra de endereço) e tente novamente."
     }
   },
   "SignupPage": {
