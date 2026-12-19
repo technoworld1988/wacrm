@@ -2407,7 +2407,15 @@
       "status_messaged": "WhatsApp enviado",
       "status_no_phone": "Sem telefone",
       "status_failed": "Falhou",
-      "messengerMessages": "Mensagens do Messenger"
+      "messengerMessages": "Mensagens do Messenger",
+      "perFormTitle": "Configurações diferentes por formulário",
+      "perFormDesc": "Tem mais de um formulário de leads? Dê a cada um sua própria mensagem de boas-vindas, etiqueta ou acompanhamento. O que ficar em \"Usar padrão\" segue as configurações acima.",
+      "perFormEmpty": "Seus formulários aparecem aqui depois do primeiro lead.",
+      "perFormCustom": "Configuração própria",
+      "perFormUsesDefault": "Padrão",
+      "perFormReset": "Voltar ao padrão",
+      "useDefault": "Usar padrão",
+      "answersNote": "As respostas às suas próprias perguntas são salvas nos campos personalizados do contato. Leads só com e-mail são salvos como contatos com a etiqueta \"No WhatsApp\"."
     }
   },
   "SignupPage": {

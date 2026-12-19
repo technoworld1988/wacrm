@@ -2407,7 +2407,15 @@
       "status_messaged": "WhatsApp enviado",
       "status_no_phone": "Sin teléfono",
       "status_failed": "Error",
-      "messengerMessages": "Mensajes de Messenger"
+      "messengerMessages": "Mensajes de Messenger",
+      "perFormTitle": "Ajustes distintos por formulario",
+      "perFormDesc": "¿Tienes más de un formulario de clientes potenciales? Dale a cada uno su propio mensaje de bienvenida, etiqueta o seguimiento. Lo que quede en \"Usar predeterminado\" sigue los ajustes de arriba.",
+      "perFormEmpty": "Tus formularios aparecerán aquí cuando llegue su primer cliente potencial.",
+      "perFormCustom": "Ajustes propios",
+      "perFormUsesDefault": "Predeterminado",
+      "perFormReset": "Volver al predeterminado",
+      "useDefault": "Usar predeterminado",
+      "answersNote": "Las respuestas a tus preguntas propias se guardan en los campos personalizados del contacto. Los clientes potenciales con solo email se guardan como contactos con la etiqueta \"No WhatsApp\"."
     }
   },
   "SignupPage": {

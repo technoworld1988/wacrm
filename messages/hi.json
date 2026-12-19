@@ -2407,7 +2407,15 @@
       "status_messaged": "WhatsApp भेजा गया",
       "status_no_phone": "फ़ोन नंबर नहीं",
       "status_failed": "विफल",
-      "messengerMessages": "Messenger मैसेज"
+      "messengerMessages": "Messenger मैसेज",
+      "perFormTitle": "हर लीड फ़ॉर्म के लिए अलग सेटिंग",
+      "perFormDesc": "एक से ज़्यादा लीड फ़ॉर्म चला रहे हैं? हर फ़ॉर्म को अपना वेलकम मैसेज, टैग या फ़ॉलो-अप दें। \"डिफ़ॉल्ट इस्तेमाल करें\" वाली चीज़ें ऊपर की सेटिंग मानेंगी।",
+      "perFormEmpty": "पहली लीड आने के बाद आपके फ़ॉर्म यहाँ दिखेंगे।",
+      "perFormCustom": "अपनी सेटिंग",
+      "perFormUsesDefault": "डिफ़ॉल्ट",
+      "perFormReset": "डिफ़ॉल्ट पर लौटें",
+      "useDefault": "डिफ़ॉल्ट इस्तेमाल करें",
+      "answersNote": "आपके अपने सवालों के जवाब कॉन्टैक्ट के कस्टम फ़ील्ड में सेव होते हैं। सिर्फ़ ईमेल वाली लीड \"No WhatsApp\" टैग के साथ कॉन्टैक्ट के रूप में सेव होती हैं।"
     }
   },
   "SignupPage": {

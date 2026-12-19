@@ -18,6 +18,7 @@ import { useCan } from '@/hooks/use-can';
 import { confirmDialog } from '@/components/ui/confirm-dialog';
 import { useIntlTag } from '@/hooks/use-intl-tag';
 import { fmtDateTime } from '@/lib/i18n/format';
+import { LeadFormOverrides, type FormSettings } from './lead-form-overrides';
 
 /**
  * Facebook & Instagram: connect Pages (Facebook Login for Business), turn
@@ -63,6 +64,8 @@ interface Payload {
   pages: PageRow[];
   settings: Settings | null;
   leads: LeadRow[];
+  forms?: { form_id: string; form_name: string | null }[];
+  form_settings?: FormSettings[];
 }
 type Tpl = { name: string; language: string | null; body_text: string | null };
 
@@ -219,7 +222,13 @@ export function MetaChannelsCard() {
         </CardContent>
       </Card>
 
-      {data.pages.length > 0 && <LeadSettingsCard initial={data.settings} canEdit={canEdit} onSaved={load} />}
+      {data.pages.length > 0 && <LeadSettingsCard
+          initial={data.settings}
+          forms={data.forms ?? []}
+          formSettings={data.form_settings ?? []}
+          canEdit={canEdit}
+          onSaved={load}
+        />}
 
       {data.pages.length > 0 && (
         <Card>
@@ -314,7 +323,19 @@ export function MetaChannelsCard() {
   );
 }
 
-function LeadSettingsCard({ initial, canEdit, onSaved }: { initial: Settings | null; canEdit: boolean; onSaved: () => void }) {
+function LeadSettingsCard({
+  initial,
+  forms,
+  formSettings,
+  canEdit,
+  onSaved,
+}: {
+  initial: Settings | null;
+  forms: { form_id: string; form_name: string | null }[];
+  formSettings: FormSettings[];
+  canEdit: boolean;
+  onSaved: () => void;
+}) {
   const t = useTranslations('Settings.meta');
   const [templates, setTemplates] = useState<Tpl[]>([]);
   const [tags, setTags] = useState<{ id: string; name: string }[]>([]);
@@ -439,6 +460,15 @@ function LeadSettingsCard({ initial, canEdit, onSaved }: { initial: Settings | n
             {t('save')}
           </Button>
         )}
+        <LeadFormOverrides
+          forms={forms}
+          settings={formSettings}
+          templates={templates}
+          tags={tags}
+          sequences={sequences}
+          canEdit={canEdit}
+          onSaved={onSaved}
+        />
       </CardContent>
     </Card>
   );

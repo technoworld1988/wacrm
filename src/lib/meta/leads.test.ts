@@ -36,16 +36,26 @@ type Row = Record<string, unknown>
 
 /** Just enough of the Supabase query builder for this module. */
 function fakeDb(seed: Record<string, Row[]>) {
-  const tables: Record<string, Row[]> = { meta_leads: [], contacts: [], tags: [], lead_settings: [], ...seed }
+  const tables: Record<string, Row[]> = {
+    meta_leads: [], contacts: [], tags: [], lead_settings: [], lead_form_settings: [],
+    custom_fields: [], contact_custom_values: [], contact_tags: [], ...seed,
+  }
   let n = 0
   const builder = (table: string) => {
     const filters: [string, unknown][] = []
-    let pending: { kind: 'insert' | 'update' | 'select'; row?: Row } = { kind: 'select' }
-    const rows = () => tables[table].filter((r) => filters.every(([k, v]) => r[k] === v))
+    const ifilters: [string, string][] = []
+    let pending: { kind: 'insert' | 'update' | 'select' | 'upsert'; row?: Row } = { kind: 'select' }
+    const rows = () =>
+      tables[table].filter(
+        (r) =>
+          filters.every(([k, v]) => r[k] === v) &&
+          ifilters.every(([k, v]) => String(r[k] ?? '').toLowerCase() === v.toLowerCase()),
+      )
     const api = {
       select: () => api,
       eq: (k: string, v: unknown) => (filters.push([k, v]), api),
-      ilike: () => api,
+      ilike: (k: string, v: string) => (ifilters.push([k, v]), api),
+      upsert: (row: Row) => ((pending = { kind: 'upsert', row }), api),
       limit: () => api,
       order: () => api,
       insert: (row: Row) => ((pending = { kind: 'insert', row }), api),
@@ -64,6 +74,7 @@ function fakeDb(seed: Record<string, Row[]>) {
       },
       then: (resolve: (v: unknown) => void) => {
         if (pending.kind === 'update') for (const r of rows()) Object.assign(r, pending.row)
+        if (pending.kind === 'upsert') tables[table].push({ ...pending.row })
         resolve({ data: null, error: null })
       },
     }
@@ -155,5 +166,77 @@ describe('processLeadgen', () => {
     const deps = { db, fetchLead: async () => lead, fetchFormName: async () => null }
     expect(await processLeadgen({ page_id: 'p1', leadgen_id: 'L4' }, deps)).toBe('disabled')
     expect(await processLeadgen({ page_id: 'nope', leadgen_id: 'L5' }, deps)).toBe('unknown_page')
+  })
+
+  it('uses the per-form settings instead of the default', async () => {
+    const { db } = fakeDb({
+      meta_pages: [page],
+      tags: [{ id: 'tag1', account_id: 'a1', name: 'Facebook lead' }],
+      lead_settings: [
+        { account_id: 'a1', tag_id: null, welcome_template_name: 'lead_welcome', welcome_template_language: 'en_US', welcome_variables: [], followup_sequence_id: 'seq1' },
+      ],
+      lead_form_settings: [
+        { account_id: 'a1', form_id: 'f1', tag_id: 'tagK', welcome_mode: 'custom', welcome_template_name: 'kitchen_hi', welcome_template_language: 'hi', welcome_variables: ['{{name}}'], followup_mode: 'none', followup_sequence_id: null },
+      ],
+    })
+    const out = await processLeadgen({ page_id: 'p1', leadgen_id: 'L6', form_id: 'f1' }, { db, fetchLead: async () => lead, fetchFormName: async () => 'Kitchen' })
+    expect(out).toBe('messaged')
+    expect(sent[0]).toMatchObject({ templateName: 'kitchen_hi', language: 'hi', params: ['Priya Sen'] })
+    expect(tagged[0]).toMatchObject({ tagId: 'tagK' })
+    expect(enrolled).toHaveLength(0)
+  })
+
+  it('copies custom questions into custom fields, creating missing ones', async () => {
+    const { db, tables } = fakeDb({
+      meta_pages: [page],
+      custom_fields: [{ id: 'cf-city', account_id: 'a1', field_name: 'City' }],
+    })
+    await processLeadgen(
+      { page_id: 'p1', leadgen_id: 'L7' },
+      {
+        db,
+        fetchLead: async () => ({
+          field_data: [
+            ...lead.field_data,
+            { name: 'city', values: ['Kolkata'] },
+            { name: 'preferred_budget?', values: ['2-3 lakh'] },
+          ],
+        }),
+        fetchFormName: async () => null,
+      },
+    )
+    expect(tables.custom_fields.find((f) => f.field_name === 'Preferred budget')).toMatchObject({ account_id: 'a1', user_id: 'owner' })
+    const values = tables.contact_custom_values.map((v) => v.value)
+    expect(values).toEqual(expect.arrayContaining(['Kolkata', '2-3 lakh']))
+    expect(tables.contact_custom_values.find((v) => v.value === 'Kolkata')).toMatchObject({ custom_field_id: 'cf-city' })
+  })
+
+  it('saves an email-only lead as a "No WhatsApp" contact without messaging it', async () => {
+    const { db, tables } = fakeDb({ meta_pages: [page] })
+    const out = await processLeadgen(
+      { page_id: 'p1', leadgen_id: 'L8' },
+      {
+        db,
+        fetchLead: async () => ({ field_data: [{ name: 'full_name', values: ['Amit'] }, { name: 'email', values: ['Amit@X.com'] }] }),
+        fetchFormName: async () => null,
+      },
+    )
+    expect(out).toBe('no_phone')
+    expect(tables.contacts[0]).toMatchObject({ phone: '', email: 'amit@x.com', name: 'Amit' })
+    expect(tables.tags.map((t) => t.name)).toEqual(expect.arrayContaining(['Facebook lead', 'No WhatsApp']))
+    expect(tables.contact_tags).toHaveLength(2)
+    expect(tables.meta_leads[0]).toMatchObject({ status: 'no_phone', contact_id: tables.contacts[0].id })
+    expect(sent).toHaveLength(0)
+    expect(automations).toHaveLength(0)
+  })
+
+  it('reuses an existing contact with the same email', async () => {
+    const { db, tables } = fakeDb({ meta_pages: [page], contacts: [{ id: 'c-amit', account_id: 'a1', email: 'amit@x.com' }] })
+    await processLeadgen(
+      { page_id: 'p1', leadgen_id: 'L9' },
+      { db, fetchLead: async () => ({ field_data: [{ name: 'email', values: ['AMIT@x.com'] }] }), fetchFormName: async () => null },
+    )
+    expect(tables.contacts).toHaveLength(1)
+    expect(tables.meta_leads[0]).toMatchObject({ contact_id: 'c-amit' })
   })
 })

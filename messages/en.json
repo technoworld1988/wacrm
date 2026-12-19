@@ -2407,7 +2407,15 @@
       "status_messaged": "WhatsApp sent",
       "status_no_phone": "No phone number",
       "status_failed": "Failed",
-      "messengerMessages": "Messenger messages"
+      "messengerMessages": "Messenger messages",
+      "perFormTitle": "Different settings per lead form",
+      "perFormDesc": "Running more than one lead form? Give each its own welcome message, tag or follow-up. Anything left on \"Use default\" follows the settings above.",
+      "perFormEmpty": "Your forms appear here after their first lead arrives.",
+      "perFormCustom": "Own settings",
+      "perFormUsesDefault": "Uses default",
+      "perFormReset": "Back to default",
+      "useDefault": "Use default",
+      "answersNote": "Answers to your own questions are saved to the contact's custom fields. Leads with only an email are saved as contacts tagged \"No WhatsApp\"."
     }
   },
   "SignupPage": {

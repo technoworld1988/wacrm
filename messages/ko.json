@@ -2407,7 +2407,15 @@
       "status_messaged": "WhatsApp 발송됨",
       "status_no_phone": "전화번호 없음",
       "status_failed": "실패",
-      "messengerMessages": "Messenger 메시지"
+      "messengerMessages": "Messenger 메시지",
+      "perFormTitle": "리드 양식별 설정",
+      "perFormDesc": "리드 양식이 여러 개인가요? 양식마다 환영 메시지, 태그, 후속 시퀀스를 따로 지정하세요. \"기본값 사용\"으로 둔 항목은 위 설정을 따릅니다.",
+      "perFormEmpty": "첫 리드가 들어오면 양식이 여기에 표시됩니다.",
+      "perFormCustom": "개별 설정",
+      "perFormUsesDefault": "기본값",
+      "perFormReset": "기본값으로 되돌리기",
+      "useDefault": "기본값 사용",
+      "answersNote": "직접 만든 질문의 답변은 연락처의 사용자 지정 필드에 저장됩니다. 이메일만 있는 리드는 \"No WhatsApp\" 태그가 붙은 연락처로 저장됩니다."
     }
   },
   "SignupPage": {

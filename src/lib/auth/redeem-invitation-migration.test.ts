@@ -38,6 +38,7 @@ const tablesWithoutDomainData = new Set([
   "wish_log",
   "meta_pages",
   "lead_settings",
+  "lead_form_settings",
   "meta_leads",
 ]);
 
