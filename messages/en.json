@@ -2055,7 +2055,9 @@
         "sdkFailed": "Could not open Facebook. Check your internet or ad blocker and try again.",
         "needNumberCoex": "Your business WhatsApp number. You can keep using the WhatsApp Business app on your phone; chats appear in both places.",
         "syncing": "Importing your WhatsApp Business app chats (last 6 months) and contacts. Keep the app open on your phone; this can take a few minutes.",
-        "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats."
+        "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats.",
+        "currencyWrong": "This WhatsApp account is billed in {currency}. Meta requires accounts billed in India to pay in INR from 1 January 2027, or messages stop delivering. Switch it to INR in Meta Business Manager → Billing (Meta's payment-method migration).",
+        "currencyUnknown": "When you add the payment method, choose INR as the currency. Meta requires accounts billed in India to pay in INR from 1 January 2027."
       }
     },
     "sections": {

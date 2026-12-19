@@ -10,6 +10,8 @@ import {
   listWabaPhoneNumbers,
   registerPhoneNumber,
   subscribeWabaToApp,
+  getWabaCurrency,
+  wabaCurrencyStatus,
 } from '@/lib/whatsapp/meta-api'
 import {
   derivePhonePin,
@@ -213,7 +215,11 @@ export async function POST(request: Request) {
       console.error('[embedded-signup] coexistence sync request failed:', sync)
     }
 
+    const currency = await getWabaCurrency({ wabaId: result.wabaId, accessToken: result.accessToken })
+
     return NextResponse.json({
+      currency,
+      currency_status: wabaCurrencyStatus(currency),
       coexistence,
       sync: sync
         ? { contacts: sync.contacts.ok, history: sync.history.ok }
