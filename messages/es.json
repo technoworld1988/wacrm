@@ -2057,7 +2057,8 @@
         "syncing": "Importing your WhatsApp Business app chats (last 6 months) and contacts. Keep the app open on your phone; this can take a few minutes.",
         "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats.",
         "currencyWrong": "Esta cuenta de WhatsApp se factura en {currency}. Meta exige que las cuentas facturadas en India paguen en INR desde el 1 de enero de 2027, o los mensajes dejarán de entregarse. Cámbiala a INR en Meta Business Manager → Facturación.",
-        "currencyUnknown": "Al añadir el método de pago, elige INR como moneda. Meta exige que las cuentas facturadas en India paguen en INR desde el 1 de enero de 2027."
+        "currencyUnknown": "Al añadir el método de pago, elige INR como moneda. Meta exige que las cuentas facturadas en India paguen en INR desde el 1 de enero de 2027.",
+        "popupBlocked": "Se bloqueó la ventana de Facebook. Permite las ventanas emergentes para este sitio (icono a la derecha de la barra de direcciones) e inténtalo de nuevo."
       }
     },
     "sections": {
@@ -2417,7 +2418,8 @@
       "perFormUsesDefault": "Predeterminado",
       "perFormReset": "Volver al predeterminado",
       "useDefault": "Usar predeterminado",
-      "answersNote": "Las respuestas a tus preguntas propias se guardan en los campos personalizados del contacto. Los clientes potenciales con solo email se guardan como contactos con la etiqueta \"No WhatsApp\"."
+      "answersNote": "Las respuestas a tus preguntas propias se guardan en los campos personalizados del contacto. Los clientes potenciales con solo email se guardan como contactos con la etiqueta \"No WhatsApp\".",
+      "popupBlocked": "Se bloqueó la ventana de Facebook. Permite las ventanas emergentes para este sitio (icono a la derecha de la barra de direcciones) e inténtalo de nuevo."
     }
   },
   "SignupPage": {

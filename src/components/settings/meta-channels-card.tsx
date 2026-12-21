@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { createClient } from '@/lib/supabase/client';
-import { loadFacebookSdk } from '@/lib/meta/fb-sdk';
+import { guardedFbLogin, loadFacebookSdk } from '@/lib/meta/fb-sdk';
 import { countPlaceholders } from '@/lib/followups/schedule';
 import { useCan } from '@/hooks/use-can';
 import { confirmDialog } from '@/components/ui/confirm-dialog';
@@ -101,7 +101,9 @@ export function MetaChannelsCard() {
     setBusy(true);
     try {
       const FB = await loadFacebookSdk(data.config.appId, data.config.graphVersion);
-      FB.login(
+      guardedFbLogin(
+        FB,
+        { config_id: data.config.configId },
         (resp) => {
           // Token flow: codes from the JS SDK are bound to a hidden redirect_uri
           // the server can't reproduce, so the server verifies this token instead.
@@ -128,7 +130,11 @@ export function MetaChannelsCard() {
             void load();
           })();
         },
-        { config_id: data.config.configId },
+        (why) => {
+          setBusy(false);
+          if (why === 'blocked') toast.error(t('popupBlocked'));
+          else toast.message(t('cancelled'));
+        },
       );
     } catch {
       setBusy(false);

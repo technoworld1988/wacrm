@@ -2057,7 +2057,8 @@
         "syncing": "Importing your WhatsApp Business app chats (last 6 months) and contacts. Keep the app open on your phone; this can take a few minutes.",
         "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats.",
         "currencyWrong": "This WhatsApp account is billed in {currency}. Meta requires accounts billed in India to pay in INR from 1 January 2027, or messages stop delivering. Switch it to INR in Meta Business Manager → Billing (Meta's payment-method migration).",
-        "currencyUnknown": "When you add the payment method, choose INR as the currency. Meta requires accounts billed in India to pay in INR from 1 January 2027."
+        "currencyUnknown": "When you add the payment method, choose INR as the currency. Meta requires accounts billed in India to pay in INR from 1 January 2027.",
+        "popupBlocked": "Facebook's window was blocked. Allow pop-ups for this site (icon at the right of the address bar), then try again."
       }
     },
     "sections": {
@@ -2417,7 +2418,8 @@
       "perFormUsesDefault": "Uses default",
       "perFormReset": "Back to default",
       "useDefault": "Use default",
-      "answersNote": "Answers to your own questions are saved to the contact's custom fields. Leads with only an email are saved as contacts tagged \"No WhatsApp\"."
+      "answersNote": "Answers to your own questions are saved to the contact's custom fields. Leads with only an email are saved as contacts tagged \"No WhatsApp\".",
+      "popupBlocked": "Facebook's window was blocked. Allow pop-ups for this site (icon at the right of the address bar), then try again."
     }
   },
   "SignupPage": {

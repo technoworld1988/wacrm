@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { parseEmbeddedSignupEvent, type EmbeddedSignupFinish } from '@/lib/whatsapp/embedded-signup-event';
-import { loadFacebookSdk } from '@/lib/meta/fb-sdk';
+import { guardedFbLogin, loadFacebookSdk } from '@/lib/meta/fb-sdk';
 
 /**
  * "Connect WhatsApp" — Meta Embedded Signup.
@@ -136,7 +136,14 @@ export function ConnectWhatsAppCard({
     setDone(null);
     try {
       const FB = await loadFacebookSdk(cfg.appId, cfg.graphVersion);
-      FB.login(
+      guardedFbLogin(
+        FB,
+        {
+          config_id: cfg.configId,
+          response_type: 'code',
+          override_default_response_type: true,
+          extras: cfg.extras,
+        },
         (response) => {
           const code = response?.authResponse?.code;
           if (!code) {
@@ -146,12 +153,14 @@ export function ConnectWhatsAppCard({
           codeRef.current = code;
           void finish();
         },
-        {
-          config_id: cfg.configId,
-          response_type: 'code',
-          override_default_response_type: true,
-          extras: cfg.extras,
+        (why) => {
+          setBusy(false);
+          if (why === 'blocked') toast.error(t('popupBlocked'));
+          else toast.message(t('cancelled'));
         },
+        // Embedded Signup can take minutes inside the pop-up; only treat it as
+        // abandoned well after focus returns, and the message listener may still finish.
+        { abandonedAfterMs: 8000 },
       );
     } catch {
       setBusy(false);

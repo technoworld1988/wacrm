@@ -2057,7 +2057,8 @@
         "syncing": "Importing your WhatsApp Business app chats (last 6 months) and contacts. Keep the app open on your phone; this can take a few minutes.",
         "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats.",
         "currencyWrong": "이 WhatsApp 계정은 {currency}(으)로 청구됩니다. Meta는 인도에서 청구되는 계정이 2027년 1월 1일부터 INR로 결제하도록 요구하며, 그렇지 않으면 메시지 전송이 중단됩니다. Meta Business Manager → 결제에서 INR로 변경하세요.",
-        "currencyUnknown": "결제 수단을 추가할 때 통화로 INR을 선택하세요. Meta는 인도에서 청구되는 계정이 2027년 1월 1일부터 INR로 결제하도록 요구합니다."
+        "currencyUnknown": "결제 수단을 추가할 때 통화로 INR을 선택하세요. Meta는 인도에서 청구되는 계정이 2027년 1월 1일부터 INR로 결제하도록 요구합니다.",
+        "popupBlocked": "Facebook 창이 차단되었습니다. 이 사이트의 팝업을 허용한 다음(주소창 오른쪽 아이콘) 다시 시도하세요."
       }
     },
     "sections": {
@@ -2417,7 +2418,8 @@
       "perFormUsesDefault": "기본값",
       "perFormReset": "기본값으로 되돌리기",
       "useDefault": "기본값 사용",
-      "answersNote": "직접 만든 질문의 답변은 연락처의 사용자 지정 필드에 저장됩니다. 이메일만 있는 리드는 \"No WhatsApp\" 태그가 붙은 연락처로 저장됩니다."
+      "answersNote": "직접 만든 질문의 답변은 연락처의 사용자 지정 필드에 저장됩니다. 이메일만 있는 리드는 \"No WhatsApp\" 태그가 붙은 연락처로 저장됩니다.",
+      "popupBlocked": "Facebook 창이 차단되었습니다. 이 사이트의 팝업을 허용한 다음(주소창 오른쪽 아이콘) 다시 시도하세요."
     }
   },
   "SignupPage": {
