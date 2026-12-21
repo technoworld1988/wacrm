@@ -419,7 +419,8 @@
       "assigneeNoLongerMember": "ওই সহকর্মী আর এই অ্যাকাউন্টের সদস্য নন",
       "networkError": "নেটওয়ার্ক এরর",
       "documentFallback": "ডকুমেন্ট",
-      "you": "আপনি"
+      "you": "আপনি",
+      "viaNumber": "{name} থেকে"
     },
     "sessionTimer": {
       "expired": "মেয়াদ শেষ",
@@ -1009,7 +1010,9 @@
       "broadcastFailed": "ব্রডকাস্ট ব্যর্থ হয়েছে",
       "toastSendTakenOver": "অন্য একটি ডেলিভারি এই ব্রডকাস্টের দায়িত্ব নিয়েছে, তাই এই ট্যাব পাঠানো থামিয়েছে। অগ্রগতি দেখতে ব্রডকাস্টটি খুলুন।",
       "toastSendInterrupted": "সার্ভারের সাথে সংযোগ কেটে যাওয়ায় পাঠানো থেমে গেছে। বাকি প্রাপকদের কাছে পৌঁছাতে ব্রডকাস্টটি খুলে “আবার পাঠানো শুরু করুন” বাছুন। বাটনটি ৫ মিনিটের মধ্যে দেখা যাবে।",
-      "toastScheduled": "ব্রডকাস্ট নির্ধারিত হয়েছে"
+      "toastScheduled": "ব্রডকাস্ট নির্ধারিত হয়েছে",
+      "sendFrom": "কোন নম্বর থেকে পাঠাবেন",
+      "sendFromHint": "এই ব্রডকাস্ট আপনার কোন WhatsApp নম্বর থেকে যাবে। উত্তর সেই নম্বরেই আসবে।"
     },
     "wizard": {
       "next": "পরের ধাপ",
@@ -2056,6 +2059,34 @@
         "needNumberCoex": "আপনার ব্যবসার WhatsApp নম্বর। ফোনে WhatsApp Business অ্যাপ ব্যবহার চালিয়ে যেতে পারেন; চ্যাট দুই জায়গাতেই দেখা যাবে।",
         "syncing": "আপনার WhatsApp Business অ্যাপের চ্যাট (গত ৬ মাস) ও কনট্যাক্ট ইমপোর্ট হচ্ছে। ফোনে অ্যাপ খোলা রাখুন; কয়েক মিনিট লাগতে পারে।",
         "syncFailed": "কানেক্ট হয়েছে, কিন্তু WCRM পুরোনো চ্যাট ও কনট্যাক্ট ইমপোর্ট শুরু করতে পারেনি। নতুন মেসেজ তবুও দেখা যাবে। পুরোনো চ্যাট দরকার হলে সাপোর্টে যোগাযোগ করুন।"
+      },
+      "numbers": {
+        "title": "আপনার WhatsApp নম্বর",
+        "used": "আপনার প্ল্যানে {limit}টির মধ্যে {used}টি নম্বর",
+        "usedUnlimited": "{used}টি নম্বর যুক্ত",
+        "howItWorks": "প্রতিটি চ্যাট সেই নম্বর থেকে উত্তর দেয় যেখানে গ্রাহক লিখেছিলেন। নতুন চ্যাট, ব্রডকাস্ট আর টেমপ্লেট ডিফল্ট নম্বর থেকে যায়। নিচের সেটিং ডিফল্ট নম্বরের।",
+        "default": "ডিফল্ট",
+        "connected": "যুক্ত",
+        "notConnected": "যুক্ত নয়",
+        "label": "নাম",
+        "labelPlaceholder": "যেমন সেলস, সল্ট লেক শাখা",
+        "makeDefault": "ডিফল্ট করুন",
+        "remove": "সরান",
+        "removeConfirm": "{number} WCRM থেকে সরাবেন? এর চ্যাট থাকবে; সেগুলোর উত্তর ডিফল্ট নম্বর থেকে যাবে।",
+        "removed": "নম্বর সরানো হয়েছে",
+        "saved": "সেভ হয়েছে",
+        "failed": "সেভ হয়নি। আবার চেষ্টা করুন।",
+        "add": "আরেকটি নম্বর যোগ করুন",
+        "addHelp": "প্রথম নম্বরের মতোই তথ্য দিন: Meta থেকে Phone number ID, WhatsApp Business Account ID আর স্থায়ী access token। PIN হল নম্বরের two-step verification PIN।",
+        "phoneNumberId": "Phone number ID",
+        "wabaId": "WhatsApp Business Account ID",
+        "token": "Access token",
+        "pin": "৬ সংখ্যার PIN",
+        "addSave": "নম্বর যুক্ত করুন",
+        "cancel": "বাতিল",
+        "addedToast": "নম্বর যুক্ত হয়েছে",
+        "limitReached": "আপনার প্ল্যানে {limit}টি নম্বর রাখা যায়। আরও চাইলে TECHNO WORLD-কে আপগ্রেড করতে বলুন।",
+        "multiWaba": "আপনার নম্বরগুলো আলাদা WhatsApp Business Account-এ আছে। টেমপ্লেট ডিফল্ট নম্বরের অ্যাকাউন্ট থেকে সিঙ্ক হয় — অন্য অ্যাকাউন্টেও একই টেমপ্লেট বানান, নইলে সেই নম্বর থেকে পাঠানো ব্যর্থ হবে।"
       }
     },
     "sections": {
@@ -3093,7 +3124,8 @@
       "phoneCheckFailed": "Phone metadata check failed: {message}",
       "wabaNoApps": "WABA has no subscribed apps. Re-save the configuration to subscribe.",
       "wabaCheckFailed": "WABA subscription check failed: {message}",
-      "noWabaId": "No WABA ID on file — webhooks can't be wired without it. Add it in the form and re-save."
+      "noWabaId": "No WABA ID on file — webhooks can't be wired without it. Add it in the form and re-save.",
+      "numberLimitReached": "আপনার প্ল্যানে {limit}টি WhatsApp নম্বর রাখা যায়। একটি নম্বর সরান বা প্ল্যান আপগ্রেডের জন্য TECHNO WORLD-কে বলুন।"
     },
     "media": {
       "idRequired": "Media ID is required",

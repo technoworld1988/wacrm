@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+vi.mock('@/lib/whatsapp/numbers', () => import('@/test-support/legacy-numbers-mock'))
 
 // ---------------------------------------------------------------------------
 // Regression coverage for GHSA-m4fx-g6pr-hrw8 (WACRM-002 / WACRM-003), the

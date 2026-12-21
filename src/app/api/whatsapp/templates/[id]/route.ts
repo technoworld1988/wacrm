@@ -1,3 +1,4 @@
+import { pickAccountNumber } from '@/lib/whatsapp/numbers'
 import { NextResponse } from 'next/server'
 import {
   ForbiddenError,
@@ -145,12 +146,9 @@ export async function PATCH(
     }
 
     if (!isDryRun()) {
-      const { data: config, error: configError } = await supabase
-        .from('whatsapp_config')
-        .select('*')
-        .eq('account_id', accountId)
-        .single()
-      if (configError || !config) {
+      // Templates live on a WhatsApp Business Account: use the default number's.
+      const config = await pickAccountNumber(supabase, accountId).catch(() => null)
+      if (!config) {
         return NextResponse.json(
           { error: t('common.whatsappNotConfiguredDot') },
           { status: 400 },
@@ -274,12 +272,9 @@ export async function DELETE(
     }
 
     if (existing.meta_template_id && !isDryRun()) {
-      const { data: config, error: configError } = await supabase
-        .from('whatsapp_config')
-        .select('*')
-        .eq('account_id', accountId)
-        .single()
-      if (configError || !config || !config.waba_id) {
+      // Templates live on a WhatsApp Business Account: use the default number's.
+      const config = await pickAccountNumber(supabase, accountId).catch(() => null)
+      if (!config || !config.waba_id) {
         return NextResponse.json(
           { error: t('templates.notConfiguredDelete') },
           { status: 400 },

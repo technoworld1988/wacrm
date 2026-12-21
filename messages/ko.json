@@ -419,7 +419,8 @@
       "assigneeNoLongerMember": "해당 팀원은 더 이상 이 계정의 멤버가 아닙니다",
       "networkError": "네트워크 오류",
       "documentFallback": "문서",
-      "you": "나"
+      "you": "나",
+      "viaNumber": "{name} 번호"
     },
     "sessionTimer": {
       "expired": "만료됨",
@@ -1009,7 +1010,9 @@
       "broadcastFailed": "브로드캐스트 실패",
       "toastSendTakenOver": "다른 전송 작업이 이 브로드캐스트를 넘겨받아 이 탭에서는 전송을 중단했습니다. 브로드캐스트를 열어 진행 상황을 확인하세요.",
       "toastSendInterrupted": "서버 연결이 끊겨 전송이 중단되었습니다. 브로드캐스트를 열고 이어서 발송을 눌러 남은 수신자에게 보내세요. 버튼은 5분 이내에 표시됩니다.",
-      "toastScheduled": "브로드캐스트가 예약되었습니다"
+      "toastScheduled": "브로드캐스트가 예약되었습니다",
+      "sendFrom": "발신 번호",
+      "sendFromHint": "이 브로드캐스트를 보낼 WhatsApp 번호입니다. 답장은 그 번호로 옵니다."
     },
     "wizard": {
       "next": "다음",
@@ -2056,6 +2059,34 @@
         "needNumberCoex": "Your business WhatsApp number. You can keep using the WhatsApp Business app on your phone; chats appear in both places.",
         "syncing": "Importing your WhatsApp Business app chats (last 6 months) and contacts. Keep the app open on your phone; this can take a few minutes.",
         "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats."
+      },
+      "numbers": {
+        "title": "WhatsApp 번호",
+        "used": "요금제 {limit}개 중 {used}개 사용",
+        "usedUnlimited": "{used}개 번호 연결됨",
+        "howItWorks": "각 채팅은 고객이 메시지를 보낸 번호로 답장합니다. 새 채팅, 브로드캐스트, 템플릿은 기본 번호를 사용합니다. 아래 설정은 기본 번호용입니다.",
+        "default": "기본",
+        "connected": "연결됨",
+        "notConnected": "연결 안 됨",
+        "label": "이름",
+        "labelPlaceholder": "예: 영업, 강남 지점",
+        "makeDefault": "기본으로 설정",
+        "remove": "삭제",
+        "removeConfirm": "{number}을(를) WCRM에서 삭제할까요? 채팅은 유지되며 답장은 기본 번호로 나갑니다.",
+        "removed": "번호 삭제됨",
+        "saved": "저장됨",
+        "failed": "저장하지 못했습니다. 다시 시도하세요.",
+        "add": "번호 추가",
+        "addHelp": "첫 번호와 같은 정보를 입력하세요: Meta의 전화번호 ID, WhatsApp Business 계정 ID, 영구 액세스 토큰. PIN은 번호의 2단계 인증 PIN입니다.",
+        "phoneNumberId": "전화번호 ID",
+        "wabaId": "WhatsApp Business 계정 ID",
+        "token": "액세스 토큰",
+        "pin": "6자리 PIN",
+        "addSave": "번호 연결",
+        "cancel": "취소",
+        "addedToast": "번호 연결됨",
+        "limitReached": "현재 요금제는 번호를 {limit}개까지 허용합니다. 더 필요하면 TECHNO WORLD에 업그레이드를 요청하세요.",
+        "multiWaba": "번호가 서로 다른 WhatsApp Business 계정에 있습니다. 템플릿은 기본 번호의 계정에서 동기화되므로 다른 계정에도 같은 템플릿을 만들지 않으면 해당 번호의 발송이 실패합니다."
       }
     },
     "sections": {
@@ -3093,7 +3124,8 @@
       "phoneCheckFailed": "전화번호 메타데이터 확인 실패: {message}",
       "wabaNoApps": "WABA에 구독된 앱이 없습니다. 설정을 다시 저장해 구독하세요.",
       "wabaCheckFailed": "WABA 구독 확인 실패: {message}",
-      "noWabaId": "등록된 WABA ID가 없습니다 — WABA ID 없이는 웹훅을 연결할 수 없습니다. 양식에 추가한 후 다시 저장하세요."
+      "noWabaId": "등록된 WABA ID가 없습니다 — WABA ID 없이는 웹훅을 연결할 수 없습니다. 양식에 추가한 후 다시 저장하세요.",
+      "numberLimitReached": "현재 요금제는 WhatsApp 번호를 {limit}개까지 허용합니다. 번호를 하나 삭제하거나 TECHNO WORLD에 요금제 업그레이드를 요청하세요."
     },
     "media": {
       "idRequired": "미디어 ID는 필수입니다",

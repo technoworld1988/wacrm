@@ -5,6 +5,7 @@ import {
   finalizeBroadcastStatus,
   BroadcastError,
 } from './broadcast-core';
+vi.mock('@/lib/whatsapp/numbers', () => import('@/test-support/legacy-numbers-mock'))
 
 // Contact resolution and token decryption are exercised elsewhere — stub
 // them so these tests focus on the persistence boundary.

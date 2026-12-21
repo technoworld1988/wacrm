@@ -114,6 +114,11 @@ interface MessageThreadProps {
    */
   resyncToken?: number;
   /**
+   * Which of the account's WhatsApp numbers this chat runs on. Set only
+   * when the account has more than one number (073); shown in the header.
+   */
+  viaNumber?: string | null;
+  /**
    * Fired by the manual-refresh button in the thread header. The parent
    * typically bumps the same `resyncToken` it controls — this gives the
    * user a way to force a refetch when they suspect realtime missed an
@@ -189,6 +194,7 @@ export function MessageThread({
   onRefresh,
   contactPanelOpen,
   onToggleContactPanel,
+  viaNumber,
 }: MessageThreadProps) {
   const t = useTranslations("Inbox.messageThread");
   const tTimer = useTranslations("Inbox.sessionTimer");
@@ -1040,6 +1046,7 @@ export function MessageThread({
             <h2 className="truncate text-sm font-semibold text-foreground">{displayName}</h2>
             <p className="truncate text-xs text-muted-foreground">
               {contactHandle(contact)}
+              {viaNumber ? ` · ${t("viaNumber", { name: viaNumber })}` : ""}
             </p>
           </div>
           {/* Session timer badge — hidden on the narrowest phones so

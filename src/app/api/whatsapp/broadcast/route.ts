@@ -1,3 +1,4 @@
+import { pickAccountNumber } from '@/lib/whatsapp/numbers'
 import { NextResponse } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { sendTemplateMessage } from '@/lib/whatsapp/meta-api'
@@ -92,6 +93,8 @@ export async function POST(request: Request) {
       template_name,
       template_language,
       template_params,
+      // Several numbers (073): which one to send from. Missing = default.
+      whatsapp_config_id,
     } = body
 
     // Normalize to a list of {phone, params} regardless of shape.
@@ -123,13 +126,11 @@ export async function POST(request: Request) {
       )
     }
 
-    const { data: config, error: configError } = await supabase
-      .from('whatsapp_config')
-      .select('*')
-      .eq('account_id', accountId)
-      .single()
+    const config = await pickAccountNumber(supabase, accountId, {
+      configId: typeof whatsapp_config_id === 'string' ? whatsapp_config_id : null,
+    }).catch(() => null)
 
-    if (configError || !config) {
+    if (!config) {
       return NextResponse.json(
         {
           error:

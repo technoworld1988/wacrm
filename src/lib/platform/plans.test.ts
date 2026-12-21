@@ -126,6 +126,7 @@ describe("plan rows", () => {
     expect(p.defaultDuration).toBe("3m");
     expect(planLimitColumns(p)).toEqual({
       limit_users: 2,
+      limit_numbers: 1,
       limit_contacts: 1000,
       limit_ai_replies: 200,
       ai_test_allowance: 50,

@@ -16,6 +16,7 @@
 // for API broadcasts exactly as it does for dashboard ones.
 // ============================================================
 
+import { pickAccountNumber } from '@/lib/whatsapp/numbers';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { sendTemplateMessage } from '@/lib/whatsapp/meta-api';
@@ -53,6 +54,8 @@ export interface CreateBroadcastParams {
   templateName: string;
   templateLanguage?: string | null;
   recipients: BroadcastRecipientInput[];
+  /** Which of the account's numbers to send from; default number if unset. */
+  whatsappConfigId?: string | null;
 }
 
 interface PlannedRecipient {
@@ -113,12 +116,10 @@ export async function createBroadcast(
 
   // Config (fail fast + provides the audit trail owner already resolved
   // by the caller). Meta send needs phone_number_id + decrypted token.
-  const { data: config, error: configError } = await db
-    .from('whatsapp_config')
-    .select('*')
-    .eq('account_id', accountId)
-    .single();
-  if (configError || !config) {
+  const config = await pickAccountNumber(db, accountId, {
+    configId: params.whatsappConfigId ?? null,
+  }).catch(() => null);
+  if (!config) {
     throw new BroadcastError(
       'whatsapp_not_configured',
       'WhatsApp not configured. Please set up your WhatsApp integration first.',
@@ -226,6 +227,11 @@ export async function createBroadcast(
   }
 
   const broadcastId = createdRows[0].broadcast_id as string;
+
+  // Remember a non-default "send from" number so a later resume uses it too.
+  if (params.whatsappConfigId && !config.is_default) {
+    await db.from('broadcasts').update({ whatsapp_config_id: config.id }).eq('id', broadcastId);
+  }
 
   // Pair each inserted recipient row back to its phone/params by
   // contact_id — unambiguous now that duplicates are collapsed.

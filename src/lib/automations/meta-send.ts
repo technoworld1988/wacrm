@@ -4,6 +4,7 @@ import {
   engineSendInteractiveButtons,
   engineSendInteractiveList,
 } from '@/lib/flows/meta-send'
+import { pickAccountNumber } from '@/lib/whatsapp/numbers'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import {
   phoneVariants,
@@ -162,12 +163,12 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
   }
   const sanitized = sendTarget.target
 
-  const { data: config, error: configErr } = await db
-    .from('whatsapp_config')
-    .select('*')
-    .eq('account_id', input.accountId)
-    .single()
-  if (configErr || !config) {
+  // The number this customer last wrote to (Meta's 24h window is per
+  // number), else the account's default.
+  const config = await pickAccountNumber(db, input.accountId, {
+    conversationId: input.conversationId,
+  }).catch(() => null)
+  if (!config) {
     throw new Error(t('send.notConfigured'))
   }
 

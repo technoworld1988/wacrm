@@ -419,7 +419,8 @@
       "assigneeNoLongerMember": "Esse colega não é mais membro desta conta",
       "networkError": "erro de rede",
       "documentFallback": "Documento",
-      "you": "Você"
+      "you": "Você",
+      "viaNumber": "via {name}"
     },
     "sessionTimer": {
       "expired": "Expirada",
@@ -1009,7 +1010,9 @@
       "broadcastFailed": "Falha no disparo",
       "toastSendTakenOver": "Outro envio assumiu esta transmissão, então esta aba parou de enviar. Abra a transmissão para acompanhar o progresso.",
       "toastSendInterrupted": "O envio parou porque a conexão com o servidor caiu. Abra a transmissão e use Retomar envio para enviar aos destinatários restantes. O botão aparece em até 5 minutos.",
-      "toastScheduled": "Transmissão agendada"
+      "toastScheduled": "Transmissão agendada",
+      "sendFrom": "Enviar de",
+      "sendFromHint": "Qual número de WhatsApp envia esta transmissão. As respostas chegam a esse número."
     },
     "wizard": {
       "next": "Avançar",
@@ -2056,6 +2059,34 @@
         "needNumberCoex": "Your business WhatsApp number. You can keep using the WhatsApp Business app on your phone; chats appear in both places.",
         "syncing": "Importing your WhatsApp Business app chats (last 6 months) and contacts. Keep the app open on your phone; this can take a few minutes.",
         "syncFailed": "Connected, but WCRM could not start importing your old chats and contacts. New messages will still appear. Contact support if you need the old chats."
+      },
+      "numbers": {
+        "title": "Seus números de WhatsApp",
+        "used": "{used} de {limit} números no seu plano",
+        "usedUnlimited": "{used} números conectados",
+        "howItWorks": "Cada conversa responde pelo número para o qual o cliente escreveu. Novas conversas, transmissões e modelos usam o número padrão. As configurações abaixo são do número padrão.",
+        "default": "Padrão",
+        "connected": "Conectado",
+        "notConnected": "Não conectado",
+        "label": "Nome",
+        "labelPlaceholder": "ex.: Vendas, Filial centro",
+        "makeDefault": "Tornar padrão",
+        "remove": "Remover",
+        "removeConfirm": "Remover {number} do WCRM? As conversas ficam; as respostas sairão pelo número padrão.",
+        "removed": "Número removido",
+        "saved": "Salvo",
+        "failed": "Não foi possível salvar. Tente de novo.",
+        "add": "Adicionar outro número",
+        "addHelp": "Use os mesmos dados do primeiro número: ID do número, ID da conta do WhatsApp Business e um token de acesso permanente da Meta. O PIN é o da verificação em duas etapas do número.",
+        "phoneNumberId": "ID do número",
+        "wabaId": "ID da conta do WhatsApp Business",
+        "token": "Token de acesso",
+        "pin": "PIN de 6 dígitos",
+        "addSave": "Conectar número",
+        "cancel": "Cancelar",
+        "addedToast": "Número conectado",
+        "limitReached": "Seu plano permite {limit} número(s). Peça à TECHNO WORLD um upgrade para mais.",
+        "multiWaba": "Seus números estão em contas do WhatsApp Business diferentes. Os modelos são sincronizados da conta do número padrão — crie os mesmos modelos nas outras ou os envios desses números vão falhar."
       }
     },
     "sections": {
@@ -3093,7 +3124,8 @@
       "phoneCheckFailed": "Falha na verificação dos dados do número: {message}",
       "wabaNoApps": "O WABA não tem apps inscritos. Salve a configuração novamente para inscrevê-lo.",
       "wabaCheckFailed": "Falha na verificação da inscrição do WABA: {message}",
-      "noWabaId": "Nenhum WABA ID registrado — os webhooks não podem ser conectados sem ele. Adicione-o no formulário e salve novamente."
+      "noWabaId": "Nenhum WABA ID registrado — os webhooks não podem ser conectados sem ele. Adicione-o no formulário e salve novamente.",
+      "numberLimitReached": "Seu plano permite {limit} número(s) de WhatsApp. Remova um ou peça à TECHNO WORLD para melhorar seu plano."
     },
     "media": {
       "idRequired": "O ID da mídia é obrigatório",

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+vi.mock('@/lib/whatsapp/numbers', () => import('@/test-support/legacy-numbers-mock'))
 
 let storedConfig: Record<string, unknown> | null = null
 const getPhoneNumberHealth = vi.fn()
