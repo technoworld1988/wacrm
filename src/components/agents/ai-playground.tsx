@@ -12,6 +12,8 @@ interface Turn {
   content: string;
   /** assistant-only: the agent signalled a human handoff on this turn. */
   handoff?: boolean;
+  /** assistant-only: lead details the agent captured on this turn (not saved here). */
+  lead?: Record<string, string> | null;
 }
 
 export function AiPlayground({ onGoToSetup }: { onGoToSetup?: () => void }) {
@@ -40,6 +42,8 @@ export function AiPlayground({ onGoToSetup }: { onGoToSetup?: () => void }) {
         // Send only role+content — the server ignores anything else.
         body: JSON.stringify({
           messages: next.map((t) => ({ role: t.role, content: t.content })),
+          // Details captured earlier in this test chat, so the agent doesn't re-ask.
+          lead_known: Object.assign({}, ...turns.map((x) => x.lead ?? {})),
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -63,6 +67,8 @@ export function AiPlayground({ onGoToSetup }: { onGoToSetup?: () => void }) {
               ? data.reply
               : '',
           handoff: Boolean(data.handoff),
+          lead:
+            data.lead && typeof data.lead === 'object' ? (data.lead as Record<string, string>) : null,
         },
       ]);
     } catch {
@@ -154,6 +160,20 @@ export function AiPlayground({ onGoToSetup }: { onGoToSetup?: () => void }) {
                 >
                   <UserCircle2 className="h-3.5 w-3.5" />
                   {t('handoff')}
+                </p>
+              )}
+              {turn.role === 'assistant' && turn.lead && Object.keys(turn.lead).length > 0 && (
+                <p
+                  className={cn(
+                    'text-xs text-emerald-600',
+                    (turn.content || turn.handoff) && 'mt-1.5 border-t border-border/50 pt-1.5',
+                  )}
+                >
+                  {t('leadCaptured', {
+                    details: Object.entries(turn.lead)
+                      .map(([k, v]) => `${k}: ${v}`)
+                      .join(' · '),
+                  })}
                 </p>
               )}
             </div>

@@ -11,6 +11,8 @@ const h = vi.hoisted(() => ({
   engineSendText: vi.fn(),
   loadAccountMetaCredentials: vi.fn(),
   sendTypingIndicator: vi.fn(),
+  loadKnownLead: vi.fn(),
+  saveCapturedLead: vi.fn(),
   state: {
     conv: null as Record<string, unknown> | null,
     autoResponders: [] as { id: string }[],
@@ -26,6 +28,7 @@ vi.mock('./config', () => ({ loadAiConfig: h.loadAiConfig }))
 vi.mock('./context', () => ({ buildConversationContext: h.buildConversationContext }))
 vi.mock('./knowledge', () => ({ retrieveKnowledge: h.retrieveKnowledge }))
 vi.mock('./generate', () => ({ generateReply: h.generateReply }))
+vi.mock('./save-lead', () => ({ loadKnownLead: h.loadKnownLead, saveCapturedLead: h.saveCapturedLead }))
 vi.mock('@/lib/flows/meta-send', () => ({
   engineSendText: h.engineSendText,
   loadAccountMetaCredentials: h.loadAccountMetaCredentials,
@@ -135,6 +138,8 @@ beforeEach(() => {
     accessToken: 'tok',
   })
   h.sendTypingIndicator.mockResolvedValue(undefined)
+  h.loadKnownLead.mockReset().mockResolvedValue({})
+  h.saveCapturedLead.mockReset().mockResolvedValue({ dealId: null })
 })
 
 describe('dispatchInboundToAiReply — eligibility gates', () => {
@@ -349,5 +354,47 @@ describe('dispatchInboundToAiReply — handoff', () => {
     expect(pause?.isNull).toEqual([])
     expect(assign?.payload).toEqual({ assigned_agent_id: 'agent-7' })
     expect(assign?.isNull).toEqual(['assigned_agent_id'])
+  })
+})
+
+describe('dispatchInboundToAiReply — lead capture', () => {
+  const lc = { enabled: true, fields: ['Name', 'Budget'], pipelineId: 'p1', stageId: 's1' }
+
+  it('tells the model what is known and saves what the customer stated', async () => {
+    h.loadAiConfig.mockResolvedValue(aiConfig({ leadCapture: lc }))
+    h.loadKnownLead.mockResolvedValue({ Name: 'Priya' })
+    h.generateReply.mockResolvedValue({ text: 'Thanks!', handoff: false, lead: { Budget: '48 lakh' } })
+    await dispatchInboundToAiReply(ARGS)
+    const systemPrompt = h.generateReply.mock.calls[0][0].systemPrompt as string
+    expect(systemPrompt).toContain('Already known (do not ask again): Name: Priya')
+    expect(h.saveCapturedLead).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ contactId: 'contact-1', conversationId: 'conv-1', lead: { Budget: '48 lakh' }, settings: lc }),
+    )
+    expect(h.engineSendText).toHaveBeenCalledWith(expect.objectContaining({ text: 'Thanks!' }))
+  })
+
+  it('saves on a handoff turn too, so the human sees the details', async () => {
+    h.loadAiConfig.mockResolvedValue(aiConfig({ leadCapture: lc }))
+    h.generateReply.mockResolvedValue({ text: '', handoff: true, lead: { Name: 'Amit' } })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.saveCapturedLead).toHaveBeenCalled()
+    expect(h.engineSendText).not.toHaveBeenCalled()
+  })
+
+  it('a failed save never blocks the reply', async () => {
+    h.loadAiConfig.mockResolvedValue(aiConfig({ leadCapture: lc }))
+    h.generateReply.mockResolvedValue({ text: 'Ok', handoff: false, lead: { Name: 'A' } })
+    h.saveCapturedLead.mockRejectedValue(new Error('db down'))
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.engineSendText).toHaveBeenCalledWith(expect.objectContaining({ text: 'Ok' }))
+  })
+
+  it('does nothing extra when lead capture is off', async () => {
+    h.generateReply.mockResolvedValue({ text: 'Hi', handoff: false, lead: null })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.loadKnownLead).not.toHaveBeenCalled()
+    expect(h.saveCapturedLead).not.toHaveBeenCalled()
+    expect(h.generateReply.mock.calls[0][0].systemPrompt).not.toContain('Lead details:')
   })
 })

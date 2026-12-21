@@ -6,6 +6,7 @@ import {
   type GenerateResult,
 } from './types'
 import { HANDOFF_SENTINEL, aiRequestTimeoutMs } from './defaults'
+import { extractLead } from './lead-capture'
 import { generateOpenAi } from './providers/openai'
 import { generateOpenAiCompatible } from './providers/openai-compatible'
 import { generateAnthropic } from './providers/anthropic'
@@ -53,7 +54,11 @@ export async function generateReply(args: GenerateArgs): Promise<GenerateResult>
       })
   }
 
-  return parseGeneration(result.text, result.usage)
+  return parseGeneration(
+    result.text,
+    result.usage,
+    config.leadCapture?.enabled ? config.leadCapture.fields : null,
+  )
 }
 
 /**
@@ -66,8 +71,13 @@ export async function generateReply(args: GenerateArgs): Promise<GenerateResult>
 export function parseGeneration(
   raw: string,
   usage: AiUsage | null = null,
+  /** Lead fields when lead capture is on; null = off. */
+  leadFields: string[] | null = null,
 ): GenerateResult {
-  const handoff = raw.includes(HANDOFF_SENTINEL)
-  const text = raw.split(HANDOFF_SENTINEL).join('').trim()
-  return { text, handoff, usage }
+  // Always strip lead markers — even with capture off, a model must
+  // never leak one to the customer.
+  const { text: withoutLead, lead } = extractLead(raw, leadFields ?? [])
+  const handoff = withoutLead.includes(HANDOFF_SENTINEL)
+  const text = withoutLead.split(HANDOFF_SENTINEL).join('').trim()
+  return leadFields ? { text, handoff, usage, lead } : { text, handoff, usage }
 }

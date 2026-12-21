@@ -31,6 +31,18 @@ export interface AiConfig {
    *  knowledge base is embedded and semantic retrieval turns on; when
    *  null, retrieval falls back to lexical full-text search. */
   embeddingsApiKey: string | null
+  /** AI lead capture (migration 075). Optional so older callers and
+   *  test fixtures without it behave as "off". */
+  leadCapture?: LeadCaptureSettings
+}
+
+export interface LeadCaptureSettings {
+  enabled: boolean
+  /** Details the AI should collect, e.g. ["Name", "Budget", "Requirement"]. */
+  fields: string[]
+  /** Where captured leads land as deals; both null = no deal. */
+  pipelineId: string | null
+  stageId: string | null
 }
 
 /** A single conversation turn in the shape both providers accept. */
@@ -64,6 +76,9 @@ export interface GenerateResult {
   handoff: boolean
   /** Provider token usage for this call, or null when unavailable. */
   usage: AiUsage | null
+  /** Lead details the model reported in a [[LEAD …]] marker (stripped
+   *  from `text`); null when none or lead capture is off. */
+  lead?: Record<string, string> | null
 }
 
 /**

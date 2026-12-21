@@ -1,4 +1,5 @@
 import type { AiProvider } from './types'
+import { buildLeadInstruction } from './lead-capture'
 
 // ============================================================
 // Tunables + prompt scaffold for the AI reply assistant.
@@ -58,8 +59,10 @@ export function buildSystemPrompt(args: {
   mode: 'draft' | 'auto_reply'
   /** Knowledge-base excerpts retrieved for the current question. */
   knowledge?: string[]
+  /** AI lead capture (auto-reply only): what to collect + what's known. */
+  leadCapture?: { fields: string[]; known: Record<string, string> } | null
 }): string {
-  const { userPrompt, mode, knowledge } = args
+  const { userPrompt, mode, knowledge, leadCapture } = args
   const parts: string[] = [
     'You are a customer-messaging assistant for a business that uses a WhatsApp CRM. ' +
       'You are shown the recent WhatsApp conversation between the business (assistant) and a customer (user). ' +
@@ -74,6 +77,10 @@ export function buildSystemPrompt(args: {
     parts.push(
       `You are replying automatically with no human in the loop. If you cannot confidently and safely help — the customer explicitly asks for a human, is upset or complaining, or the request needs information you do not have — reply with exactly ${HANDOFF_SENTINEL} and nothing else. A human agent will then take over. Prefer handing off over guessing.`,
     )
+  }
+
+  if (mode === 'auto_reply' && leadCapture && leadCapture.fields.length > 0) {
+    parts.push(buildLeadInstruction(leadCapture.fields, leadCapture.known))
   }
 
   if (userPrompt && userPrompt.trim()) {

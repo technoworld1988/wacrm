@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import type { AiConfig } from './types'
+import { cleanLeadFields } from './lead-capture'
 
 interface AiConfigRow {
   provider: 'openai' | 'anthropic' | 'openai_compatible'
@@ -13,10 +14,14 @@ interface AiConfigRow {
   auto_reply_max_per_conversation: number
   handoff_agent_id: string | null
   embeddings_api_key: string | null
+  lead_capture_enabled?: boolean | null
+  lead_fields?: unknown
+  lead_pipeline_id?: string | null
+  lead_stage_id?: string | null
 }
 
 const CONFIG_COLUMNS =
-  'provider, model, base_url, api_key, system_prompt, is_active, auto_reply_enabled, auto_reply_max_per_conversation, handoff_agent_id, embeddings_api_key'
+  'provider, model, base_url, api_key, system_prompt, is_active, auto_reply_enabled, auto_reply_max_per_conversation, handoff_agent_id, embeddings_api_key, lead_capture_enabled, lead_fields, lead_pipeline_id, lead_stage_id'
 
 /**
  * Load and decrypt the account's AI config for *use* (draft or
@@ -81,6 +86,12 @@ export async function loadAiConfig(
     autoReplyMaxPerConversation: row.auto_reply_max_per_conversation,
     handoffAgentId: row.handoff_agent_id,
     embeddingsApiKey,
+    leadCapture: {
+      enabled: row.lead_capture_enabled === true,
+      fields: cleanLeadFields(row.lead_fields),
+      pipelineId: row.lead_pipeline_id ?? null,
+      stageId: row.lead_stage_id ?? null,
+    },
   }
 }
 

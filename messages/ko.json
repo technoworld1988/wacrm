@@ -2637,7 +2637,8 @@
       "placeholder": "고객 메시지를 입력하세요…",
       "notConfigured": "아직 에이전트가 설정되지 않았습니다 — 먼저 설정을 완료하세요.",
       "noReply": "답변을 받을 수 없습니다.",
-      "unreachable": "에이전트에 연결할 수 없습니다."
+      "unreachable": "에이전트에 연결할 수 없습니다.",
+      "leadCaptured": "리드 정보: {details}"
     },
     "usage": {
       "title": "토큰 사용량",
@@ -2659,6 +2660,24 @@
       "allowanceTests": "Test chat messages this month",
       "allowanceUnlimited": "unlimited",
       "allowanceHint": "Replies include automatic replies and drafts. Test chat has its own allowance, so testing never uses your replies. Both reset on the 1st of every month."
+    },
+    "leadCapture": {
+      "title": "리드 정보 수집",
+      "needsAi": "먼저 위에서 AI 어시스턴트를 설정하세요.",
+      "desc": "AI가 대화하면서 이 정보를 물어보고, 연락처에 저장하고, 리드를 영업 보드에 올립니다.",
+      "enable": "자동 답장 중 리드 정보 수집",
+      "fields": "수집할 정보",
+      "removeField": "{field} 삭제",
+      "fieldPlaceholder": "예: 지역, 입주일",
+      "addField": "추가",
+      "fieldsHint": "Name과 Email은 연락처 자체에 저장되고, 나머지는 사용자 지정 필드로 저장됩니다. Budget(또는 Price) 항목은 거래 금액도 됩니다.",
+      "pipeline": "리드를 올릴 영업 보드",
+      "noPipeline": "거래 만들지 않음",
+      "stage": "단계",
+      "howItWorks": "AI는 먼저 고객의 질문에 답하고 메시지마다 최대 한 가지 정보만 묻습니다. 이미 아는 것은 다시 묻지 않고, 직접 입력한 이름은 바꾸지 않습니다. 팁: 위에서 대화당 최대 AI 답장 수를 늘리세요.",
+      "save": "저장",
+      "saved": "저장됨",
+      "failed": "저장하지 못했습니다. 다시 시도하세요."
     }
   },
   "Interactive": {

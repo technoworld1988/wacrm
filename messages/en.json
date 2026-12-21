@@ -2637,7 +2637,8 @@
       "placeholder": "Type a customer message…",
       "notConfigured": "No agent configured yet — finish Setup first.",
       "noReply": "Couldn't get a reply.",
-      "unreachable": "Couldn't reach the agent."
+      "unreachable": "Couldn't reach the agent.",
+      "leadCaptured": "Lead details: {details}"
     },
     "usage": {
       "title": "Token usage",
@@ -2659,6 +2660,24 @@
       "allowanceTests": "Test chat messages this month",
       "allowanceUnlimited": "unlimited",
       "allowanceHint": "Replies include automatic replies and drafts. Test chat has its own allowance, so testing never uses your replies. Both reset on the 1st of every month."
+    },
+    "leadCapture": {
+      "title": "Collect lead details",
+      "needsAi": "Set up the AI assistant above first.",
+      "desc": "While it chats, the AI asks for these details, saves them on the contact and puts the lead on your sales board.",
+      "enable": "Collect lead details while auto-replying",
+      "fields": "Details to collect",
+      "removeField": "Remove {field}",
+      "fieldPlaceholder": "e.g. Area, Move-in date",
+      "addField": "Add",
+      "fieldsHint": "Name and Email go on the contact itself; everything else is saved as a custom field. A detail called Budget (or Price) also becomes the deal value — \"48 lakh\" is read as ₹48,00,000.",
+      "pipeline": "Put the lead on this sales board",
+      "noPipeline": "Don't create a deal",
+      "stage": "Stage",
+      "howItWorks": "The AI answers the customer's question first and asks for at most one missing detail per message. It never asks again for something already known, and never overwrites a name you typed in. Tip: raise \"Max auto-replies per conversation\" above so it has room to collect everything.",
+      "save": "Save",
+      "saved": "Saved",
+      "failed": "Could not save. Try again."
     }
   },
   "Interactive": {

@@ -94,13 +94,24 @@ export async function POST(request: Request) {
       config,
       latestUserMessage(messages),
     )
+    // AI lead capture: the client sends what earlier test turns captured
+    // so the agent doesn't re-ask. Nothing is saved from the playground.
+    const lc = config.leadCapture?.enabled ? config.leadCapture : null
+    const known: Record<string, string> = {}
+    if (lc && body?.lead_known && typeof body.lead_known === 'object') {
+      for (const f of lc.fields) {
+        const v = (body.lead_known as Record<string, unknown>)[f]
+        if (typeof v === 'string' && v.trim()) known[f] = v.trim().slice(0, 200)
+      }
+    }
     const systemPrompt = buildSystemPrompt({
       userPrompt: config.systemPrompt,
       mode: 'auto_reply',
       knowledge,
+      leadCapture: lc ? { fields: lc.fields, known } : null,
     })
 
-    const { text, handoff, usage } = await generateReply({ config, systemPrompt, messages })
+    const { text, handoff, usage, lead } = await generateReply({ config, systemPrompt, messages })
     void logAiUsage(admin, {
       accountId,
       conversationId: null,
@@ -109,7 +120,7 @@ export async function POST(request: Request) {
       model: config.model,
       usage,
     })
-    return NextResponse.json({ reply: text, handoff })
+    return NextResponse.json({ reply: text, handoff, lead: lead ?? null })
   } catch (err) {
     if (err instanceof AiError) {
       return NextResponse.json(

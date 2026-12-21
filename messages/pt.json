@@ -2637,7 +2637,8 @@
       "placeholder": "Digite uma mensagem de cliente…",
       "notConfigured": "Nenhum agente configurado ainda — conclua a Configuração primeiro.",
       "noReply": "Não foi possível obter uma resposta.",
-      "unreachable": "Não foi possível conectar ao agente."
+      "unreachable": "Não foi possível conectar ao agente.",
+      "leadCaptured": "Dados do lead: {details}"
     },
     "usage": {
       "title": "Uso de tokens",
@@ -2659,6 +2660,24 @@
       "allowanceTests": "Test chat messages this month",
       "allowanceUnlimited": "unlimited",
       "allowanceHint": "Replies include automatic replies and drafts. Test chat has its own allowance, so testing never uses your replies. Both reset on the 1st of every month."
+    },
+    "leadCapture": {
+      "title": "Coletar dados do lead",
+      "needsAi": "Configure primeiro o assistente de IA acima.",
+      "desc": "Enquanto conversa, a IA pede estes dados, salva no contato e coloca o lead no seu quadro de vendas.",
+      "enable": "Coletar dados enquanto responde automaticamente",
+      "fields": "Dados a coletar",
+      "removeField": "Remover {field}",
+      "fieldPlaceholder": "ex.: Bairro, Data da mudança",
+      "addField": "Adicionar",
+      "fieldsHint": "Name e Email vão para o próprio contato; o resto é salvo como campo personalizado. Um dado chamado Budget (ou Price) também vira o valor do negócio.",
+      "pipeline": "Colocar o lead neste quadro de vendas",
+      "noPipeline": "Não criar negócio",
+      "stage": "Etapa",
+      "howItWorks": "A IA responde primeiro à pergunta do cliente e pede no máximo um dado por mensagem. Nunca pede de novo o que já sabe nem altera um nome que você digitou. Dica: aumente acima o máximo de respostas da IA por conversa.",
+      "save": "Salvar",
+      "saved": "Salvo",
+      "failed": "Não foi possível salvar. Tente de novo."
     }
   },
   "Interactive": {

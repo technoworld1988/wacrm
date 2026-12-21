@@ -1,3 +1,4 @@
+import { loadKnownLead, saveCapturedLead } from './save-lead'
 import { supabaseAdmin } from './admin-client'
 import { loadAiConfig } from './config'
 import { buildConversationContext } from './context'
@@ -136,17 +137,37 @@ export async function dispatchInboundToAiReply(
       latestUserMessage(messages),
     )
 
+    // AI lead capture (075): tell the model what's still missing.
+    const lc = config.leadCapture?.enabled ? config.leadCapture : null
+    const known = lc
+      ? await loadKnownLead(db, accountId, contactId, lc.fields).catch(() => ({}))
+      : {}
+
     const systemPrompt = buildSystemPrompt({
       userPrompt: config.systemPrompt,
       mode: 'auto_reply',
       knowledge,
+      leadCapture: lc ? { fields: lc.fields, known } : null,
     })
 
-    const { text, handoff, usage } = await generateReply({
+    const { text, handoff, usage, lead } = await generateReply({
       config,
       systemPrompt,
       messages,
     })
+
+    // Save what the customer told us — even on a handoff turn, so the
+    // human who takes over sees it. Never blocks the reply.
+    if (lc && lead && Object.keys(lead).length > 0) {
+      await saveCapturedLead(db, {
+        accountId,
+        contactId,
+        conversationId,
+        userId: configOwnerUserId,
+        lead,
+        settings: lc,
+      }).catch((err) => console.warn('[ai auto-reply] lead save failed:', err instanceof Error ? err.message : err))
+    }
 
     // Record token spend on the account's BYO key. Fire-and-forget so it
     // never adds latency to the customer-facing send: `logAiUsage`
