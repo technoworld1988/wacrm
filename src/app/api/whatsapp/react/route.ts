@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireRole, toErrorResponse } from '@/lib/auth/account';
 import { sendReactionMessage } from '@/lib/whatsapp/meta-api';
+import { pickAccountNumber } from '@/lib/whatsapp/numbers';
 import { decrypt } from '@/lib/whatsapp/encryption';
 import { resolveContactSendTarget } from '@/lib/whatsapp/wa-identity';
 import {
@@ -99,13 +100,12 @@ export async function POST(request: Request) {
     }
 
     // WhatsApp config + access token. Account-scoped post-multi-user.
-    const { data: config, error: configError } = await supabase
-      .from('whatsapp_config')
-      .select('phone_number_id, access_token')
-      .eq('account_id', accountId)
-      .single();
+    // The number this chat runs on (multi-number, migration 073).
+    const config = await pickAccountNumber(supabase, accountId, {
+      conversationId: targetMessage.conversation_id,
+    }).catch(() => null);
 
-    if (configError || !config) {
+    if (!config) {
       return NextResponse.json(
         { error: t('common.whatsappNotConfiguredDot') },
         { status: 400 },

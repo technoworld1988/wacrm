@@ -18,6 +18,7 @@
 // them to the WhatsApp config owner — a stable account-level default.
 // ============================================================
 
+import { pickAccountNumber } from '@/lib/whatsapp/numbers';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { findExistingContact, isUniqueViolation } from '@/lib/contacts/dedupe';
@@ -59,11 +60,7 @@ export async function resolveConversationByPhone(
 
   // Fail fast (and create nothing) when the account has no WhatsApp
   // connected — the same error the send would raise anyway.
-  const { data: config } = await db
-    .from('whatsapp_config')
-    .select('id')
-    .eq('account_id', accountId)
-    .maybeSingle();
+  const config = await pickAccountNumber(db, accountId, { columns: 'id' }).catch(() => null);
   if (!config) {
     throw new SendMessageError(
       'whatsapp_not_configured',

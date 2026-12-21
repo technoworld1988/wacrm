@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const ACCOUNT_COLS =
-  "id, name, status, plan, plan_ends_at, business_phone, white_label, brand_name, brand_logo_url, brand_primary, brand_accent, brand_domain, created_at, limit_users, limit_contacts, limit_ai_replies, ai_test_allowance, discount_id";
+  "id, name, status, plan, plan_ends_at, business_phone, white_label, brand_name, brand_logo_url, brand_primary, brand_accent, brand_domain, created_at, limit_users, limit_numbers, limit_contacts, limit_ai_replies, ai_test_allowance, discount_id";
 
 /** Non-negative integer, null (= unlimited), or undefined when invalid. */
 function limitValue(v: unknown, min: number): number | null | undefined {
@@ -48,7 +48,7 @@ export async function GET(
         .select("user_id, full_name, email, account_role")
         .eq("account_id", id),
       db.from("platform_client_notes").select("note").eq("account_id", id).maybeSingle(),
-      db.from("whatsapp_config").select("status").eq("account_id", id).maybeSingle(),
+      db.from("whatsapp_config").select("status").eq("account_id", id),
       db
         .from("platform_admin_activity")
         .select("id, action, details, created_at")
@@ -89,10 +89,11 @@ export async function GET(
         createdAt: a.created_at,
         bucket: clientBucket({ status: a.status, plan_ends_at: a.plan_ends_at }),
         isMine: mineRes.data?.account_id === a.id,
-        whatsappConnected: waRes.data?.status === "connected",
+        whatsappConnected: (waRes.data ?? []).some((w) => w.status === "connected"),
         note: noteRes.data?.note ?? "",
         usage: {
           users: { used: (membersRes.data ?? []).length, limit: a.limit_users },
+          numbers: { used: (waRes.data ?? []).length, limit: a.limit_numbers ?? null },
           contacts: { used: contactsRes.count ?? 0, limit: a.limit_contacts },
           aiReplies: allowance?.replies ?? { used: 0, limit: a.limit_ai_replies },
           aiTests: allowance?.tests ?? { used: 0, limit: a.ai_test_allowance },
@@ -259,7 +260,10 @@ export async function PATCH(
       const contacts = limitValue(body?.contacts, 0);
       const aiReplies = limitValue(body?.aiReplies, 0);
       const aiTests = limitValue(body?.aiTests, 0);
-      if ([users, contacts, aiReplies, aiTests].some((v) => v === undefined)) {
+      // Older admin screens don't send `numbers`; leave it unchanged then.
+      const hasNumbers = body !== null && typeof body === "object" && "numbers" in body;
+      const numbers = hasNumbers ? limitValue(body?.numbers, 1) : null;
+      if ([users, contacts, aiReplies, aiTests, numbers].some((v) => v === undefined)) {
         return bad("Limits must be whole numbers (leave empty for unlimited).");
       }
       const { error } = await db
@@ -269,10 +273,11 @@ export async function PATCH(
           limit_contacts: contacts,
           limit_ai_replies: aiReplies,
           ai_test_allowance: aiTests,
+          ...(hasNumbers ? { limit_numbers: numbers } : {}),
         })
         .eq("id", id);
       if (error) throw error;
-      await log("limits_updated", { users, contacts, aiReplies, aiTests });
+      await log("limits_updated", { users, contacts, aiReplies, aiTests, ...(hasNumbers ? { numbers } : {}) });
       return NextResponse.json({ ok: true });
     }
 

@@ -6,6 +6,7 @@ import {
   requireRole,
   toErrorResponse,
 } from '@/lib/auth/account'
+import { pickAccountNumber } from '@/lib/whatsapp/numbers'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import {
   FREE_SERVICE_PER_NUMBER,
@@ -50,11 +51,10 @@ export async function GET() {
       return NextResponse.json(payload(sampleMetaCost(), 1, true))
     }
 
-    const { data: cfg } = await db
-      .from('whatsapp_config')
-      .select('waba_id, access_token, status')
-      .eq('account_id', accountId)
-      .maybeSingle()
+    // Charges are per WhatsApp Business Account; use the default number's.
+    const cfg = await pickAccountNumber(db, accountId, {
+      columns: 'id, waba_id, access_token, status, is_default, created_at',
+    }).catch(() => null)
     if (!cfg?.waba_id || !cfg.access_token) {
       return NextResponse.json({ available: false, reason: 'not_connected' })
     }

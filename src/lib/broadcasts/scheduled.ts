@@ -46,6 +46,7 @@ export interface ScheduledBroadcastRow {
   template_variables: Record<string, VariableMapping> | null
   audience_filter: (StoredAudience & { schedule?: ScheduleMeta }) | null
   scheduled_at: string
+  whatsapp_config_id?: string | null
 }
 
 /** Next occurrence after `now` for a repeating row (skips any missed ones). */
@@ -71,6 +72,7 @@ async function scheduleNext(db: SupabaseClient, row: ScheduledBroadcastRow, now:
     template_language: row.template_language,
     template_variables: row.template_variables,
     audience_filter: row.audience_filter,
+    whatsapp_config_id: row.whatsapp_config_id ?? null,
     scheduled_at: next.toISOString(),
     status: 'scheduled',
     total_recipients: 0,
@@ -148,7 +150,7 @@ export async function processScheduledBroadcasts(now: Date = new Date()): Promis
   // 1) Start any schedule whose time has come.
   const { data: due } = await db
     .from('broadcasts')
-    .select('id, account_id, user_id, name, template_name, template_language, template_variables, audience_filter, scheduled_at')
+    .select('id, account_id, user_id, name, template_name, template_language, template_variables, audience_filter, scheduled_at, whatsapp_config_id')
     .eq('status', 'scheduled')
     .lte('scheduled_at', now.toISOString())
     .order('scheduled_at', { ascending: true })

@@ -1,3 +1,4 @@
+import { pickAccountNumber } from '@/lib/whatsapp/numbers'
 import { NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import {
@@ -188,12 +189,9 @@ export async function POST(request: Request) {
       metaTemplateId = `dry-run-${crypto.randomUUID()}`
       metaStatus = 'PENDING'
     } else {
-      const { data: config, error: configError } = await supabase
-        .from('whatsapp_config')
-        .select('*')
-        .eq('account_id', accountId)
-        .single()
-      if (configError || !config) {
+      // Templates live on a WhatsApp Business Account: use the default number's.
+      const config = await pickAccountNumber(supabase, accountId).catch(() => null)
+      if (!config) {
         return NextResponse.json(
           {
             error:

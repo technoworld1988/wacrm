@@ -419,7 +419,8 @@
       "assigneeNoLongerMember": "Ese compañero ya no es miembro de esta cuenta",
       "networkError": "error de red",
       "documentFallback": "Documento",
-      "you": "Tú"
+      "you": "Tú",
+      "viaNumber": "vía {name}"
     },
     "sessionTimer": {
       "expired": "Expirada",
@@ -1009,7 +1010,9 @@
       "broadcastFailed": "Falló la difusión",
       "toastSendTakenOver": "Otro envío tomó el control de esta difusión, así que esta pestaña dejó de enviar. Abre la difusión para seguir su progreso.",
       "toastSendInterrupted": "El envío se detuvo porque se perdió la conexión con el servidor. Abre la difusión y usa Reanudar envío para enviar a los destinatarios restantes. El botón aparece en un máximo de 5 minutos.",
-      "toastScheduled": "Difusión programada"
+      "toastScheduled": "Difusión programada",
+      "sendFrom": "Enviar desde",
+      "sendFromHint": "Qué número de WhatsApp envía esta difusión. Las respuestas llegan a ese número."
     },
     "wizard": {
       "next": "Siguiente",
@@ -2059,6 +2062,34 @@
         "currencyWrong": "Esta cuenta de WhatsApp se factura en {currency}. Meta exige que las cuentas facturadas en India paguen en INR desde el 1 de enero de 2027, o los mensajes dejarán de entregarse. Cámbiala a INR en Meta Business Manager → Facturación.",
         "currencyUnknown": "Al añadir el método de pago, elige INR como moneda. Meta exige que las cuentas facturadas en India paguen en INR desde el 1 de enero de 2027.",
         "popupBlocked": "Se bloqueó la ventana de Facebook. Permite las ventanas emergentes para este sitio (icono a la derecha de la barra de direcciones) e inténtalo de nuevo."
+      },
+      "numbers": {
+        "title": "Tus números de WhatsApp",
+        "used": "{used} de {limit} números en tu plan",
+        "usedUnlimited": "{used} números conectados",
+        "howItWorks": "Cada chat responde desde el número al que escribió el cliente. Los chats nuevos, difusiones y plantillas usan el número predeterminado. Los ajustes de abajo son del número predeterminado.",
+        "default": "Predeterminado",
+        "connected": "Conectado",
+        "notConnected": "No conectado",
+        "label": "Nombre",
+        "labelPlaceholder": "p. ej. Ventas, Sucursal centro",
+        "makeDefault": "Hacer predeterminado",
+        "remove": "Quitar",
+        "removeConfirm": "¿Quitar {number} de WCRM? Sus chats se conservan; las respuestas saldrán del número predeterminado.",
+        "removed": "Número quitado",
+        "saved": "Guardado",
+        "failed": "No se pudo guardar. Inténtalo de nuevo.",
+        "add": "Añadir otro número",
+        "addHelp": "Usa los mismos datos que para tu primer número: ID del número, ID de la cuenta de WhatsApp Business y un token de acceso permanente de Meta. El PIN es el de verificación en dos pasos del número.",
+        "phoneNumberId": "ID del número",
+        "wabaId": "ID de la cuenta de WhatsApp Business",
+        "token": "Token de acceso",
+        "pin": "PIN de 6 dígitos",
+        "addSave": "Conectar número",
+        "cancel": "Cancelar",
+        "addedToast": "Número conectado",
+        "limitReached": "Tu plan permite {limit} número(s). Pide a TECHNO WORLD una mejora para más.",
+        "multiWaba": "Tus números están en cuentas de WhatsApp Business distintas. Las plantillas se sincronizan desde la cuenta del número predeterminado: crea las mismas plantillas en las otras o los envíos desde esos números fallarán."
       }
     },
     "sections": {
@@ -3105,7 +3136,8 @@
       "phoneCheckFailed": "Falló la verificación de los datos del número: {message}",
       "wabaNoApps": "La WABA no tiene apps suscritas. Vuelve a guardar la configuración para suscribirla.",
       "wabaCheckFailed": "Falló la verificación de la suscripción de la WABA: {message}",
-      "noWabaId": "No hay ningún WABA ID registrado; los webhooks no se pueden conectar sin él. Agrégalo en el formulario y vuelve a guardar."
+      "noWabaId": "No hay ningún WABA ID registrado; los webhooks no se pueden conectar sin él. Agrégalo en el formulario y vuelve a guardar.",
+      "numberLimitReached": "Tu plan permite {limit} número(s) de WhatsApp. Quita uno o pide a TECHNO WORLD que mejore tu plan."
     },
     "media": {
       "idRequired": "El ID del archivo multimedia es obligatorio",

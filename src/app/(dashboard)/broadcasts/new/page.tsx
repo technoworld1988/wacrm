@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { numberName } from '@/lib/whatsapp/numbers';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -46,6 +47,19 @@ export default function NewBroadcastPage() {
   >({});
   const [headerMediaUrl, setHeaderMediaUrl] = useState('');
   const [name, setName] = useState('');
+  // Several WhatsApp numbers (073): which one sends this broadcast.
+  const [numbers, setNumbers] = useState<{ id: string; label: string | null; display_phone_number: string | null; phone_number_id: string; is_default: boolean | null }[]>([]);
+  const [fromNumber, setFromNumber] = useState<string>('');
+  useEffect(() => {
+    void fetch('/api/whatsapp/numbers')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        const list = (j?.numbers ?? []) as typeof numbers;
+        setNumbers(list);
+        setFromNumber(list.find((n) => n.is_default)?.id ?? list[0]?.id ?? '');
+      })
+      .catch(() => undefined);
+  }, []);
 
   async function handleSend() {
     if (!template) return;
@@ -63,6 +77,7 @@ export default function NewBroadcastPage() {
         },
         variables,
         headerMediaUrl,
+        whatsappConfigId: fromNumber || null,
       });
       if (interruption === 'lease_lost') toast.warning(t('toastSendTakenOver'));
       if (interruption === 'lease_error') toast.error(t('toastSendInterrupted'));
@@ -92,6 +107,7 @@ export default function NewBroadcastPage() {
           },
           variables,
           headerMediaUrl,
+          whatsappConfigId: fromNumber || null,
         },
         when,
         repeat,
@@ -246,6 +262,27 @@ export default function NewBroadcastPage() {
               onNext={() => setCurrentStep(3)}
               onBack={() => setCurrentStep(1)}
             />
+          )}
+          {currentStep === 3 && template && numbers.length > 1 && (
+            <div className="mb-4 space-y-1.5">
+              <label htmlFor="broadcast-from" className="text-sm font-medium text-foreground">
+                {t('sendFrom')}
+              </label>
+              <select
+                id="broadcast-from"
+                value={fromNumber}
+                onChange={(e) => setFromNumber(e.target.value)}
+                className="h-9 w-full max-w-sm rounded-md border border-border bg-muted px-2 text-sm text-foreground"
+              >
+                {numbers.map((n) => (
+                  <option key={n.id} value={n.id}>
+                    {numberName(n)}
+                    {n.label && n.display_phone_number ? ` (${n.display_phone_number})` : ''}
+                  </option>
+                ))}
+              </select>
+              <p className="text-xs text-muted-foreground">{t('sendFromHint')}</p>
+            </div>
           )}
           {currentStep === 3 && template && (
             <Step4ScheduleSend

@@ -419,7 +419,8 @@
       "assigneeNoLongerMember": "वह साथी अब इस अकाउंट का सदस्य नहीं है",
       "networkError": "नेटवर्क एरर",
       "documentFallback": "डॉक्यूमेंट",
-      "you": "आप"
+      "you": "आप",
+      "viaNumber": "{name} से"
     },
     "sessionTimer": {
       "expired": "समय खत्म",
@@ -1009,7 +1010,9 @@
       "broadcastFailed": "ब्रॉडकास्ट फ़ेल हुआ",
       "toastSendTakenOver": "किसी दूसरी डिलीवरी ने यह ब्रॉडकास्ट संभाल लिया, इसलिए इस टैब ने भेजना रोक दिया। प्रगति देखने के लिए ब्रॉडकास्ट खोलें।",
       "toastSendInterrupted": "सर्वर से कनेक्शन टूटने के कारण भेजना रुक गया। बाकी प्राप्तकर्ताओं तक पहुंचने के लिए ब्रॉडकास्ट खोलें और “भेजना फिर शुरू करें” चुनें। बटन 5 मिनट के अंदर दिखेगा।",
-      "toastScheduled": "ब्रॉडकास्ट शेड्यूल हो गया"
+      "toastScheduled": "ब्रॉडकास्ट शेड्यूल हो गया",
+      "sendFrom": "किस नंबर से भेजें",
+      "sendFromHint": "यह ब्रॉडकास्ट आपके किस WhatsApp नंबर से जाएगा। जवाब उसी नंबर पर आएँगे।"
     },
     "wizard": {
       "next": "आगे",
@@ -2059,6 +2062,34 @@
         "currencyWrong": "यह WhatsApp खाता {currency} में बिल होता है। Meta के नियम के अनुसार भारत में बिल होने वाले खातों को 1 जनवरी 2027 से INR में भुगतान करना होगा, वरना मैसेज डिलीवर होना बंद हो जाएँगे। Meta Business Manager → Billing में इसे INR पर बदलें।",
         "currencyUnknown": "पेमेंट मेथड जोड़ते समय मुद्रा INR चुनें। Meta के नियम के अनुसार भारत में बिल होने वाले खातों को 1 जनवरी 2027 से INR में भुगतान करना होगा।",
         "popupBlocked": "Facebook की विंडो ब्लॉक हो गई। इस साइट के लिए पॉप-अप की अनुमति दें (एड्रेस बार के दाईं ओर आइकन), फिर दोबारा कोशिश करें।"
+      },
+      "numbers": {
+        "title": "आपके WhatsApp नंबर",
+        "used": "आपके प्लान में {limit} में से {used} नंबर",
+        "usedUnlimited": "{used} नंबर जुड़े हैं",
+        "howItWorks": "हर चैट उसी नंबर से जवाब देती है जिस पर ग्राहक ने लिखा था। नई चैट, ब्रॉडकास्ट और टेम्पलेट डिफ़ॉल्ट नंबर से जाते हैं। नीचे की सेटिंग डिफ़ॉल्ट नंबर की है।",
+        "default": "डिफ़ॉल्ट",
+        "connected": "जुड़ा है",
+        "notConnected": "जुड़ा नहीं",
+        "label": "नाम",
+        "labelPlaceholder": "जैसे सेल्स, सॉल्ट लेक ब्रांच",
+        "makeDefault": "डिफ़ॉल्ट बनाएँ",
+        "remove": "हटाएँ",
+        "removeConfirm": "{number} को WCRM से हटाएँ? इसकी चैट रहेंगी; उनके जवाब डिफ़ॉल्ट नंबर से जाएँगे।",
+        "removed": "नंबर हटा दिया",
+        "saved": "सेव हो गया",
+        "failed": "सेव नहीं हुआ। फिर कोशिश करें।",
+        "add": "एक और नंबर जोड़ें",
+        "addHelp": "पहले नंबर जैसी ही जानकारी दें: Meta से Phone number ID, WhatsApp Business Account ID और स्थायी access token। PIN नंबर का two-step verification PIN है।",
+        "phoneNumberId": "Phone number ID",
+        "wabaId": "WhatsApp Business Account ID",
+        "token": "Access token",
+        "pin": "6 अंकों का PIN",
+        "addSave": "नंबर जोड़ें",
+        "cancel": "रद्द करें",
+        "addedToast": "नंबर जुड़ गया",
+        "limitReached": "आपके प्लान में {limit} नंबर की अनुमति है। ज़्यादा के लिए TECHNO WORLD से अपग्रेड करवाएँ।",
+        "multiWaba": "आपके नंबर अलग-अलग WhatsApp Business Account में हैं। टेम्पलेट डिफ़ॉल्ट नंबर के अकाउंट से सिंक होते हैं — दूसरे अकाउंट में भी वही टेम्पलेट बनाएँ, वरना उन नंबरों से भेजना फ़ेल होगा।"
       }
     },
     "sections": {
@@ -3105,7 +3136,8 @@
       "phoneCheckFailed": "Phone metadata check failed: {message}",
       "wabaNoApps": "WABA has no subscribed apps. Re-save the configuration to subscribe.",
       "wabaCheckFailed": "WABA subscription check failed: {message}",
-      "noWabaId": "No WABA ID on file — webhooks can't be wired without it. Add it in the form and re-save."
+      "noWabaId": "No WABA ID on file — webhooks can't be wired without it. Add it in the form and re-save.",
+      "numberLimitReached": "आपके प्लान में {limit} WhatsApp नंबर की अनुमति है। एक नंबर हटाएँ या प्लान अपग्रेड के लिए TECHNO WORLD से संपर्क करें।"
     },
     "media": {
       "idRequired": "Media ID is required",

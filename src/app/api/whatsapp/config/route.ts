@@ -1,3 +1,4 @@
+import { canAddNumber, listAccountNumbers, numberLimit, pickAccountNumber } from '@/lib/whatsapp/numbers'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
@@ -106,7 +107,7 @@ function metaFailure(err: unknown, step: MetaConnectStep, ctx: MetaErrorContext)
  *   { connected: false, reason: 'meta_api_error',   message: '...',
  *     meta: { code, subcode, fbtrace_id, step, field, message } }
  */
-export async function GET() {
+export async function GET(request?: Request) {
   try {
     const supabase = await createClient()
 
@@ -131,11 +132,16 @@ export async function GET() {
       )
     }
 
-    const { data: config, error: configError } = await supabase
-      .from('whatsapp_config')
-      .select('phone_number_id, waba_id, access_token, status')
-      .eq('account_id', accountId)
-      .maybeSingle()
+    // ?number=<whatsapp_config id> checks one of several numbers (073);
+    // default number otherwise.
+    const wanted = request ? new URL(request.url).searchParams.get('number') : null
+    let config: { phone_number_id: string; waba_id: string | null; access_token: string; status: string } | null = null
+    let configError: unknown = null
+    try {
+      config = await pickAccountNumber(supabase, accountId, { configId: wanted })
+    } catch (err) {
+      configError = err
+    }
 
     if (configError) {
       console.error('Error fetching whatsapp_config:', configError)
@@ -264,6 +270,13 @@ export async function POST(request: Request) {
 
     const body = await request.json()
     const { phone_number_id, waba_id, access_token, verify_token, pin } = body
+    // Several numbers (073): `add_number: true` connects another number;
+    // `whatsapp_config_id` edits that one; neither = the default number
+    // (the original one-number form keeps working unchanged).
+    const addNumber = body?.add_number === true
+    const editId = typeof body?.whatsapp_config_id === 'string' ? body.whatsapp_config_id : null
+    const label =
+      typeof body?.label === 'string' && body.label.trim() ? body.label.trim().slice(0, 40) : undefined
 
     if (!access_token || !phone_number_id) {
       return NextResponse.json(
@@ -389,11 +402,28 @@ export async function POST(request: Request) {
     // around), and we need the stored verify_token — the settings form
     // never shows it, so a save that leaves the field blank must keep it
     // rather than null it out.
-    const { data: existing } = await supabase
-      .from('whatsapp_config')
-      .select('id, registered_at, phone_number_id, verify_token')
-      .eq('account_id', accountId)
-      .maybeSingle()
+    const numbers = await listAccountNumbers(
+      supabase,
+      accountId,
+      'id, registered_at, phone_number_id, verify_token, is_default, created_at',
+    )
+    const existing = addNumber
+      ? (numbers.find((n) => n.phone_number_id === phone_number_id) ?? null)
+      : editId
+        ? (numbers.find((n) => n.id === editId) ?? null)
+        : (numbers[0] ?? null)
+    if (editId && !existing) {
+      return NextResponse.json({ error: t('whatsappConfig.updateFailed') }, { status: 404 })
+    }
+    if (!existing && numbers.length > 0) {
+      const limit = await numberLimit(supabaseAdmin(), accountId)
+      if (!canAddNumber(numbers.length, limit)) {
+        return NextResponse.json(
+          { error: t('whatsappConfig.numberLimitReached', { limit: limit ?? 0 }), code: 'number_limit_reached' },
+          { status: 402 }
+        )
+      }
+    }
 
     // Encrypt sensitive tokens before storing
     let encryptedAccessToken: string
@@ -402,7 +432,7 @@ export async function POST(request: Request) {
       encryptedAccessToken = encrypt(access_token)
       encryptedVerifyToken = resolveVerifyTokenForSave(
         verify_token,
-        existing?.verify_token ?? null
+        (existing?.verify_token as string | null | undefined) ?? null
       )
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Unknown encryption error'
@@ -427,7 +457,7 @@ export async function POST(request: Request) {
     // when the same number is already registered and no PIN was
     // supplied — re-registering an already-active number with a
     // stale PIN would actually fail and undo the active subscription.
-    let registeredAt: string | null = sameNumber ? existing.registered_at : null
+    let registeredAt: string | null = sameNumber ? ((existing?.registered_at as string | null) ?? null) : null
     let registrationError: string | null = null
     let registrationMeta: ReturnType<typeof metaErrorPayload> | null = null
     // True when registration was deliberately skipped because no PIN
@@ -506,6 +536,9 @@ export async function POST(request: Request) {
       registered_at: registrationError ? null : registeredAt,
       subscribed_apps_at: subscribedAppsAt ?? null,
       last_registration_error: registrationError,
+      display_phone_number:
+        (phoneInfo as { display_phone_number?: string } | null)?.display_phone_number ?? null,
+      ...(label !== undefined ? { label } : {}),
       updated_at: new Date().toISOString(),
     }
 
@@ -513,6 +546,7 @@ export async function POST(request: Request) {
       const { error: updateError } = await supabase
         .from('whatsapp_config')
         .update(baseRow)
+        .eq('id', existing.id)
         .eq('account_id', accountId)
 
       if (updateError) {
@@ -532,6 +566,8 @@ export async function POST(request: Request) {
         .insert({
           account_id: accountId,
           user_id: userId,
+          // The account's first number is its default.
+          is_default: numbers.length === 0,
           ...baseRow,
         })
 
@@ -586,14 +622,24 @@ export async function POST(request: Request) {
  * Used by the "Reset Configuration" button to recover from a corrupted
  * encrypted token (mismatched ENCRYPTION_KEY across environments).
  */
-export async function DELETE() {
+export async function DELETE(request?: Request) {
   try {
     const { supabase, accountId } = await requireRole('admin')
 
-    const { error: deleteError } = await supabase
-      .from('whatsapp_config')
-      .delete()
-      .eq('account_id', accountId)
+    // ?number=<id> removes one of several numbers; without it every number
+    // goes (the original "Reset configuration" behaviour).
+    const one = request ? new URL(request.url).searchParams.get('number') : null
+    let removeQuery = supabase.from('whatsapp_config').delete().eq('account_id', accountId)
+    if (one) removeQuery = removeQuery.eq('id', one)
+    const { error: deleteError } = await removeQuery
+
+    // Removing the default number promotes the oldest remaining one.
+    if (!deleteError && one) {
+      const rest = await listAccountNumbers(supabase, accountId, 'id, is_default, created_at').catch(() => [])
+      if (rest.length > 0 && !rest.some((r) => r.is_default)) {
+        await supabase.from('whatsapp_config').update({ is_default: true }).eq('id', rest[0].id).eq('account_id', accountId)
+      }
+    }
 
     if (deleteError) {
       console.error('Error deleting whatsapp_config:', deleteError)

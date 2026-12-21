@@ -1,3 +1,4 @@
+import { canAddNumber, listAccountNumbers, numberLimit } from '@/lib/whatsapp/numbers'
 import { NextResponse } from 'next/server'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
 import {
@@ -134,6 +135,29 @@ export async function POST(request: Request) {
       )
     }
 
+    // Several numbers (073). Reconnecting a number this account already
+    // has updates it. A new number is added if the plan allows; on a
+    // one-number plan it replaces the current number (the old behaviour).
+    const numbers = await listAccountNumbers(supabase, accountId, 'id, phone_number_id, is_default, created_at')
+    const sameNumber = phoneRaw ? numbers.find((n) => n.phone_number_id === phoneRaw) : undefined
+    let replaceId: string | null = sameNumber?.id ?? null
+    if (!sameNumber && numbers.length > 0) {
+      const limit = await numberLimit(supabaseAdmin(), accountId)
+      if (!canAddNumber(numbers.length, limit)) {
+        if (limit === 1 && numbers.length === 1) {
+          replaceId = numbers[0].id
+        } else {
+          return NextResponse.json(
+            {
+              error: `Your plan allows ${limit} WhatsApp numbers. Remove one in Settings first, or ask TECHNO WORLD to upgrade your plan.`,
+              code: 'number_limit_reached',
+            },
+            { status: 402 },
+          )
+        }
+      }
+    }
+
     const result = await onboardEmbeddedSignup(
       { code, wabaId, phoneNumberId: phoneRaw || null, coexistence },
       {
@@ -184,20 +208,19 @@ export async function POST(request: Request) {
       registered_at: result.registered ? now : null,
       subscribed_apps_at: now,
       last_registration_error: result.registrationError,
+      display_phone_number: result.displayPhoneNumber,
       updated_at: now,
     }
 
-    const { data: existing } = await supabase
-      .from('whatsapp_config')
-      .select('id')
-      .eq('account_id', accountId)
-      .maybeSingle()
+    // The popup may report a number the body didn't name; match again.
+    const existingId =
+      numbers.find((n) => n.phone_number_id === result.phoneNumberId)?.id ?? replaceId
 
-    const { error: saveError } = existing
-      ? await supabase.from('whatsapp_config').update(row).eq('account_id', accountId)
+    const { error: saveError } = existingId
+      ? await supabase.from('whatsapp_config').update(row).eq('id', existingId).eq('account_id', accountId)
       : await supabase
           .from('whatsapp_config')
-          .insert({ account_id: accountId, user_id: userId, ...row })
+          .insert({ account_id: accountId, user_id: userId, is_default: numbers.length === 0, ...row })
 
     if (saveError) {
       console.error('[embedded-signup] save failed:', saveError)

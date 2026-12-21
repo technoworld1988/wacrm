@@ -26,6 +26,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Switch } from '@/components/ui/switch';
 import { SettingsPanelHead } from './settings-panel-head';
 import { ConnectWhatsAppCard } from './connect-whatsapp-card';
+import { sortNumbers } from '@/lib/whatsapp/numbers';
 import {
   Accordion,
   AccordionItem,
@@ -153,11 +154,13 @@ export function WhatsAppConfig() {
       // account sees the same saved configuration. UNIQUE(account_id)
       // on the table guarantees the .maybeSingle() return type
       // remains accurate.
-      const { data, error } = await supabase
+      // Several numbers per account (073): this form edits the default
+      // number; the others are managed in the numbers list above it.
+      const { data: rows, error } = await supabase
         .from('whatsapp_config')
         .select('*')
-        .eq('account_id', acctId)
-        .maybeSingle();
+        .eq('account_id', acctId);
+      const data = rows ? (sortNumbers(rows)[0] ?? null) : null;
 
       if (error) {
         console.error('Failed to load config row:', error);

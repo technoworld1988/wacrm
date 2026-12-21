@@ -1,5 +1,6 @@
 "use client";
 
+import { numberName, sortNumbers } from "@/lib/whatsapp/numbers";
 import { Suspense, useState, useCallback, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -57,6 +58,10 @@ function InboxPageInner() {
     useState<Conversation | null>(null);
   const [activeContact, setActiveContact] = useState<Contact | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
+  // The account's WhatsApp numbers (073) — to show which one a chat is on.
+  const [accountNumbers, setAccountNumbers] = useState<
+    { id: string; label: string | null; display_phone_number: string | null; phone_number_id: string; is_default: boolean | null; created_at: string | null }[]
+  >([]);
   const [whatsappConnected, setWhatsappConnected] = useState<boolean | null>(
     null
   );
@@ -209,13 +214,14 @@ function InboxPageInner() {
         return;
       }
 
+      // Several numbers per account (073): connected if any number is.
       const { data } = await supabase
         .from("whatsapp_config")
-        .select("status")
-        .eq("account_id", accountId)
-        .maybeSingle();
+        .select("id, status, label, display_phone_number, phone_number_id, is_default, created_at")
+        .eq("account_id", accountId);
 
-      setWhatsappConnected(data?.status === "connected");
+      setWhatsappConnected((data ?? []).some((r) => r.status === "connected"));
+      setAccountNumbers(data ?? []);
     };
 
     checkConnection();
@@ -631,6 +637,7 @@ function InboxPageInner() {
             onRefresh={handleManualRefresh}
             contactPanelOpen={contactPanelOpen}
             onToggleContactPanel={handleToggleContactPanel}
+            viaNumber={chatNumberName(activeConversation, accountNumbers)}
           />
         </div>
 
@@ -646,4 +653,16 @@ function InboxPageInner() {
       </div>
     </div>
   );
+}
+
+/** The number a WhatsApp chat runs on, by name — only when there are several. */
+function chatNumberName(
+  conversation: Conversation | null,
+  numbers: { id: string; label: string | null; display_phone_number: string | null; phone_number_id: string; is_default: boolean | null; created_at: string | null }[],
+): string | null {
+  if (!conversation || numbers.length < 2) return null;
+  if (conversation.channel && conversation.channel !== "whatsapp") return null;
+  const sorted = sortNumbers(numbers);
+  const row = sorted.find((n) => n.id === conversation.whatsapp_config_id) ?? sorted[0];
+  return row ? numberName(row) : null;
 }

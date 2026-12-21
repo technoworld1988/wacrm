@@ -419,7 +419,8 @@
       "assigneeNoLongerMember": "That teammate is no longer a member of this account",
       "networkError": "network error",
       "documentFallback": "Document",
-      "you": "You"
+      "you": "You",
+      "viaNumber": "via {name}"
     },
     "sessionTimer": {
       "expired": "Expired",
@@ -1009,7 +1010,9 @@
       "broadcastFailed": "Broadcast failed",
       "toastSendTakenOver": "Another delivery took over this broadcast, so this tab stopped sending. Open the broadcast to follow its progress.",
       "toastSendInterrupted": "Sending stopped because the connection to the server dropped. Open the broadcast and select Resume sending to reach the remaining recipients. The button appears within 5 minutes.",
-      "toastScheduled": "Broadcast scheduled"
+      "toastScheduled": "Broadcast scheduled",
+      "sendFrom": "Send from",
+      "sendFromHint": "Which of your WhatsApp numbers sends this broadcast. Replies come back to that number."
     },
     "wizard": {
       "next": "Next",
@@ -2059,6 +2062,34 @@
         "currencyWrong": "This WhatsApp account is billed in {currency}. Meta requires accounts billed in India to pay in INR from 1 January 2027, or messages stop delivering. Switch it to INR in Meta Business Manager → Billing (Meta's payment-method migration).",
         "currencyUnknown": "When you add the payment method, choose INR as the currency. Meta requires accounts billed in India to pay in INR from 1 January 2027.",
         "popupBlocked": "Facebook's window was blocked. Allow pop-ups for this site (icon at the right of the address bar), then try again."
+      },
+      "numbers": {
+        "title": "Your WhatsApp numbers",
+        "used": "{used} of {limit} numbers on your plan",
+        "usedUnlimited": "{used} numbers connected",
+        "howItWorks": "Each chat replies from the number the customer wrote to. New chats, broadcasts and templates use the default number. The settings below are for the default number.",
+        "default": "Default",
+        "connected": "Connected",
+        "notConnected": "Not connected",
+        "label": "Name",
+        "labelPlaceholder": "e.g. Sales, Salt Lake branch",
+        "makeDefault": "Make default",
+        "remove": "Remove",
+        "removeConfirm": "Remove {number} from WCRM? Its chats stay; replies to them will go out from the default number.",
+        "removed": "Number removed",
+        "saved": "Saved",
+        "failed": "Could not save. Try again.",
+        "add": "Add another number",
+        "addHelp": "Use the same details as for your first number: Phone number ID, WhatsApp Business Account ID and a permanent access token from Meta. The PIN is the number's two-step verification PIN.",
+        "phoneNumberId": "Phone number ID",
+        "wabaId": "WhatsApp Business Account ID",
+        "token": "Access token",
+        "pin": "6-digit PIN",
+        "addSave": "Connect number",
+        "cancel": "Cancel",
+        "addedToast": "Number connected",
+        "limitReached": "Your plan allows {limit} number(s). Ask TECHNO WORLD to upgrade for more.",
+        "multiWaba": "Your numbers are in different WhatsApp Business Accounts. Templates are synced from the default number's account — create the same templates in the others too, or sends from those numbers will fail."
       }
     },
     "sections": {
@@ -3105,7 +3136,8 @@
       "phoneCheckFailed": "Phone metadata check failed: {message}",
       "wabaNoApps": "WABA has no subscribed apps. Re-save the configuration to subscribe.",
       "wabaCheckFailed": "WABA subscription check failed: {message}",
-      "noWabaId": "No WABA ID on file — webhooks can't be wired without it. Add it in the form and re-save."
+      "noWabaId": "No WABA ID on file — webhooks can't be wired without it. Add it in the form and re-save.",
+      "numberLimitReached": "Your plan allows {limit} WhatsApp number(s). Remove one or ask TECHNO WORLD to upgrade your plan."
     },
     "media": {
       "idRequired": "Media ID is required",

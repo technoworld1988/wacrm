@@ -38,9 +38,12 @@ export async function GET() {
     }
 
     const profiles = profilesRes.data ?? [];
-    const waByAccount = new Map(
-      (waRes.data ?? []).map((w) => [w.account_id as string, w.status as string | null]),
-    );
+    // Several numbers per account (073): connected if any number is.
+    const waByAccount = new Map<string, string | null>();
+    for (const w of waRes.data ?? []) {
+      const prev = waByAccount.get(w.account_id as string);
+      if (prev !== "connected") waByAccount.set(w.account_id as string, w.status as string | null);
+    }
     const myAccountId =
       profiles.find((p) => p.user_id === userId)?.account_id ?? null;
     const now = new Date();

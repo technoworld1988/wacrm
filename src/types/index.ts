@@ -193,6 +193,8 @@ export interface Conversation {
   contact?: Contact;
   /** 'instagram' threads came in through a connected Facebook Page (migration 070). */
   channel?: 'whatsapp' | 'instagram' | 'messenger';
+  /** Which WhatsApp number this chat runs on (073); null = default. */
+  whatsapp_config_id?: string | null;
   /**
    * AI auto-reply state for this thread (migration 029 + 033):
    *  - `ai_autoreply_disabled` — the bot is paused here (a human took

@@ -210,12 +210,14 @@ export function rowToPlan(r: Record<string, unknown>): PlatformPlan {
 /** Column values for `accounts` when a client is put on `plan`. */
 export function planLimitColumns(plan: PlatformPlan): {
   limit_users: number | null;
+  limit_numbers: number | null;
   limit_contacts: number | null;
   limit_ai_replies: number | null;
   ai_test_allowance: number | null;
 } {
   return {
     limit_users: plan.limits.users,
+    limit_numbers: plan.limits.numbers,
     limit_contacts: plan.limits.contacts,
     limit_ai_replies: plan.limits.aiReplies,
     ai_test_allowance: plan.limits.aiTests,

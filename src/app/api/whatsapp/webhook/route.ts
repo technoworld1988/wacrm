@@ -428,7 +428,9 @@ async function processWebhook(body: { entry?: WhatsAppWebhookEntry[] }) {
           // Default ON: the column is NOT NULL DEFAULT TRUE, but a row
           // read before migration 039 lands would have it undefined,
           // and losing attachments is the failure mode worth avoiding.
-          config.mirror_inbound_media !== false
+          config.mirror_inbound_media !== false,
+          // Which of the account's numbers this arrived on (073).
+          config.id as string
         )
       }
     }
@@ -615,7 +617,10 @@ async function processMessage(
   accessToken: string,
   // Per-account opt-out for the inbound-media mirror (migration 039).
   // See parseMessageContent for what it turns off.
-  mirrorMedia: boolean
+  mirrorMedia: boolean,
+  // The whatsapp_config row (number) the message arrived on. Replies
+  // go out from the number the customer last wrote to (073).
+  configId?: string
 ) {
   // Phone number OR business-scoped user ID — Meta sends only the
   // latter for a sender who has adopted a WhatsApp username (#519).
@@ -648,6 +653,21 @@ async function processMessage(
   )
   if (!convResult) return
   const conversation = convResult.conversation
+
+  // Remember which number this customer is talking to. Meta's 24-hour
+  // window is per number, so replies must leave from this one.
+  if (configId && conversation.whatsapp_config_id !== configId) {
+    const { error: numberErr } = await supabaseAdmin()
+      .from('conversations')
+      .update({ whatsapp_config_id: configId })
+      .eq('id', conversation.id)
+      .eq('account_id', accountId)
+    if (numberErr) {
+      console.warn('[webhook] could not record conversation number:', numberErr.message)
+    } else {
+      conversation.whatsapp_config_id = configId
+    }
+  }
 
   // Emit conversation.created as soon as the thread is opened — BEFORE
   // the reaction short-circuit below — so a conversation first opened by

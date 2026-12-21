@@ -50,7 +50,7 @@ interface Detail {
     isMine: boolean;
     whatsappConnected: boolean;
     note: string;
-    usage: Record<"users" | "contacts" | "aiReplies" | "aiTests", { used: number; limit: number | null }>;
+    usage: Record<"users" | "numbers" | "contacts" | "aiReplies" | "aiTests", { used: number; limit: number | null }>;
     branding: {
       whiteLabel: boolean;
       brandName: string | null;
@@ -588,8 +588,9 @@ function BrandingPanel({ detail, onChanged }: { detail: Detail; onChanged: () =>
   );
 }
 
-const USAGE_ROWS: { key: "users" | "contacts" | "aiReplies" | "aiTests"; label: string; min: number }[] = [
+const USAGE_ROWS: { key: "users" | "numbers" | "contacts" | "aiReplies" | "aiTests"; label: string; min: number }[] = [
   { key: "users", label: "Team logins", min: 1 },
+  { key: "numbers", label: "WhatsApp numbers", min: 1 },
   { key: "contacts", label: "Contacts", min: 0 },
   { key: "aiReplies", label: "AI replies this month", min: 0 },
   { key: "aiTests", label: "AI test messages this month", min: 0 },
@@ -675,6 +676,7 @@ function UsagePanel({ detail, onChanged }: { detail: Detail; onChanged: () => vo
                     body: JSON.stringify({
                       action: "limits",
                       users: num("users"),
+                      numbers: num("numbers"),
                       contacts: num("contacts"),
                       aiReplies: num("aiReplies"),
                       aiTests: num("aiTests"),

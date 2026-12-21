@@ -148,6 +148,7 @@ function tsToIso(ts: unknown): string {
 // ------------------------------------------------------------------
 
 export interface ConfigRow {
+  id?: string
   account_id: string
   user_id: string
   phone_number_id: string
@@ -157,7 +158,7 @@ async function configForPhone(db: SupabaseClient, phoneNumberId: string | undefi
   if (!phoneNumberId) return null
   const { data, error } = await db
     .from('whatsapp_config')
-    .select('account_id, user_id, phone_number_id')
+    .select('id, account_id, user_id, phone_number_id')
     .eq('phone_number_id', phoneNumberId)
   if (error || !data || data.length !== 1) {
     if (error) console.error('[coexistence] config lookup failed:', error.message)
@@ -234,7 +235,13 @@ async function findOrCreateConversation(
   if (data && data.length) return data[0]
   const { data: created, error } = await db
     .from('conversations')
-    .insert({ account_id: cfg.account_id, user_id: cfg.user_id, contact_id: contactId })
+    // New chat from the phone app / history: it belongs to this number (073).
+    .insert({
+      account_id: cfg.account_id,
+      user_id: cfg.user_id,
+      contact_id: contactId,
+      ...(cfg.id ? { whatsapp_config_id: cfg.id } : {}),
+    })
     .select('id, last_message_at')
     .single()
   if (!error && created) return created
