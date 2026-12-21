@@ -39,6 +39,10 @@ const tablesWithoutDomainData = new Set([
   "meta_pages",
   "lead_settings",
   "lead_form_settings",
+  // Website forms (074): form settings are configuration; submissions
+  // keep a contact link that is nulled on delete (like meta_leads).
+  "web_forms",
+  "web_form_submissions",
   "meta_leads",
 ]);
 

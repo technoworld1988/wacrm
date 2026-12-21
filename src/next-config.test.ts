@@ -33,3 +33,32 @@ describe("next.config Cache-Control", () => {
     },
   );
 });
+
+async function headersFor(pathname: string) {
+  const rules = (await nextConfig.headers?.()) ?? [];
+  const out = new Map<string, string>();
+  for (const rule of rules.filter((r) => getPathMatch(r.source, { strict: true })(pathname))) {
+    for (const h of rule.headers) out.set(h.key.toLowerCase(), h.value);
+  }
+  return out;
+}
+
+describe("next.config framing", () => {
+  it.each(["/", "/login", "/dashboard", "/settings", "/flows", "/follow-ups", "/i/abc", "/api/forms/abc"])(
+    "%s can never be framed",
+    async (pathname) => {
+      const h = await headersFor(pathname);
+      expect(h.get("x-frame-options")).toBe("DENY");
+      expect(h.get("strict-transport-security")).toBeTruthy();
+    },
+  );
+
+  it("the website form page can be embedded, and keeps the other protections", async () => {
+    const h = await headersFor("/f/0123456789abcdef0123456789abcdef");
+    expect(h.has("x-frame-options")).toBe(false);
+    expect(h.get("content-security-policy")).toContain("frame-ancestors *");
+    expect(h.get("x-content-type-options")).toBe("nosniff");
+    expect(h.get("strict-transport-security")).toBeTruthy();
+    expect(h.get("cache-control")).toBe("private, no-store");
+  });
+});

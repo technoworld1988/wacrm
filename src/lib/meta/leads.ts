@@ -81,7 +81,7 @@ export function defaultLeadDeps(): LeadDeps {
   }
 }
 
-async function ensureTag(
+export async function ensureTag(
   db: SupabaseClient,
   accountId: string,
   userId: string,
@@ -107,7 +107,7 @@ async function ensureTag(
 }
 
 /** Copy custom lead-form answers into the contact's custom fields. Best-effort. */
-async function saveCustomAnswers(
+export async function saveCustomAnswers(
   db: SupabaseClient,
   accountId: string,
   userId: string,

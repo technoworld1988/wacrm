@@ -63,6 +63,22 @@ const SECURITY_HEADERS = [
   },
 ] as const;
 
+/**
+ * The public website form (/f/<key>) is MEANT to be embedded in clients'
+ * own websites with an <iframe>, so it alone may be framed. Same headers
+ * otherwise; it holds no session data (the form only posts to
+ * /api/forms/<key>).
+ */
+const EMBEDDABLE_FORM_HEADERS = [
+  ...SECURITY_HEADERS.filter(
+    (h) => h.key !== "X-Frame-Options" && h.key !== "Content-Security-Policy-Report-Only",
+  ),
+  {
+    key: "Content-Security-Policy",
+    value: "frame-ancestors *; base-uri 'self'; form-action 'self'",
+  },
+];
+
 const APP_LOCALE = ["en", "hi", "bn", "pt", "es", "ko"].includes(process.env.NEXT_PUBLIC_APP_LOCALE ?? "")
   ? (process.env.NEXT_PUBLIC_APP_LOCALE as string)
   : "en";
@@ -155,8 +171,13 @@ const nextConfig: NextConfig = {
         // Security headers on every response, including /_next/static
         // assets (nosniff matters there) and /api/* (HSTS + referrer-
         // policy don't hurt).
-        source: "/:path*",
+        // Every path except the embeddable form pages under /f/.
+        source: "/:path((?!f/).*)",
         headers: [...SECURITY_HEADERS],
+      },
+      {
+        source: "/f/:path*",
+        headers: [...EMBEDDABLE_FORM_HEADERS],
       },
     ];
   },
