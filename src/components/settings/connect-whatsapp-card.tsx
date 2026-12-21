@@ -34,6 +34,8 @@ type Done = {
   paymentUrl: string;
   coexistence: boolean;
   syncOk: boolean | null;
+  currency: string | null;
+  currencyStatus: 'ok' | 'wrong' | 'unknown';
 };
 
 export function ConnectWhatsAppCard({
@@ -92,6 +94,9 @@ export function ConnectWhatsAppCard({
         paymentUrl: j.payment_method_url,
         coexistence: Boolean(j.coexistence),
         syncOk: j.sync ? Boolean(j.sync.contacts && j.sync.history) : null,
+        currency: typeof j.currency === 'string' ? j.currency : null,
+        currencyStatus:
+          j.currency_status === 'ok' || j.currency_status === 'wrong' ? j.currency_status : 'unknown',
       });
       toast.success(t('connectedToast'));
       onConnected?.();
@@ -191,6 +196,13 @@ export function ConnectWhatsAppCard({
               ) : null}
               {done.registrationError ? (
                 <p className="text-amber-600">{t('registerFailed', { error: done.registrationError })}</p>
+              ) : null}
+              {done.currencyStatus === 'wrong' ? (
+                <p className="text-amber-600">
+                  {t('currencyWrong', { currency: done.currency ?? '' })}
+                </p>
+              ) : done.currencyStatus === 'unknown' ? (
+                <p>{t('currencyUnknown')}</p>
               ) : null}
               <p className="flex items-start gap-2">
                 <CreditCard className="size-4 mt-0.5 shrink-0" />

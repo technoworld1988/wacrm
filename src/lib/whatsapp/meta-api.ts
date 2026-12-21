@@ -322,6 +322,40 @@ export async function listWabaPhoneNumbers(
   return out
 }
 
+/**
+ * The WABA's billing currency (e.g. "INR", "USD"), or null when Meta has
+ * none on file yet (no payment method added). Best-effort: returns null on
+ * any error, because a failed lookup must never block onboarding.
+ */
+export async function getWabaCurrency(args: {
+  wabaId: string
+  accessToken: string
+}): Promise<string | null> {
+  try {
+    const response = await fetch(`${META_API_BASE}/${args.wabaId}?fields=currency`, {
+      headers: { Authorization: `Bearer ${args.accessToken}` },
+    })
+    if (!response.ok) return null
+    const data = (await response.json()) as { currency?: unknown }
+    return typeof data.currency === 'string' && data.currency.trim()
+      ? data.currency.trim().toUpperCase()
+      : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Meta's India rule: WhatsApp accounts billed in India must pay in INR from
+ * 1 Jan 2027, or delivery stops. 'ok' = INR; 'wrong' = another currency
+ * (needs Meta's payment-method migration); 'unknown' = none set yet (add the
+ * card in INR).
+ */
+export function wabaCurrencyStatus(currency: string | null): 'ok' | 'wrong' | 'unknown' {
+  if (!currency) return 'unknown'
+  return currency === 'INR' ? 'ok' : 'wrong'
+}
+
 export interface GetSubscribedAppsArgs {
   wabaId: string
   accessToken: string
