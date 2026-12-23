@@ -473,7 +473,8 @@
       },
       "uploadFailed": "업로드에 실패했습니다.",
       "instagramWindowClosed": "Instagram은 고객의 마지막 메시지 후 24시간 안에만 답장할 수 있습니다.",
-      "messengerWindowClosed": "Messenger는 고객의 마지막 메시지 후 24시간 이내에만 답장할 수 있습니다."
+      "messengerWindowClosed": "Messenger는 고객의 마지막 메시지 후 24시간 이내에만 답장할 수 있습니다.",
+      "sendProducts": "상품 보내기"
     },
     "bubble": {
       "photo": "사진",
@@ -567,6 +568,24 @@
       "resumed": "AI가 재개되었습니다.",
       "updateError": "AI 어시스턴트를 업데이트하지 못했습니다.",
       "networkError": "서버에 연결할 수 없습니다."
+    },
+    "productPicker": {
+      "title": "상품 보내기",
+      "loadFailed": "상품을 불러오지 못했습니다. 다시 시도하세요.",
+      "notConnected": "연결된 WhatsApp 카탈로그가 없습니다. 관리자가 설정 → 온라인 스토어에서 연결할 수 있습니다.",
+      "message": "메시지",
+      "noProducts": "목록에 상품이 없습니다. 전체 카탈로그를 보내거나 설정 → 온라인 스토어에서 상품을 추가하세요.",
+      "search": "상품 검색",
+      "outOfStock": "품절",
+      "noMatch": "일치하는 상품이 없습니다.",
+      "searchMore": "더 보려면 검색하세요.",
+      "listTitle": "목록 제목",
+      "defaultBody": "한번 살펴보세요. 눌러서 자세히 보고 주문할 수 있습니다.",
+      "defaultTitle": "상품 안내",
+      "sendAll": "전체 카탈로그 보내기",
+      "sendChosen": "선택한 상품 보내기 ({n})",
+      "viewCatalog": "카탈로그 보기",
+      "viewItems": "상품 보기"
     }
   },
   "Contacts": {
@@ -2596,6 +2615,36 @@
         "invalid_messages": "모든 '{{…}}' 값을 입력하세요.",
         "invalid_secret": "서명 비밀 키가 올바르지 않은 것 같습니다."
       }
+    },
+    "whatsappCatalog": {
+      "title": "WhatsApp 카탈로그",
+      "desc": "채팅에서 바로 상품을 보내세요. 고객이 장바구니를 채워 주문을 보내면 연락처와 함께 저장됩니다.",
+      "number": "WhatsApp 번호",
+      "step1": "Meta Commerce Manager에서 카탈로그를 만들고 상품을 추가하세요.",
+      "step2": "WhatsApp Manager에서 계정 → 카탈로그를 열고 그 카탈로그를 선택하세요.",
+      "step3": "여기로 돌아와 버튼을 누르세요.",
+      "find": "내 카탈로그 찾기",
+      "typeId": "카탈로그 ID (Commerce Manager → 설정)",
+      "connect": "연결",
+      "notFound": "자동으로 찾지 못했습니다. 아래에 카탈로그 ID를 입력하세요.",
+      "badId": "카탈로그 ID는 긴 숫자입니다.",
+      "failed": "처리하지 못했습니다. 다시 시도하세요.",
+      "saved": "저장됨",
+      "synced": "연결됨. 상품 {n}개를 불러왔습니다.",
+      "connectedNoRead": "연결됨. 아직 Meta에서 상품 이름을 읽을 수 없으니 보낼 상품을 아래에 추가하세요.",
+      "connected": "카탈로그 {id} 연결됨",
+      "refresh": "새로고침",
+      "disconnect": "연결 해제",
+      "disconnectConfirm": "이 카탈로그 연결을 해제할까요? Meta의 상품은 그대로 유지됩니다.",
+      "cart": "고객이 장바구니 사용 가능",
+      "visible": "WhatsApp 프로필에 상점 버튼 표시",
+      "products": "보낼 수 있는 상품 ({n})",
+      "addHint": "상품 직접 추가: Commerce Manager와 똑같은 콘텐츠 ID를 입력하세요.",
+      "field_retailer_id": "콘텐츠 ID",
+      "field_name": "상품 이름",
+      "field_price": "가격 (선택)",
+      "add": "추가",
+      "removeProduct": "{name} 삭제"
     }
   },
   "SignupPage": {

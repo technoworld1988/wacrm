@@ -29,6 +29,7 @@ import {
   PanelRightClose,
 } from "lucide-react";
 import { format, isToday, isYesterday, differenceInHours } from "date-fns";
+import type { ProductPayload } from "@/lib/whatsapp/catalog";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -707,7 +708,7 @@ export function MessageThread({
   );
 
   const handleSendInteractive = useCallback(
-    async (payload: InteractiveMessagePayload, replyToId?: string) => {
+    async (payload: InteractiveMessagePayload | ProductPayload, replyToId?: string) => {
       if (!conversation) return;
 
       const tempId = newTempMessageId();

@@ -1204,6 +1204,33 @@ export async function sendInteractiveList(
   return { messageId: data.messages[0].id }
 }
 
+/**
+ * Send products from the client's catalogue (migration 077). `interactive`
+ * is built and validated in catalog.ts.
+ */
+export async function sendProductMessage(args: {
+  phoneNumberId: string
+  accessToken: string
+  to: string
+  interactive: Record<string, unknown>
+  contextMessageId?: string
+}): Promise<MetaSendResult> {
+  const response = await fetch(`${META_API_BASE}/${args.phoneNumberId}/messages`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${args.accessToken}` },
+    body: JSON.stringify({
+      messaging_product: 'whatsapp',
+      ...recipientFields(args.to),
+      type: 'interactive',
+      interactive: args.interactive,
+      ...(args.contextMessageId ? { context: { message_id: args.contextMessageId } } : {}),
+    }),
+  })
+  if (!response.ok) await throwMetaError(response, `Meta API error: ${response.status}`)
+  const data = await response.json()
+  return { messageId: data.messages[0].id }
+}
+
 function validateInteractiveBody(bodyText: string): void {
   if (!bodyText) throw new Error(ti('bodyRequired'))
   if (bodyText.length > INTERACTIVE_LIMITS.bodyMaxLength) {

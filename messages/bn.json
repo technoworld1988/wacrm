@@ -473,7 +473,8 @@
       },
       "uploadFailed": "আপলোড করা গেল না।",
       "instagramWindowClosed": "Instagram-এ গ্রাহকের শেষ মেসেজের ২৪ ঘণ্টার মধ্যেই উত্তর দেওয়া যায়।",
-      "messengerWindowClosed": "Messenger-এ গ্রাহকের শেষ মেসেজের ২৪ ঘণ্টার মধ্যেই উত্তর দেওয়া যায়।"
+      "messengerWindowClosed": "Messenger-এ গ্রাহকের শেষ মেসেজের ২৪ ঘণ্টার মধ্যেই উত্তর দেওয়া যায়।",
+      "sendProducts": "প্রোডাক্ট পাঠান"
     },
     "bubble": {
       "photo": "ছবি",
@@ -567,6 +568,24 @@
       "resumed": "AI আবার চালু হয়েছে।",
       "updateError": "AI অ্যাসিস্ট্যান্ট আপডেট করা গেল না।",
       "networkError": "সার্ভারের সাথে যোগাযোগ করা গেল না।"
+    },
+    "productPicker": {
+      "title": "প্রোডাক্ট পাঠান",
+      "loadFailed": "প্রোডাক্ট লোড হয়নি। আবার চেষ্টা করুন।",
+      "notConnected": "এখনও কোনও WhatsApp ক্যাটালগ যুক্ত হয়নি। অ্যাডমিন Settings → অনলাইন স্টোর থেকে যুক্ত করতে পারেন।",
+      "message": "মেসেজ",
+      "noProducts": "আপনার তালিকায় এখনও কোনও প্রোডাক্ট নেই। পুরো ক্যাটালগ পাঠাতে পারেন, বা Settings → অনলাইন স্টোরে প্রোডাক্ট যোগ করুন।",
+      "search": "প্রোডাক্ট খুঁজুন",
+      "outOfStock": "স্টকে নেই",
+      "noMatch": "কোনও প্রোডাক্ট মিলল না।",
+      "searchMore": "আরও দেখতে খুঁজুন।",
+      "listTitle": "তালিকার শিরোনাম",
+      "defaultBody": "এগুলি দেখুন। বিস্তারিত জানতে ও অর্ডার করতে ট্যাপ করুন।",
+      "defaultTitle": "আমাদের প্রোডাক্ট",
+      "sendAll": "পুরো ক্যাটালগ পাঠান",
+      "sendChosen": "বাছাই করা পাঠান ({n})",
+      "viewCatalog": "ক্যাটালগ দেখুন",
+      "viewItems": "জিনিস দেখুন"
     }
   },
   "Contacts": {
@@ -2596,6 +2615,36 @@
         "invalid_messages": "প্রতিটি '{{…}}' পূরণ করুন।",
         "invalid_secret": "signing secret ঠিক মনে হচ্ছে না।"
       }
+    },
+    "whatsappCatalog": {
+      "title": "WhatsApp ক্যাটালগ",
+      "desc": "চ্যাটের মধ্যেই প্রোডাক্ট পাঠান। গ্রাহক কার্ট ভরে অর্ডার পাঠান, আর তা তাঁর কন্ট্যাক্টের সঙ্গে সেভ হয়।",
+      "number": "WhatsApp নম্বর",
+      "step1": "Meta Commerce Manager-এ ক্যাটালগ তৈরি করে প্রোডাক্ট যোগ করুন।",
+      "step2": "WhatsApp Manager-এ আপনার অ্যাকাউন্ট → Catalogue খুলে ওই ক্যাটালগ বাছুন।",
+      "step3": "এখানে ফিরে এসে বোতাম টিপুন।",
+      "find": "আমার ক্যাটালগ খুঁজুন",
+      "typeId": "Catalogue ID (Commerce Manager → Settings থেকে)",
+      "connect": "যুক্ত করুন",
+      "notFound": "নিজে থেকে পাওয়া গেল না। নিচে catalogue ID লিখুন।",
+      "badId": "Catalogue ID একটি লম্বা নম্বর।",
+      "failed": "কাজটি হল না। আবার চেষ্টা করুন।",
+      "saved": "সেভ হয়েছে",
+      "synced": "যুক্ত হয়েছে। {n}টি প্রোডাক্ট লোড হয়েছে।",
+      "connectedNoRead": "যুক্ত হয়েছে। Meta এখনও প্রোডাক্টের নাম পড়তে দেয় না, তাই যেগুলি পাঠাবেন সেগুলি নিচে যোগ করুন।",
+      "connected": "ক্যাটালগ {id} যুক্ত আছে",
+      "refresh": "রিফ্রেশ",
+      "disconnect": "বিচ্ছিন্ন করুন",
+      "disconnectConfirm": "এই ক্যাটালগ বিচ্ছিন্ন করবেন? Meta-তে আপনার প্রোডাক্ট যেমন ছিল তেমনই থাকবে।",
+      "cart": "গ্রাহক কার্ট ব্যবহার করতে পারবেন",
+      "visible": "আমাদের WhatsApp প্রোফাইলে দোকানের বোতাম দেখান",
+      "products": "যে প্রোডাক্ট পাঠাতে পারেন ({n})",
+      "addHint": "হাতে প্রোডাক্ট যোগ করুন: Commerce Manager-এর হুবহু একই Content ID লিখুন।",
+      "field_retailer_id": "Content ID",
+      "field_name": "প্রোডাক্টের নাম",
+      "field_price": "দাম (ঐচ্ছিক)",
+      "add": "যোগ করুন",
+      "removeProduct": "{name} সরান"
     }
   },
   "SignupPage": {

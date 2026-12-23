@@ -35,6 +35,12 @@ import {
   handleTemplateWebhookChange,
   isTemplateWebhookField,
 } from '@/lib/whatsapp/template-webhook'
+import {
+  catalogOrderText,
+  loadCatalogOrder,
+  saveCatalogOrder,
+  type IncomingOrder,
+} from '@/lib/whatsapp/catalog'
 import { applyMessageStatus } from '@/lib/whatsapp/message-status-sync'
 
 // The `after()` callback in POST runs within this route's max duration.
@@ -100,6 +106,8 @@ interface WhatsAppMessage {
    * payload and mirrors the label into it).
    */
   button?: { text?: string; payload?: string }
+  /** Cart sent from the client's WhatsApp catalogue (migration 077). */
+  order?: IncomingOrder
   /** Present when the customer swipe-replies to one of our messages. */
   context?: { id: string }
 }
@@ -689,12 +697,20 @@ async function processMessage(
   }
 
   // Parse message content based on type
-  const { contentText, mediaUrl, mediaType, interactiveReplyId } =
-    await parseMessageContent(
-      message,
-      accessToken,
-      mirrorMedia ? { accountId } : null
-    )
+  const parsedContent = await parseMessageContent(
+    message,
+    accessToken,
+    mirrorMedia ? { accountId } : null
+  )
+  const { mediaUrl, mediaType, interactiveReplyId } = parsedContent
+  // A catalogue order carries only product IDs; name them for the chat.
+  const catalogOrder =
+    message.type === 'order'
+      ? await loadCatalogOrder(supabaseAdmin(), accountId, message.order)
+      : null
+  const contentText = catalogOrder
+    ? catalogOrderText(catalogOrder)
+    : parsedContent.contentText
 
   // Resolve swipe-reply context if present. A missing parent is fine —
   // we just store NULL and the UI renders the message without a quote.
@@ -787,6 +803,18 @@ async function processMessage(
       message.id
     )
     return
+  }
+
+  if (catalogOrder) {
+    await saveCatalogOrder(supabaseAdmin(), {
+      accountId,
+      contactId: contactRecord.id,
+      name: contactRecord.name ?? null,
+      phone: contactRecord.phone || null,
+      messageId: message.id,
+      at: receivedAt,
+      order: catalogOrder,
+    })
   }
 
   const isFirstInboundMessage = await claimFirstInboundMessage(

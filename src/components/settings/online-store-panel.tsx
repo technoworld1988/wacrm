@@ -20,6 +20,7 @@ import { useIntlTag } from '@/hooks/use-intl-tag';
 import { countPlaceholders } from '@/lib/followups/schedule';
 import { fmtDateTime } from '@/lib/i18n/format';
 import { itemsText, money } from '@/lib/store/render';
+import { WhatsAppCatalogCard } from './whatsapp-catalog-card';
 import { STARTERS } from '@/lib/store/starters';
 import { MESSAGE_STAGES, type MessageStage, type StageMessage, type StageMessages, type StoreItem, type StorePlatform } from '@/lib/store/types';
 
@@ -187,6 +188,8 @@ export function OnlineStorePanel() {
           )}
         </CardContent>
       </Card>
+
+      <WhatsAppCatalogCard />
 
       {(data.stores.length > 0 || data.orders.length > 0) && (
         <Card>

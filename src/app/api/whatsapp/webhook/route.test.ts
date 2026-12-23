@@ -43,6 +43,8 @@ const h = vi.hoisted(() => ({
     broadcastRecipient: null as { id: string; status: string } | null,
     /** Patches applied to that broadcast_recipients row. */
     recipientUpdates: [] as Record<string, unknown>[],
+    /** Catalogue orders saved (077). */
+    storeOrders: [] as Record<string, unknown>[],
   },
 }))
 
@@ -203,6 +205,21 @@ vi.mock('@supabase/supabase-js', () => ({
                     error: null,
                   }),
               }
+            },
+          }
+        case 'whatsapp_catalog_products':
+          return {
+            select: () => ({
+              eq: () => ({
+                in: () => Promise.resolve({ data: [{ retailer_id: 'sku-1', name: 'Red Saree' }], error: null }),
+              }),
+            }),
+          }
+        case 'store_orders':
+          return {
+            insert: (row: Record<string, unknown>) => {
+              h.state.storeOrders.push(row)
+              return Promise.resolve({ error: null })
             },
           }
         default:
@@ -515,6 +532,39 @@ describe('inbound webhook: template quick-reply buttons (#478)', () => {
       content_text: 'Track my order',
       interactive_reply_id: 'Track my order',
     })
+  })
+})
+
+describe('inbound webhook: WhatsApp catalogue orders (077)', () => {
+  const orderMessage = {
+    id: 'wamid.ORDER1x9',
+    from: '15551230000',
+    timestamp: '1700000000',
+    type: 'order',
+    order: {
+      catalog_id: '123456',
+      text: 'Gift wrap please',
+      product_items: [{ product_retailer_id: 'sku-1', quantity: 2, item_price: 2499, currency: 'INR' }],
+    },
+  }
+
+  it('shows the order in the chat and saves it with the customer', async () => {
+    h.state.storeOrders.length = 0
+    await runWebhook(orderMessage)
+    expect(h.state.upsertCalls[0].row).toMatchObject({
+      content_type: 'text',
+      content_text: '🛒 Order: 2 x Red Saree\nTotal: ₹4,998\nNote: Gift wrap please',
+    })
+    expect(h.state.storeOrders).toEqual([
+      expect.objectContaining({ source: 'whatsapp', external_id: 'wamid.ORDER1x9', order_number: 'WA-DER1X9', contact_id: 'contact-1', total: 4998, stage: 'placed' }),
+    ])
+  })
+
+  it('a retried delivery saves nothing twice', async () => {
+    h.state.storeOrders.length = 0
+    h.state.messageUpsertResult = []
+    await runWebhook(orderMessage)
+    expect(h.state.storeOrders).toHaveLength(0)
   })
 })
 

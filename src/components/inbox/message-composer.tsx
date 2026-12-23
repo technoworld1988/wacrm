@@ -18,6 +18,7 @@ import {
   Square,
   X,
   Loader2,
+  ShoppingBag,
   Sparkles,
   Plus,
   MessageSquareDashed,
@@ -53,6 +54,8 @@ import {
   blankButtonsPayload,
 } from "@/components/interactive/interactive-builder";
 import { validateInteractivePayload } from "@/lib/whatsapp/interactive";
+import type { ProductPayload } from "@/lib/whatsapp/catalog";
+import { ProductPicker } from "./product-picker";
 import type { InteractiveMessagePayload, QuickReply } from "@/types";
 import { QuickReplyPicker } from "./quick-reply-picker";
 
@@ -114,7 +117,7 @@ interface MessageComposerProps {
   sessionExpired: boolean;
   onSend: (text: string, replyToId?: string) => void;
   onSendMedia: (payload: SendMediaPayload) => void;
-  onSendInteractive: (payload: InteractiveMessagePayload, replyToId?: string) => void;
+  onSendInteractive: (payload: InteractiveMessagePayload | ProductPayload, replyToId?: string) => void;
   onOpenTemplates: () => void;
   /** Instagram threads have no templates: replies only inside the 24h window. */
   channel?: "whatsapp" | "instagram" | "messenger";
@@ -168,6 +171,7 @@ export function MessageComposer({
 
   // Interactive-message builder dialog + quick-reply picker.
   const [interactiveOpen, setInteractiveOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const [interactivePayload, setInteractivePayload] =
     useState<InteractiveMessagePayload>(blankButtonsPayload);
   const [savingQuickReply, setSavingQuickReply] = useState(false);
@@ -720,6 +724,12 @@ export function MessageComposer({
                 <MessageSquareDashed className="mr-2 h-4 w-4" />
                 {t("interactiveMessage")}
               </DropdownMenuItem>
+              {channel === "whatsapp" && (
+                <DropdownMenuItem onClick={() => setProductsOpen(true)}>
+                  <ShoppingBag className="mr-2 h-4 w-4" />
+                  {t("sendProducts")}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem onClick={() => setQuickReplyOpen(true)}>
                 <Zap className="mr-2 h-4 w-4" />
                 {t("quickReplies")}
@@ -837,6 +847,18 @@ export function MessageComposer({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Products from the WhatsApp catalogue. */}
+      {productsOpen && (
+        <ProductPicker
+          conversationId={conversationId}
+          onClose={() => setProductsOpen(false)}
+          onSend={(payload) => {
+            onSendInteractive(payload, replyTo?.id);
+            onClearReply?.();
+          }}
+        />
+      )}
 
       {/* Quick-reply picker. */}
       <QuickReplyPicker

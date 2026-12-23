@@ -50,6 +50,8 @@ const tablesWithoutDomainData = new Set([
   "store_orders",
   "store_carts",
   "store_messages",
+  // WhatsApp catalogue product list (077): configuration.
+  "whatsapp_catalog_products",
 ]);
 
 function accountScopedTables(): Set<string> {

@@ -473,7 +473,8 @@
       },
       "uploadFailed": "Falha no upload.",
       "instagramWindowClosed": "O Instagram só permite responder até 24 horas após a última mensagem do cliente.",
-      "messengerWindowClosed": "O Messenger só permite responder em até 24 horas após a última mensagem do cliente."
+      "messengerWindowClosed": "O Messenger só permite responder em até 24 horas após a última mensagem do cliente.",
+      "sendProducts": "Enviar produtos"
     },
     "bubble": {
       "photo": "Foto",
@@ -567,6 +568,24 @@
       "resumed": "IA retomada.",
       "updateError": "Não foi possível atualizar o assistente de IA.",
       "networkError": "Não foi possível conectar ao servidor."
+    },
+    "productPicker": {
+      "title": "Enviar produtos",
+      "loadFailed": "Não foi possível carregar os produtos. Tente de novo.",
+      "notConnected": "Nenhum catálogo do WhatsApp conectado ainda. Um administrador pode conectar em Configurações → Loja online.",
+      "message": "Mensagem",
+      "noProducts": "Nenhum produto na sua lista ainda. Você pode enviar o catálogo inteiro ou adicionar produtos em Configurações → Loja online.",
+      "search": "Buscar produtos",
+      "outOfStock": "Sem estoque",
+      "noMatch": "Nenhum produto encontrado.",
+      "searchMore": "Busque para ver mais produtos.",
+      "listTitle": "Título da lista",
+      "defaultBody": "Dê uma olhada. Toque para ver detalhes e pedir.",
+      "defaultTitle": "Nossos produtos",
+      "sendAll": "Enviar catálogo inteiro",
+      "sendChosen": "Enviar escolhidos ({n})",
+      "viewCatalog": "Ver catálogo",
+      "viewItems": "Ver itens"
     }
   },
   "Contacts": {
@@ -2596,6 +2615,36 @@
         "invalid_messages": "Preencha todos os valores '{{…}}'.",
         "invalid_secret": "O segredo de assinatura não parece correto."
       }
+    },
+    "whatsappCatalog": {
+      "title": "Catálogo do WhatsApp",
+      "desc": "Envie produtos dentro da conversa. O cliente monta o carrinho e envia o pedido, que fica salvo com o contato.",
+      "number": "Número do WhatsApp",
+      "step1": "No Meta Commerce Manager, crie um catálogo e adicione seus produtos.",
+      "step2": "No WhatsApp Manager, abra sua conta → Catálogo e escolha esse catálogo.",
+      "step3": "Volte aqui e aperte o botão.",
+      "find": "Encontrar meu catálogo",
+      "typeId": "ID do catálogo (no Commerce Manager → Configurações)",
+      "connect": "Conectar",
+      "notFound": "Não encontramos automaticamente. Digite o ID do catálogo abaixo.",
+      "badId": "O ID do catálogo é um número longo.",
+      "failed": "Não foi possível. Tente de novo.",
+      "saved": "Salvo",
+      "synced": "Conectado. {n} produtos carregados.",
+      "connectedNoRead": "Conectado. A Meta ainda não nos deixa ler os nomes; adicione abaixo os produtos que quer enviar.",
+      "connected": "Conectado ao catálogo {id}",
+      "refresh": "Atualizar",
+      "disconnect": "Desconectar",
+      "disconnectConfirm": "Desconectar este catálogo? Seus produtos na Meta não mudam.",
+      "cart": "Clientes podem usar o carrinho",
+      "visible": "Mostrar o botão da loja no nosso perfil do WhatsApp",
+      "products": "Produtos que você pode enviar ({n})",
+      "addHint": "Adicione um produto manualmente: use exatamente o mesmo ID de conteúdo do Commerce Manager.",
+      "field_retailer_id": "ID de conteúdo",
+      "field_name": "Nome do produto",
+      "field_price": "Preço (opcional)",
+      "add": "Adicionar",
+      "removeProduct": "Remover {name}"
     }
   },
   "SignupPage": {

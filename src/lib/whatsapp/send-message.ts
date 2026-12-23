@@ -29,6 +29,7 @@ import {
   sendMediaMessage,
   sendInteractiveButtons,
   sendInteractiveList,
+  sendProductMessage,
   type MediaKind,
 } from '@/lib/whatsapp/meta-api';
 import {
@@ -36,6 +37,12 @@ import {
   interactivePayloadPreviewText,
   type InteractiveMessagePayload,
 } from '@/lib/whatsapp/interactive';
+import {
+  buildProductInteractive,
+  isProductPayload,
+  validateProductPayload,
+  type ProductPayload,
+} from '@/lib/whatsapp/catalog';
 import { pickAccountNumber } from '@/lib/whatsapp/numbers';
 import { decrypt, encrypt, isLegacyFormat } from '@/lib/whatsapp/encryption';
 import { supabaseAdmin } from '@/lib/flows/admin-client';
@@ -90,7 +97,7 @@ export interface SendMessageParams {
   /** Structured template params (header/body/buttons). */
   templateMessageParams?: unknown;
   /** Structured payload for `messageType === 'interactive'`. */
-  interactivePayload?: InteractiveMessagePayload | null;
+  interactivePayload?: InteractiveMessagePayload | ProductPayload | null;
   replyToMessageId?: string | null;
   senderId?: string | null;
 }
@@ -122,7 +129,7 @@ export function validateSendMessageParams(params: {
   contentText?: string | null;
   mediaUrl?: string | null;
   templateName?: string | null;
-  interactivePayload?: InteractiveMessagePayload | null;
+  interactivePayload?: InteractiveMessagePayload | ProductPayload | null;
 }): void {
   const { messageType, contentText, mediaUrl, templateName, interactivePayload } =
     params;
@@ -160,7 +167,9 @@ export function validateSendMessageParams(params: {
   // Interactive: validate the full structured payload against Meta's
   // limits up front so a bad payload 400s before we touch Meta.
   if (messageType === 'interactive') {
-    const result = validateInteractivePayload(interactivePayload);
+    const result = isProductPayload(interactivePayload)
+      ? validateProductPayload(interactivePayload)
+      : validateInteractivePayload(interactivePayload);
     if (!result.ok) {
       throw new SendMessageError('bad_request', result.error, 400);
     }
@@ -281,6 +290,17 @@ export async function sendMessageToConversation(
     );
   }
 
+  // Products come from the catalogue linked to the sending number, never
+  // from an id in the request.
+  const catalogId = (config.catalog_id as string | null | undefined) ?? null;
+  if (isProductPayload(interactivePayload) && !catalogId) {
+    throw new SendMessageError(
+      'catalog_not_connected',
+      'No WhatsApp catalogue is connected to this number. Connect it in Settings → Online store.',
+      400
+    );
+  }
+
   const accessToken = decrypt(config.access_token);
 
   // Self-heal legacy CBC ciphertexts. Fire-and-forget; idempotent.
@@ -381,6 +401,16 @@ export async function sendMessageToConversation(
     }
     if (messageType === 'interactive') {
       const p = interactivePayload!;
+      if (isProductPayload(p)) {
+        const result = await sendProductMessage({
+          phoneNumberId: config.phone_number_id,
+          accessToken,
+          to: phone,
+          interactive: buildProductInteractive(p, catalogId!),
+          contextMessageId,
+        });
+        return result.messageId;
+      }
       if (p.kind === 'buttons') {
         const result = await sendInteractiveButtons({
           phoneNumberId: config.phone_number_id,
@@ -520,7 +550,9 @@ export async function sendMessageToConversation(
 
   const lastMessageText =
     messageType === 'interactive'
-      ? interactivePayloadPreviewText(interactivePayload!)
+      ? isProductPayload(interactivePayload)
+        ? interactivePayload.body
+        : interactivePayloadPreviewText(interactivePayload!)
       : persistedText || `[${messageType}]`;
 
   await db

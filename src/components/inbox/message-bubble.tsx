@@ -37,6 +37,9 @@ import {
   templateMessageView,
   type TemplateMessageHeader,
 } from "@/lib/whatsapp/template-message-view";
+import { isProductPayload } from "@/lib/whatsapp/catalog";
+import type { InteractiveMessagePayload } from "@/lib/whatsapp/interactive";
+import { ProductMessagePreview } from "./product-picker";
 import { useTranslations } from "next-intl";
 import { fmtTime } from "@/lib/i18n/format";
 import { useIntlTag } from "@/hooks/use-intl-tag";
@@ -71,7 +74,7 @@ interface MessageBubbleProps {
 function LocalizedInteractivePreview({
   payload,
 }: {
-  payload: NonNullable<Message["interactive_payload"]>;
+  payload: InteractiveMessagePayload;
 }) {
   const t = useTranslations("Interactive");
   return (
@@ -338,6 +341,9 @@ function MessageContent({
       //  - OUTBOUND with NO payload (legacy bot/Flow sends from before
       //    migration 035 backfilled the column): show the body text plainly —
       //    it is our own message, NOT a customer tap.
+      if (isProductPayload(message.interactive_payload)) {
+        return <ProductMessagePreview payload={message.interactive_payload} />;
+      }
       if (message.interactive_payload) {
         return <LocalizedInteractivePreview payload={message.interactive_payload} />;
       }
