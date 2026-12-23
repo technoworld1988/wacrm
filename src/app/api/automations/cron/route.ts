@@ -12,6 +12,7 @@ import { processDueFollowUps } from '@/lib/followups/engine'
 import { processDueAppointmentReminders } from '@/lib/appointments/engine'
 import { processDuePaymentReminders } from '@/lib/invoices/engine'
 import { processDueWishes } from '@/lib/wishes/engine'
+import { processDueCartReminders } from '@/lib/store/process'
 import { processScheduledBroadcasts } from '@/lib/broadcasts/scheduled'
 import { processTimeBasedAutomations } from '@/lib/automations/time-based'
 
@@ -64,6 +65,11 @@ export async function GET(request: Request) {
     return 0
   })
 
+  const carts = await processDueCartReminders().catch((err) => {
+    console.error('[store-carts] cron failed:', err)
+    return 0
+  })
+
   // Time-Based automations only QUEUE runs here; they are sent by the
   // pending-executions drain below, so this goes first.
   const timeBased = await processTimeBasedAutomations().catch((err) => {
@@ -85,7 +91,7 @@ export async function GET(request: Request) {
     .limit(50)
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  if (!due || due.length === 0) return NextResponse.json({ processed: 0, expired, requeued, followUps, reminders, payments, wishes, timeBased, scheduled })
+  if (!due || due.length === 0) return NextResponse.json({ processed: 0, expired, requeued, followUps, reminders, payments, wishes, carts, timeBased, scheduled })
 
   let processed = 0
   for (const row of due) {
@@ -109,5 +115,5 @@ export async function GET(request: Request) {
     processed++
   }
 
-  return NextResponse.json({ processed, expired, requeued, followUps, reminders, payments, wishes, timeBased, scheduled })
+  return NextResponse.json({ processed, expired, requeued, followUps, reminders, payments, wishes, carts, timeBased, scheduled })
 }

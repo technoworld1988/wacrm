@@ -13,6 +13,7 @@ import {
   User,
   Tag as TagIcon,
   DollarSign,
+  ShoppingBag,
   StickyNote,
   Plus,
 } from "lucide-react";
@@ -22,8 +23,19 @@ import { useTranslations } from "next-intl";
 import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { FollowUpPanel } from "@/components/followups/follow-up-panel";
 import { AppointmentPanel } from "@/components/appointments/appointment-panel";
+import { itemsText, money } from "@/lib/store/render";
+import type { StoreItem } from "@/lib/store/types";
 import { fmtDateTime } from "@/lib/i18n/format";
 import { useIntlTag } from "@/hooks/use-intl-tag";
+
+interface SidebarOrder {
+  id: string;
+  order_number: string;
+  stage: string;
+  total: number | null;
+  currency: string | null;
+  items: StoreItem[];
+}
 
 interface ContactSidebarProps {
   contact: Contact | null;
@@ -31,12 +43,14 @@ interface ContactSidebarProps {
 
 export function ContactSidebar({ contact }: ContactSidebarProps) {
   const tSidebar = useTranslations("Inbox.sidebar");
+  const tStage = useTranslations("Settings.onlineStore.stage");
   const tThread = useTranslations("Inbox.messageThread");
   const tag = useIntlTag();
 
   const { accountId } = useAuth();
   const [copied, setCopied] = useState(false);
   const [deals, setDeals] = useState<Deal[]>([]);
+  const [orders, setOrders] = useState<SidebarOrder[]>([]);
   const [notes, setNotes] = useState<ContactNote[]>([]);
   const [tags, setTags] = useState<(Tag & { contact_tag_id: string })[]>([]);
   const [newNote, setNewNote] = useState("");
@@ -48,7 +62,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
     const supabase = createClient();
 
     // Fetch deals, notes, and tags in parallel
-    const [dealsRes, notesRes, tagsRes] = await Promise.all([
+    const [dealsRes, notesRes, tagsRes, ordersRes] = await Promise.all([
       supabase
         .from("deals")
         .select("*, stage:pipeline_stages(*)")
@@ -63,7 +77,15 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
         .from("contact_tags")
         .select("id, tag_id, tags(*)")
         .eq("contact_id", contact.id),
+      supabase
+        .from("store_orders")
+        .select("id, order_number, stage, total, currency, items")
+        .eq("contact_id", contact.id)
+        .order("created_at", { ascending: false })
+        .limit(5),
     ]);
+
+    setOrders((ordersRes.data ?? []) as SidebarOrder[]);
 
     if (dealsRes.data) setDeals(dealsRes.data);
     if (notesRes.data) setNotes(notesRes.data);
@@ -263,6 +285,32 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
 
           {/* Divider */}
           <div className="my-4 border-t border-border" />
+
+          {/* Online store + WhatsApp catalogue orders: only when there are any */}
+          {orders.length > 0 && (
+            <>
+              <div>
+                <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <ShoppingBag className="h-3 w-3" />
+                  {tSidebar("orders")}
+                </div>
+                <div className="mt-2 space-y-2">
+                  {orders.map((o) => (
+                    <div key={o.id} className="rounded-lg bg-muted px-3 py-2">
+                      <div className="flex items-center justify-between gap-2 text-sm font-medium text-foreground">
+                        <span className="truncate">#{o.order_number}</span>
+                        <span>{money(o.total === null ? null : Number(o.total), o.currency)}</span>
+                      </div>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {itemsText(o.items ?? [])} · {tStage(o.stage as "placed")}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="my-4 border-t border-border" />
+            </>
+          )}
 
           {/* Follow-up sequence + reminder */}
           <FollowUpPanel key={contact.id} contactId={contact.id} />

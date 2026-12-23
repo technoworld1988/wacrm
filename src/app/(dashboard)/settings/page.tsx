@@ -14,6 +14,7 @@ import { AppearancePanel } from '@/components/settings/appearance-panel';
 import { WhatsAppConfig } from '@/components/settings/whatsapp-config';
 import { WhatsAppNumbersCard } from '@/components/settings/whatsapp-numbers-card';
 import { MetaChannelsCard } from '@/components/settings/meta-channels-card';
+import { OnlineStorePanel } from '@/components/settings/online-store-panel';
 import { WebFormsPanel } from '@/components/settings/web-forms-panel';
 import { TemplateManager } from '@/components/settings/template-manager';
 import { QuickRepliesManager } from '@/components/settings/quick-replies-manager';
@@ -86,6 +87,7 @@ function SettingsPageInner() {
       </div>
     ),
     'web-forms': <WebFormsPanel />,
+    'online-store': <OnlineStorePanel />,
     templates: <TemplateManager />,
     'quick-replies': <QuickRepliesManager />,
     fields: <FieldsAndTagsPanel />,

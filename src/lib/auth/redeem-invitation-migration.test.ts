@@ -44,6 +44,12 @@ const tablesWithoutDomainData = new Set([
   "web_forms",
   "web_form_submissions",
   "meta_leads",
+  // Online stores (076): connections are configuration; orders, carts and
+  // the message log hang off them (contact links are nulled on delete).
+  "store_connections",
+  "store_orders",
+  "store_carts",
+  "store_messages",
 ]);
 
 function accountScopedTables(): Set<string> {

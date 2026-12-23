@@ -1,0 +1,273 @@
+{
+ "pending": {
+  "id": 16,
+  "number": "16",
+  "status": "pending",
+  "currency": "INR",
+  "date_created_gmt": "2026-12-23T17:16:11",
+  "date_modified_gmt": "2026-12-23T17:16:11",
+  "total": "4998.00",
+  "billing": {
+   "first_name": "Ravi",
+   "last_name": "Das",
+   "company": "",
+   "address_1": "",
+   "address_2": "",
+   "city": "",
+   "state": "",
+   "postcode": "",
+   "country": "IN",
+   "email": "",
+   "phone": "+91 90000 11111"
+  },
+  "shipping": {
+   "first_name": "",
+   "last_name": "",
+   "company": "",
+   "address_1": "",
+   "address_2": "",
+   "city": "",
+   "state": "",
+   "postcode": "",
+   "country": "",
+   "phone": ""
+  },
+  "meta_data": [],
+  "line_items": [
+   {
+    "product_id": 11,
+    "name": "Red Banarasi Saree",
+    "quantity": 2,
+    "total": "4998.00"
+   }
+  ],
+  "payment_url": "http://localhost:8088/checkout/order-pay/16/?pay_for_order=true&key=wc_order_ZyL9Ifibdcob0"
+ },
+ "processing": {
+  "id": 16,
+  "number": "16",
+  "status": "processing",
+  "currency": "INR",
+  "date_created_gmt": "2026-12-23T17:16:11",
+  "date_modified_gmt": "2026-12-23T17:16:11",
+  "total": "4998.00",
+  "billing": {
+   "first_name": "Ravi",
+   "last_name": "Das",
+   "company": "",
+   "address_1": "",
+   "address_2": "",
+   "city": "",
+   "state": "",
+   "postcode": "",
+   "country": "IN",
+   "email": "",
+   "phone": "+91 90000 11111"
+  },
+  "shipping": {
+   "first_name": "",
+   "last_name": "",
+   "company": "",
+   "address_1": "",
+   "address_2": "",
+   "city": "",
+   "state": "",
+   "postcode": "",
+   "country": "",
+   "phone": ""
+  },
+  "meta_data": [],
+  "line_items": [
+   {
+    "product_id": 11,
+    "name": "Red Banarasi Saree",
+    "quantity": 2,
+    "total": "4998.00"
+   }
+  ],
+  "payment_url": "http://localhost:8088/checkout/order-pay/16/?pay_for_order=true&key=wc_order_ZyL9Ifibdcob0"
+ },
+ "completed": {
+  "id": 16,
+  "number": "16",
+  "status": "completed",
+  "currency": "INR",
+  "date_created_gmt": "2026-12-23T17:16:11",
+  "date_modified_gmt": "2026-12-23T17:16:12",
+  "total": "4998.00",
+  "billing": {
+   "first_name": "Ravi",
+   "last_name": "Das",
+   "company": "",
+   "address_1": "",
+   "address_2": "",
+   "city": "",
+   "state": "",
+   "postcode": "",
+   "country": "IN",
+   "email": "",
+   "phone": "+91 90000 11111"
+  },
+  "shipping": {
+   "first_name": "",
+   "last_name": "",
+   "company": "",
+   "address_1": "",
+   "address_2": "",
+   "city": "",
+   "state": "",
+   "postcode": "",
+   "country": "",
+   "phone": ""
+  },
+  "meta_data": [
+   {
+    "id": 22,
+    "key": "_wc_shipment_tracking_items",
+    "value": [
+     {
+      "tracking_number": "DTDC123",
+      "custom_tracking_link": "https://www.dtdc.in/t?n=DTDC123"
+     }
+    ]
+   }
+  ],
+  "line_items": [
+   {
+    "product_id": 11,
+    "name": "Red Banarasi Saree",
+    "quantity": 2,
+    "total": "4998.00"
+   }
+  ],
+  "payment_url": "http://localhost:8088/checkout/order-pay/16/?pay_for_order=true&key=wc_order_ZyL9Ifibdcob0"
+ },
+ "refunded": {
+  "id": 16,
+  "number": "16",
+  "status": "refunded",
+  "currency": "INR",
+  "date_created_gmt": "2026-12-23T17:16:11",
+  "date_modified_gmt": "2026-12-23T17:16:13",
+  "total": "4998.00",
+  "billing": {
+   "first_name": "Ravi",
+   "last_name": "Das",
+   "company": "",
+   "address_1": "",
+   "address_2": "",
+   "city": "",
+   "state": "",
+   "postcode": "",
+   "country": "IN",
+   "email": "",
+   "phone": "+91 90000 11111"
+  },
+  "shipping": {
+   "first_name": "",
+   "last_name": "",
+   "company": "",
+   "address_1": "",
+   "address_2": "",
+   "city": "",
+   "state": "",
+   "postcode": "",
+   "country": "",
+   "phone": ""
+  },
+  "meta_data": [
+   {
+    "id": 22,
+    "key": "_wc_shipment_tracking_items",
+    "value": [
+     {
+      "tracking_number": "DTDC123",
+      "custom_tracking_link": "https://www.dtdc.in/t?n=DTDC123"
+     }
+    ]
+   }
+  ],
+  "line_items": [
+   {
+    "product_id": 11,
+    "name": "Red Banarasi Saree",
+    "quantity": 2,
+    "total": "4998.00"
+   }
+  ],
+  "payment_url": "http://localhost:8088/checkout/order-pay/16/?pay_for_order=true&key=wc_order_ZyL9Ifibdcob0"
+ },
+ "cart": {
+  "cart_id": "498652eb24bbb48a6caee8a7c9b5de76",
+  "name": "Amit Roy",
+  "phone": "9123456780",
+  "country": "IN",
+  "email": "amit@example.com",
+  "items": [
+   {
+    "name": "Red Banarasi Saree",
+    "quantity": 1,
+    "price": 2499
+   }
+  ],
+  "total": 2499,
+  "currency": "INR",
+  "recover_url": "http://localhost:8088/checkout/?wcrm_cart=498652eb24bbb48a6caee8a7c9b5de76",
+  "updated_at": "2026-12-23T17:16:23"
+ },
+ "processing_cart": {
+  "id": 18,
+  "number": "18",
+  "status": "processing",
+  "currency": "INR",
+  "date_created_gmt": "2026-12-23T17:16:26",
+  "date_modified_gmt": "2026-12-23T17:16:26",
+  "total": "2499.00",
+  "billing": {
+   "first_name": "Amit",
+   "last_name": "Roy",
+   "company": "",
+   "address_1": "2 Park St",
+   "address_2": "",
+   "city": "Kolkata",
+   "state": "WB",
+   "postcode": "700016",
+   "country": "IN",
+   "email": "amit@example.com",
+   "phone": "9123456780"
+  },
+  "shipping": {
+   "first_name": "Amit",
+   "last_name": "Roy",
+   "company": "",
+   "address_1": "2 Park St",
+   "address_2": "",
+   "city": "Kolkata",
+   "state": "WB",
+   "postcode": "700016",
+   "country": "IN",
+   "phone": "9123456780"
+  },
+  "meta_data": [
+   {
+    "id": 33,
+    "key": "_wc_other/wcrm/whatsapp-optin",
+    "value": "1"
+   },
+   {
+    "id": 46,
+    "key": "_wcrm_cart",
+    "value": "498652eb24bbb48a6caee8a7c9b5de76"
+   }
+  ],
+  "line_items": [
+   {
+    "product_id": 11,
+    "name": "Red Banarasi Saree",
+    "quantity": 1,
+    "total": "2499.00"
+   }
+  ],
+  "payment_url": "http://localhost:8088/checkout/order-pay/18/?pay_for_order=true&key=wc_order_LEZWzufloaZXf"
+ }
+}
