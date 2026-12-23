@@ -2567,7 +2567,7 @@
       "cartHint": "One reminder per checkout, never at night, and never after they buy.",
       "cartDelay": "Send the reminder after",
       "minutes": "{n} minutes",
-      "hours": "{n} hours",
+      "hours": "{n, plural, one {# hour} other {# hours}}",
       "cartConsent": "Only remind people who agreed to WhatsApp messages. Our WooCommerce plugin asks them at checkout. In Shopify, say it clearly in your checkout or privacy text.",
       "tag": "Tag for these customers",
       "defaultTag": "Online customer (default)",

@@ -2567,7 +2567,7 @@
       "cartHint": "Un recordatorio por compra, nunca de noche y nunca después de comprar.",
       "cartDelay": "Enviar el recordatorio después de",
       "minutes": "{n} minutos",
-      "hours": "{n} horas",
+      "hours": "{n, plural, one {# hora} other {# horas}}",
       "cartConsent": "Recuerda solo a quien aceptó mensajes de WhatsApp. Nuestro plugin de WooCommerce lo pregunta al pagar. En Shopify, indícalo claramente en el pago o en tu política de privacidad.",
       "tag": "Etiqueta para estos clientes",
       "defaultTag": "Online customer (predeterminada)",
