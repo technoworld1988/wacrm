@@ -19,6 +19,7 @@ import { assertConversationInAccount } from '@/lib/whatsapp/conversation-scope'
 import { assertServiceWindowOpen } from '@/lib/whatsapp/service-window'
 import { supabaseAdmin } from './admin-client'
 import { getT } from '@/lib/i18n/translate'
+import { assertAccountRunning } from '@/lib/platform/account-gate'
 
 const t = getT('LibErrors')
 
@@ -110,6 +111,7 @@ export async function engineSendText(
   // Same for the conversation the message lands in — see
   // conversation-scope.ts (GHSA-m4fx-g6pr-hrw8).
   await assertConversationInAccount(db, args.conversationId, args.accountId)
+  await assertAccountRunning(db, args.accountId)
 
   // Free-form only inside WhatsApp's 24h window (see service-window.ts).
   await assertServiceWindowOpen(db, {
@@ -234,6 +236,7 @@ export async function engineSendMedia(
   // Same for the conversation the message lands in — see
   // conversation-scope.ts (GHSA-m4fx-g6pr-hrw8).
   await assertConversationInAccount(db, args.conversationId, args.accountId)
+  await assertAccountRunning(db, args.accountId)
 
   // Free-form only inside WhatsApp's 24h window (see service-window.ts).
   await assertServiceWindowOpen(db, {
@@ -399,6 +402,7 @@ async function sendInteractiveViaMeta(
   // Same for the conversation the message lands in — see
   // conversation-scope.ts (GHSA-m4fx-g6pr-hrw8).
   await assertConversationInAccount(db, input.conversationId, input.accountId)
+  await assertAccountRunning(db, input.accountId)
 
   // Free-form only inside WhatsApp's 24h window (see service-window.ts).
   await assertServiceWindowOpen(db, {

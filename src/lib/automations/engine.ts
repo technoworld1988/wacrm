@@ -29,6 +29,7 @@ import { validateInteractivePayload } from '@/lib/whatsapp/interactive'
 import { isDeliverableUrl } from '@/lib/webhooks/ssrf'
 import { getT } from '@/lib/i18n/translate'
 import { isWithinTimeWindow } from './time-of-day'
+import { accountIsRunning, MAX_QUEUE_LATE_MS } from '@/lib/platform/account-gate'
 
 /** Step errors land in automation_logs and are shown on the logs page. */
 const tErr = getT('LibErrors.engine')
@@ -75,6 +76,7 @@ export interface DispatchInput {
 export async function runAutomationsForTrigger(input: DispatchInput): Promise<void> {
   try {
     const db = supabaseAdmin()
+    if (!(await accountIsRunning(db, input.accountId))) return
 
     // Tenant isolation. `contactId` can be caller-supplied (the manual
     // POST /api/automations/engine entrypoint reads it straight from the
@@ -240,6 +242,7 @@ export async function resumeAwaitingReply(input: AwaitingReplyInput): Promise<bo
   let claimedId: string | null = null
   try {
     const db = supabaseAdmin()
+    if (!(await accountIsRunning(db, input.accountId))) return false
     // Newest first; a park supersedes older waits, so normally there is
     // at most one. The deadline is checked here rather than trusted to
     // the cron sweep, so an expired wait is never resumed even when the
@@ -344,6 +347,26 @@ export async function expireAwaitingReplies(now: Date = new Date()): Promise<num
   for (const row of rows) {
     await setLogError(row.log_id, tErr('noReplyWithin24h'))
   }
+  return rows.length
+}
+
+/**
+ * Drop waiting runs that are days overdue — the client's plan had ended
+ * (or the server was down). Sending them now would confuse customers.
+ */
+export async function expireOverdueExecutions(now: Date = new Date()): Promise<number> {
+  const { data, error } = await supabaseAdmin()
+    .from('automation_pending_executions')
+    .update({ status: 'expired' })
+    .eq('status', 'pending')
+    .lt('run_at', new Date(now.getTime() - MAX_QUEUE_LATE_MS).toISOString())
+    .select('id, log_id')
+  if (error) {
+    console.error('[automations] expire overdue runs failed:', error)
+    return 0
+  }
+  const rows = (data ?? []) as { id: string; log_id: string | null }[]
+  for (const row of rows) await setLogError(row.log_id, tErr('tooLateToSend'))
   return rows.length
 }
 

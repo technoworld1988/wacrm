@@ -4,6 +4,7 @@ import { supabaseAdmin } from '@/lib/automations/admin-client'
 import {
   claimPendingExecution,
   expireAwaitingReplies,
+  expireOverdueExecutions,
   requeueStalledExecutions,
   resumePendingExecution,
 } from '@/lib/automations/engine'
@@ -15,6 +16,7 @@ import { processDueWishes } from '@/lib/wishes/engine'
 import { processDueCartReminders } from '@/lib/store/process'
 import { processScheduledBroadcasts } from '@/lib/broadcasts/scheduled'
 import { processTimeBasedAutomations } from '@/lib/automations/time-based'
+import { stoppedAccountIds, withoutAccounts } from '@/lib/platform/account-gate'
 
 /**
  * Drain due `automation_pending_executions` rows. Meant to be hit
@@ -47,6 +49,7 @@ export async function GET(request: Request) {
   // status and explains the outcome on the log.
   const expired = await expireAwaitingReplies()
   const requeued = await requeueStalledExecutions()
+  await expireOverdueExecutions()
   // Follow-up sequences ride the same per-minute tick.
   const followUps = await processDueFollowUps().catch((err) => {
     console.error('[followups] cron failed:', err)
@@ -82,9 +85,11 @@ export async function GET(request: Request) {
   })
 
   const admin = supabaseAdmin()
-  const { data: due, error } = await admin
-    .from('automation_pending_executions')
-    .select('*')
+  const stopped = await stoppedAccountIds(admin)
+  const { data: due, error } = await withoutAccounts(
+    admin.from('automation_pending_executions').select('*'),
+    stopped,
+  )
     .eq('status', 'pending')
     .lte('run_at', new Date().toISOString())
     .order('run_at', { ascending: true })

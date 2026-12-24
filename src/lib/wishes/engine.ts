@@ -13,6 +13,7 @@ import { resolveAuditUserId } from '@/lib/api/v1/contacts'
 import { findOrCreateConversationRow } from '@/lib/whatsapp/resolve-conversation'
 import { toVariableList } from '@/lib/followups/schedule'
 import { WISH_KINDS, inSendWindow, istNow, monthDaysForToday, renderWishVariable, type WishKind } from './schedule'
+import { stoppedAccountIds } from '@/lib/platform/account-gate'
 
 export interface WishSettingsRow {
   account_id: string
@@ -49,14 +50,14 @@ export async function processDueWishes(now: Date = new Date(), limit = 40): Prom
   if (due.length === 0) return 0
 
   const { data: demoRows } = await db.from('accounts').select('id').in('id', due.map((s) => s.account_id)).eq('is_demo', true)
-  const demo = new Set((demoRows ?? []).map((a) => a.id as string))
+  const skip = new Set([...(demoRows ?? []).map((a) => a.id as string), ...(await stoppedAccountIds(db, now))])
   const today = monthDaysForToday(now)
   const year = istNow(now).year
 
   let attempted = 0
   for (const s of due) {
     if (attempted >= limit) break
-    if (demo.has(s.account_id)) continue
+    if (skip.has(s.account_id)) continue
     for (const kind of WISH_KINDS) {
       if (attempted >= limit) break
       const tpl = templateFor(s, kind)

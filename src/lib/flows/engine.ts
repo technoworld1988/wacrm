@@ -41,6 +41,7 @@ import {
 } from "./meta-send";
 import { decideFallback, resolveFallbackPolicy } from "./fallback";
 import { addContactTagAndDispatch } from "@/lib/contacts/tag-events";
+import { accountIsRunning } from "@/lib/platform/account-gate";
 import { removeContactTag } from "@/lib/contacts/tag-write";
 import { checkRunTimeout, markRunTimedOut, type RunTimeoutCheck } from "./timeout";
 import {
@@ -991,6 +992,9 @@ export async function dispatchInboundToFlows(
   const db = supabaseAdmin();
   let ownedRunId: string | null = null;
   try {
+    if (!(await accountIsRunning(db, input.accountId))) {
+      return { consumed: false, outcome: "no_match" };
+    }
     const activeRun = await loadActiveRunForContact(
       db,
       input.accountId,

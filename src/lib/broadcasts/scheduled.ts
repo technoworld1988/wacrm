@@ -23,6 +23,7 @@ import { BroadcastError, deliverBroadcast, finalizeBroadcastStatus } from '@/lib
 import { claimBroadcastDelivery, planBroadcastResume, releaseBroadcastDelivery } from '@/lib/whatsapp/broadcast-resume'
 import { nextBroadcastRun, type BroadcastRepeat } from '@/lib/scheduling/schedule'
 import { fetchCustomValuesFor, resolveAudienceForAccount, type StoredAudience } from './server-audience'
+import { MAX_QUEUE_LATE_MS, stoppedAccountIds, withoutAccounts } from '@/lib/platform/account-gate'
 
 /** Messages sent per cron tick (the tick shares a function timeout with other jobs). */
 export const SEND_PER_TICK = 150
@@ -148,9 +149,13 @@ export async function processScheduledBroadcasts(now: Date = new Date()): Promis
   const db = supabaseAdmin()
 
   // 1) Start any schedule whose time has come.
-  const { data: due } = await db
-    .from('broadcasts')
-    .select('id, account_id, user_id, name, template_name, template_language, template_variables, audience_filter, scheduled_at, whatsapp_config_id')
+  const stopped = await stoppedAccountIds(db, now)
+  const { data: due } = await withoutAccounts(
+    db
+      .from('broadcasts')
+      .select('id, account_id, user_id, name, template_name, template_language, template_variables, audience_filter, scheduled_at, whatsapp_config_id'),
+    stopped,
+  )
     .eq('status', 'scheduled')
     .lte('scheduled_at', now.toISOString())
     .order('scheduled_at', { ascending: true })
@@ -173,9 +178,10 @@ export async function processScheduledBroadcasts(now: Date = new Date()): Promis
   }
 
   // 2) Keep sending the ones in progress, a slice per tick.
-  const { data: sending } = await db
-    .from('broadcasts')
-    .select('id, account_id')
+  const { data: sending } = await withoutAccounts(
+    db.from('broadcasts').select('id, account_id, scheduled_at'),
+    stopped,
+  )
     .eq('status', 'sending')
     .not('audience_filter->schedule', 'is', null)
     .gt('total_recipients', 0) // only once every recipient row is written
@@ -185,6 +191,12 @@ export async function processScheduledBroadcasts(now: Date = new Date()): Promis
   let attempted = 0
   for (const b of sending ?? []) {
     if (budget <= 0) break
+    // Cut off half-way when the plan ended and renewed days later: don't
+    // send the rest by itself. "Resume sending" is still there.
+    if (now.getTime() - Date.parse(b.scheduled_at as string) > MAX_QUEUE_LATE_MS) {
+      await db.from('broadcasts').update({ status: 'failed', updated_at: now.toISOString() }).eq('id', b.id).eq('status', 'sending')
+      continue
+    }
     const n = await deliverSlice(db, b.account_id as string, b.id as string, budget)
     budget -= n
     attempted += n
