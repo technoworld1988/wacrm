@@ -17,6 +17,10 @@
     "linkInvalid": "इस लिंक से साइन इन नहीं हो सका। अगर आप ईमेल कन्फ़र्म कर रहे थे, तो हो सकता है वह पहले ही वेरिफ़ाई हो चुका हो — नीचे साइन इन करें। पासवर्ड रीसेट के लिए नया लिंक मंगाएं और उसे उसी ब्राउज़र में खोलें जिससे मंगाया था।",
     "poweredBy": "TECHNO WORLD द्वारा संचालित"
   },
+  "PasswordInput": {
+    "show": "पासवर्ड दिखाएं",
+    "hide": "पासवर्ड छिपाएं"
+  },
   "Sidebar": {
     "title": "WhatsApp के लिए CRM टेम्पलेट",
     "primaryNav": "मुख्य",
@@ -1753,7 +1757,7 @@
       "done": "हो गया",
       "dialogTitle": "किसी साथी को बुलाएं",
       "networkError": "सर्वर तक नहीं पहुंच सके। फिर से कोशिश करें?",
-      "fallbackAccountName": "हमारे wacrm अकाउंट",
+      "fallbackAccountName": "हमारे WCRM अकाउंट",
       "dialogDesc": "एक बार चलने वाला आमंत्रण लिंक बनाएं। इसे WhatsApp, Slack या किसी भी तरीके से भेजें — ईमेल सेवा की ज़रूरत नहीं।",
       "roleLabel": "रोल",
       "validForLabel": "लिंक कितने समय मान्य",
@@ -1770,7 +1774,7 @@
       "labelTooLong": "नाम {max} अक्षर या उससे कम होना चाहिए",
       "copied": "आमंत्रण लिंक कॉपी हो गया",
       "clipboardBlocked": "क्लिपबोर्ड बंद है — लिंक हाथ से कॉपी करें",
-      "whatsappMessage": "इस लिंक से wacrm पर {accountName} से जुड़ें ({expiresInDays} दिन तक मान्य): {url}",
+      "whatsappMessage": "इस लिंक से WCRM पर {accountName} से जुड़ें ({expiresInDays} दिन तक मान्य): {url}",
       "createFailed": "आमंत्रण नहीं बन सका"
     },
     "tagsAndFields": {
@@ -1891,8 +1895,8 @@
       "saveResubmit": "सेव करें और दोबारा भेजें",
       "submitApproval": "मंज़ूरी के लिए भेजें",
       "deleteDialogTitle": "टेम्पलेट डिलीट करें?",
-      "deleteMetaDesc": "\"{name}\" Meta और wacrm दोनों से डिलीट हो जाएगा। इस टेम्पलेट वाले चालू ब्रॉडकास्ट अगली बार भेजने पर फ़ेल होने लगेंगे। यह वापस नहीं होगा।",
-      "deleteLocalDesc": "\"{name}\" wacrm से डिलीट हो जाएगा। इसे कभी Meta को भेजा नहीं गया था, इसलिए वहां कुछ हटाने की ज़रूरत नहीं।",
+      "deleteMetaDesc": "\"{name}\" Meta और WCRM दोनों से डिलीट हो जाएगा। इस टेम्पलेट वाले चालू ब्रॉडकास्ट अगली बार भेजने पर फ़ेल होने लगेंगे। यह वापस नहीं होगा।",
+      "deleteLocalDesc": "\"{name}\" WCRM से डिलीट हो जाएगा। इसे कभी Meta को भेजा नहीं गया था, इसलिए वहां कुछ हटाने की ज़रूरत नहीं।",
       "deleting": "डिलीट हो रहा है…",
       "delete": "डिलीट करें",
       "toastLoadFailed": "टेम्पलेट लोड नहीं हो सके",
@@ -1944,7 +1948,7 @@
       "notConnected": "कनेक्ट नहीं",
       "connectedDesc": "आपका एक्सेस टोकन Meta से जुड़ जाता है। वेबहुक सच में जुड़े हैं या नहीं, यह नीचे रजिस्ट्रेशन स्थिति में देखें।",
       "notConnectedDesc": "अपना WhatsApp Business अकाउंट जोड़ने के लिए नीचे Meta API क्रेडेंशियल डालें।",
-      "registered": "रजिस्टर्ड — Meta घटनाएं wacrm को भेजेगा",
+      "registered": "रजिस्टर्ड — Meta घटनाएं WCRM को भेजेगा",
       "notRegistered": "रजिस्टर्ड नहीं — Meta घटनाएं नहीं भेजेगा",
       "verifyWithMeta": "Meta से जांचें",
       "subscribedSince": "{date} से जुड़ा है। अगर घटनाएं आना बंद हो जाएं तो Meta से जांचें दबाएं।",
@@ -1969,7 +1973,7 @@
       "twoStepPin": "दो-स्टेप वेरिफ़िकेशन PIN",
       "optional": "(वैकल्पिक)",
       "pinPlaceholder": "Meta WhatsApp Manager का 6 अंकों वाला PIN",
-      "pinHint": "सिर्फ़ असली (प्रोडक्शन) नंबर पर आने वाले मैसेज जोड़ने के लिए ज़रूरी। इसे Meta Business Manager → WhatsApp Accounts → Phone Numbers → Two-step verification में सेट करें, फिर यहां डालें ताकि wacrm नंबर जोड़ सके — वरना Meta आने वाली घटनाएं उस ऐप को भेजता है जिसने नंबर आखिरी बार लिया था (एक ही WABA के दूसरे नंबर में यही दिक्कत आती है)। Meta टेस्ट नंबर में PIN नहीं होता और वे पहले से रजिस्टर्ड होते हैं — उनके लिए खाली छोड़ें। खाली छोड़ने पर मौजूदा रजिस्ट्रेशन भी जैसा है वैसा रहता है।",
+      "pinHint": "सिर्फ़ असली (प्रोडक्शन) नंबर पर आने वाले मैसेज जोड़ने के लिए ज़रूरी। इसे Meta Business Manager → WhatsApp Accounts → Phone Numbers → Two-step verification में सेट करें, फिर यहां डालें ताकि WCRM नंबर जोड़ सके — वरना Meta आने वाली घटनाएं उस ऐप को भेजता है जिसने नंबर आखिरी बार लिया था (एक ही WABA के दूसरे नंबर में यही दिक्कत आती है)। Meta टेस्ट नंबर में PIN नहीं होता और वे पहले से रजिस्टर्ड होते हैं — उनके लिए खाली छोड़ें। खाली छोड़ने पर मौजूदा रजिस्ट्रेशन भी जैसा है वैसा रहता है।",
       "webhookTitle": "वेबहुक कॉन्फ़िगरेशन",
       "webhookDesc": "Meta App Dashboard में इस URL को वेबहुक कॉलबैक के रूप में डालें।",
       "webhookUrl": "वेबहुक कॉलबैक URL",
@@ -2283,7 +2287,7 @@
     },
     "aiConfig": {
       "title": "एजेंट सेटअप",
-      "description": "अपनी OpenAI, Anthropic या OpenAI-compatible API की इस्तेमाल करें। wacrm आपकी की से सीधे प्रोवाइडर को कॉल करता है — हर यूज़र पर AI फ़ीस नहीं, और आपका डेटा आपका ही रहता है। इससे इनबॉक्स में AI ड्राफ़्ट, ऑटो-रिप्लाई बॉट और प्लेग्राउंड चलते हैं।",
+      "description": "अपनी OpenAI, Anthropic या OpenAI-compatible API की इस्तेमाल करें। WCRM आपकी की से सीधे प्रोवाइडर को कॉल करता है — हर यूज़र पर AI फ़ीस नहीं, और आपका डेटा आपका ही रहता है। इससे इनबॉक्स में AI ड्राफ़्ट, ऑटो-रिप्लाई बॉट और प्लेग्राउंड चलते हैं।",
       "adminOnlyConfig": "AI कॉन्फ़िगरेशन सिर्फ़ एडमिन और मालिक बदल सकते हैं।",
       "loadFailed": "AI कॉन्फ़िगरेशन लोड नहीं हो सका",
       "providerAndKey": "प्रोवाइडर और की",
@@ -3207,7 +3211,7 @@
       "wabaIdDigits": "WhatsApp Business Account ID must contain only digits — copy it from Meta → WhatsApp → API Setup.",
       "pinDigits": "PIN must be exactly 6 digits.",
       "validateFailed": "Failed to validate configuration",
-      "numberLinkedElsewhere": "This WhatsApp phone number is already linked to another account on this instance. Each phone number can only be connected to one wacrm user.",
+      "numberLinkedElsewhere": "This WhatsApp phone number is already linked to another account on this instance. Each phone number can only be connected to one WCRM user.",
       "encryptFailed": "Failed to encrypt token. Check that ENCRYPTION_KEY is a valid 64-character hex string in your environment variables.",
       "updateFailed": "Failed to update configuration",
       "saveFailed": "Failed to save configuration",
