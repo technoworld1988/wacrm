@@ -2898,6 +2898,7 @@
       "pausedWhileWaitingForReply": "답장을 기다리는 동안 자동화가 일시 중지되었습니다",
       "noReplyWithin24h": "24시간 내 답장 없음",
       "parkForReplyFailed": "답장 대기 상태로 전환할 수 없습니다: {message}",
+      "tooLateToSend": "전송되지 않음: 3일 이상 지연됨",
       "pausedWhileWaiting": "대기 중에 자동화가 일시 중지되었습니다",
       "stepRemovedWhileWaiting": "이 실행이 대기하던 단계가 삭제되었거나 분기 밖으로 이동되었습니다",
       "scheduleWaitFailed": "대기를 예약할 수 없습니다: {message}",

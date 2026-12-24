@@ -2898,6 +2898,7 @@
       "pausedWhileWaitingForReply": "automation paused while waiting for reply",
       "noReplyWithin24h": "no reply within 24h",
       "parkForReplyFailed": "could not park for reply: {message}",
+      "tooLateToSend": "পাঠানো হয়নি: ৩ দিনের বেশি দেরি হয়ে গেছে",
       "pausedWhileWaiting": "automation paused while waiting",
       "stepRemovedWhileWaiting": "the step this run was waiting at was removed or moved out of its branch",
       "scheduleWaitFailed": "could not schedule the wait: {message}",

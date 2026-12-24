@@ -20,6 +20,7 @@
 import { supabaseAdmin } from './admin-client'
 import { automationDue, isValidSchedule, type AutomationSchedule } from '@/lib/scheduling/schedule'
 import { resolveAudienceForAccount } from '@/lib/broadcasts/server-audience'
+import { stoppedAccountIds, withoutAccounts } from '@/lib/platform/account-gate'
 
 /** Hard ceiling on contacts per run, matching the broadcast cap. */
 export const TIME_BASED_MAX_CONTACTS = 5000
@@ -114,9 +115,11 @@ async function fire(row: AutomationRow, cfg: TimeBasedConfig): Promise<number> {
 /** Cron entry point. Returns how many contact runs were queued. */
 export async function processTimeBasedAutomations(now: Date = new Date()): Promise<number> {
   const db = supabaseAdmin()
-  const { data, error } = await db
-    .from('automations')
-    .select('id, account_id, user_id, trigger_config, updated_at, created_at')
+  const stopped = await stoppedAccountIds(db, now)
+  const { data, error } = await withoutAccounts(
+    db.from('automations').select('id, account_id, user_id, trigger_config, updated_at, created_at'),
+    stopped,
+  )
     .eq('trigger_type', 'time_based')
     .eq('is_active', true)
   if (error) {

@@ -20,6 +20,7 @@ import {
 } from '@/lib/whatsapp/template-body'
 import { supabaseAdmin } from './admin-client'
 import { getT } from '@/lib/i18n/translate'
+import { assertAccountRunning } from '@/lib/platform/account-gate'
 
 const t = getT('LibErrors')
 
@@ -139,6 +140,7 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
   // Same for the conversation the message lands in — see
   // conversation-scope.ts (GHSA-m4fx-g6pr-hrw8).
   await assertConversationInAccount(db, input.conversationId, input.accountId)
+  await assertAccountRunning(db, input.accountId)
 
   // Free-form text only inside WhatsApp's 24h window. Outside it Meta
   // accepts the call and fails it seconds later (131047), so the run

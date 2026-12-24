@@ -2898,6 +2898,7 @@
       "pausedWhileWaitingForReply": "automação pausada enquanto aguardava resposta",
       "noReplyWithin24h": "sem resposta em 24h",
       "parkForReplyFailed": "não foi possível aguardar a resposta: {message}",
+      "tooLateToSend": "não enviado: mais de 3 dias de atraso",
       "pausedWhileWaiting": "automação pausada durante a espera",
       "stepRemovedWhileWaiting": "a etapa em que esta execução aguardava foi removida ou saiu do seu ramo",
       "scheduleWaitFailed": "não foi possível agendar a espera: {message}",
