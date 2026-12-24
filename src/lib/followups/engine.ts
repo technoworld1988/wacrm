@@ -11,6 +11,7 @@ import { engineSendTemplate } from '@/lib/automations/meta-send'
 import { resolveAuditUserId } from '@/lib/api/v1/contacts'
 import { findOrCreateConversationRow } from '@/lib/whatsapp/resolve-conversation'
 import { nextRunAt, renderVariable, toVariableList } from './schedule'
+import { accountIsRunning, MAX_QUEUE_LATE_MS, stoppedAccountIds, withoutAccounts } from '@/lib/platform/account-gate'
 
 export interface FollowUpStepRow {
   id: string
@@ -115,6 +116,7 @@ export async function markFollowUpsReplied(accountId: string, contactId: string)
  */
 export async function autoEnrollNewContact(accountId: string, contactId: string): Promise<void> {
   try {
+    if (!(await accountIsRunning(supabaseAdmin(), accountId))) return
     const { data: seq } = await supabaseAdmin()
       .from('followup_sequences')
       .select('id')
@@ -137,10 +139,14 @@ const CLAIM_STALE_MS = 10 * 60 * 1000
 export async function processDueFollowUps(limit = 30, now: Date = new Date()): Promise<number> {
   const db = supabaseAdmin()
   const staleBefore = new Date(now.getTime() - CLAIM_STALE_MS).toISOString()
-  const { data: due, error } = await db
-    .from('followup_enrollments')
-    .select('id, account_id, sequence_id, contact_id, next_step, claimed_at')
-    .eq('status', 'active')
+  const stopped = await stoppedAccountIds(db, now)
+  const { data: due, error } = await withoutAccounts(
+    db
+      .from('followup_enrollments')
+      .select('id, account_id, sequence_id, contact_id, next_step, claimed_at, next_run_at')
+      .eq('status', 'active'),
+    stopped,
+  )
     .lte('next_run_at', now.toISOString())
     .or(`claimed_at.is.null,claimed_at.lt.${staleBefore}`)
     .order('next_run_at', { ascending: true })
@@ -166,6 +172,15 @@ export async function processDueFollowUps(limit = 30, now: Date = new Date()): P
       : claimQuery.is('claimed_at', null)
     ).select('id')
     if (!claimed || claimed.length === 0) continue
+
+    // Days overdue = the plan had ended and was renewed later.
+    if (now.getTime() - Date.parse(row.next_run_at as string) > MAX_QUEUE_LATE_MS) {
+      await db
+        .from('followup_enrollments')
+        .update({ status: 'stopped', next_run_at: null, claimed_at: null, last_error: 'Too late to send: the plan had ended', updated_at: now.toISOString() })
+        .eq('id', row.id)
+      continue
+    }
 
     await sendStep({
       id: row.id as string,

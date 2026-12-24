@@ -11,6 +11,7 @@ import { resolveAuditUserId } from '@/lib/api/v1/contacts'
 import { findOrCreateConversationRow } from '@/lib/whatsapp/resolve-conversation'
 import { toVariableList } from '@/lib/followups/schedule'
 import { computeTotals, inr, istDate, reminderDue, slotsPassed, type InvoiceItem } from './calc'
+import { stoppedAccountIds, withoutAccounts } from '@/lib/platform/account-gate'
 
 export interface InvoiceRow {
   id: string
@@ -150,10 +151,8 @@ export async function processDuePaymentReminders(now: Date = new Date(), limit =
   const today = istDate(now)
   const horizon = new Date(Date.parse(`${today}T00:00:00Z`) + 2 * 86_400_000).toISOString().slice(0, 10)
   const staleBefore = new Date(now.getTime() - CLAIM_STALE_MS).toISOString()
-  const { data: rows } = await db
-    .from('invoices')
-    .select('*')
-    .eq('kind', 'invoice')
+  const stopped = await stoppedAccountIds(db, now)
+  const { data: rows } = await withoutAccounts(db.from('invoices').select('*').eq('kind', 'invoice'), stopped)
     .in('status', ['sent', 'partially_paid'])
     .not('contact_id', 'is', null)
     .lte('due_date', horizon)

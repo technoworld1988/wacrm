@@ -10,6 +10,7 @@ import { resolveAuditUserId } from '@/lib/api/v1/contacts'
 import { findOrCreateConversationRow } from '@/lib/whatsapp/resolve-conversation'
 import { toVariableList } from '@/lib/followups/schedule'
 import { dueReminder, parseReminderReply, renderAppointmentVariable } from './schedule'
+import { stoppedAccountIds, withoutAccounts } from '@/lib/platform/account-gate'
 
 const CLAIM_STALE_MS = 10 * 60 * 1000
 const LOOKAHEAD_MS = 40 * 60 * 60 * 1000
@@ -27,10 +28,14 @@ interface SettingsRow {
 export async function processDueAppointmentReminders(now: Date = new Date(), limit = 30): Promise<number> {
   const db = supabaseAdmin()
   const staleBefore = new Date(now.getTime() - CLAIM_STALE_MS).toISOString()
-  const { data: rows, error } = await db
-    .from('appointments')
-    .select('id, account_id, contact_id, title, location, starts_at, day_before_sent_at, hours_before_sent_at, claimed_at, created_by')
-    .in('status', ['scheduled', 'confirmed'])
+  const stopped = await stoppedAccountIds(db, now)
+  const { data: rows, error } = await withoutAccounts(
+    db
+      .from('appointments')
+      .select('id, account_id, contact_id, title, location, starts_at, day_before_sent_at, hours_before_sent_at, claimed_at, created_by')
+      .in('status', ['scheduled', 'confirmed']),
+    stopped,
+  )
     .eq('reminders_enabled', true)
     .gt('starts_at', now.toISOString())
     .lte('starts_at', new Date(now.getTime() + LOOKAHEAD_MS).toISOString())
