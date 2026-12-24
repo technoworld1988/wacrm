@@ -17,6 +17,10 @@
     "linkInvalid": "No se pudo iniciar sesión con ese enlace. Si estabas confirmando tu correo, es posible que ya esté verificado; inicia sesión abajo. Para restablecer la contraseña, pide un enlace nuevo y ábrelo en el mismo navegador desde el que lo solicitaste.",
     "poweredBy": "Powered by TECHNO WORLD"
   },
+  "PasswordInput": {
+    "show": "Mostrar contraseña",
+    "hide": "Ocultar contraseña"
+  },
   "Sidebar": {
     "title": "Plantilla de CRM para WhatsApp",
     "primaryNav": "Principal",
