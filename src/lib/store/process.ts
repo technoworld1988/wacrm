@@ -19,6 +19,7 @@
 // ============================================================
 
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { stoppedAccountIds, withoutAccounts } from '@/lib/platform/account-gate'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
 import { engineSendTemplate } from '@/lib/automations/meta-send'
 import { runAutomationsForTrigger } from '@/lib/automations/engine'
@@ -411,9 +412,13 @@ export async function processDueCartReminders(
   db: SupabaseClient = supabaseAdmin(),
 ): Promise<number> {
   const nowIso = new Date(now).toISOString()
-  const { data: due, error } = await db
-    .from('store_carts')
-    .select('id, connection_id, contact_id, customer_name, phone, email, total, currency, items, recover_url, remind_at, created_at')
+  const stopped = await stoppedAccountIds(db, new Date(now))
+  const { data: due, error } = await withoutAccounts(
+    db
+      .from('store_carts')
+      .select('id, connection_id, contact_id, customer_name, phone, email, total, currency, items, recover_url, remind_at, created_at'),
+    stopped,
+  )
     .eq('status', 'open')
     .lte('remind_at', nowIso)
     .order('remind_at', { ascending: true })
